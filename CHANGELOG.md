@@ -6,6 +6,8 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+## [3.21.0] - 2026-12-01
+
 ### Added
 
 - The quickstart's ESLint snippet names where the scale lives instead of pasting the steps: `tailwindCss` for a Tailwind v4 stylesheet with `@theme`, `scaleSources` for token files, `scale: "auto"` when `.rhythmguardrc.json` names them, so the ESLint rule reads the scale the audit read and follows the tokens when they change.
