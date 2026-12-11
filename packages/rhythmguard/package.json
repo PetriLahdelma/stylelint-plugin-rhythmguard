@@ -1,6 +1,6 @@
 {
   "name": "rhythmguard",
-  "version": "3.22.0",
+  "version": "3.22.1",
   "description": "Nobody chose 13px; Rhythmguard reads the spacing scale from your design tokens, reports off-scale spacing in CSS, SCSS and Tailwind class strings with the two nearest steps, and fails CI only on new drift. The rhythmguard command: a zero-config audit that reads DTCG, Style Dictionary, Tailwind v4 @theme and Sass tokens; the class-string rules for ESLint and Oxlint are in eslint-plugin-rhythmguard.",
   "license": "MIT",
   "author": "Petri Lahdelma",
@@ -38,7 +38,7 @@
   "dependencies": {
     "postcss-scss": "^4.0.0",
     "stylelint": "^16.7.0 || ^17.0.0 || ^18.0.0",
-    "stylelint-plugin-rhythmguard": "^3.22.0"
+    "stylelint-plugin-rhythmguard": "^3.22.1"
   },
   "engines": {
     "node": ">=20.19.0"
