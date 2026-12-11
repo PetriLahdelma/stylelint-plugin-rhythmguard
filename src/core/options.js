@@ -524,6 +524,9 @@ function normalizeUnitLadder(value) {
 
 const USE_SCALE_VALIDATION_SCHEMA = Object.freeze({
   ...SCALE_VALIDATION_SCHEMA,
+  checkCustomProperties: Object.freeze({
+    entryValidator: isBoolean,
+  }),
   unitLadder: Object.freeze({
     allowLiterals: ['auto'],
     entryValidator: isUnitLadderEntry,
@@ -685,6 +688,7 @@ function buildScaleOptions(rawOptions) {
       options.baseFontSize > 0
         ? options.baseFontSize
         : 16,
+    checkCustomProperties: options.checkCustomProperties === true,
     checkMathBounds: options.checkMathBounds === true,
     enforceInsideMathFunctions: options.enforceInsideMathFunctions === true,
     fixToScale: options.fixToScale !== false,
