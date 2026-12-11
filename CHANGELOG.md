@@ -6,6 +6,8 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+## [3.22.0] - 2026-12-11
+
 ### Added
 
 - `checkCustomProperties` on `use-scale` checks lengths held in local custom properties. `.chip { --chip-gap: 6px; gap: var(--chip-gap); }` passed: the rule skipped custom property declarations, and a `var()` that was not a token was walked for its fallback only. With the option on, a `var()` in a checked property is followed to the custom property declared in the same file (in the same rule, then in a rule around it, else every distinct value in the file) and through any chain, and the value is checked against the scale of the property that reads it: `Unexpected off-scale value "6px". Use scale values (nearest: 4px or 8px). From --chip-gap on line 2.` The finding sits on the `var()` and is never fixed. Tokens (`tokenPattern`) are not followed, and math functions follow `enforceInsideMathFunctions` and `checkMathBounds` as elsewhere. Off by default in 3.x.
