@@ -481,6 +481,7 @@ module.exports = {
   sassOperandNodes,
   shouldLintMathArgument,
   skipTokenFunction,
+  varName,
   walkRootValueNodes,
   walkTransformTranslateNodes,
   writeDeclarationValue,

@@ -126,7 +126,14 @@ export interface RhythmguardPropertyOptions {
 }
 
 /** Options for `rhythmguard/use-scale`. */
-export interface RhythmguardUseScaleOptions extends RhythmguardTransformRuleOptions, RhythmguardPropertyOptions {}
+export interface RhythmguardUseScaleOptions extends RhythmguardTransformRuleOptions, RhythmguardPropertyOptions {
+  /**
+   * Check the value of a custom property declared in the linted file where a checked
+   * property reads it through `var()` (`--chip-gap: 6px; gap: var(--chip-gap)`), against
+   * the reading property's scale. Never fixed. Default false.
+   */
+  checkCustomProperties?: boolean;
+}
 
 /** Options for `rhythmguard/prefer-token`. */
 export interface RhythmguardPreferTokenOptions extends RhythmguardLengthRuleOptions, RhythmguardPropertyOptions {

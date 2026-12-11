@@ -28,7 +28,7 @@ Opt-in groups via `propertyGroups`:
 - `typography`: `font-size`, `line-height`, `letter-spacing`, `word-spacing`
 - `size`: `width`, `height`, min/max sizes, logical `inline-size` and `block-size`
 
-Values that are `0`, percentages (when `allowPercentages` is on), hairlines (when `allowHairlines` is on, see below), keywords, or tokenized through one of `tokenFunctions` are never reported. A `var()` whose name matches `tokenPattern` is a token, but its fallback is a value: `padding: var(--space-1, 7px)` reports the `7px`, also in a nested `var(--a, var(--b, 7px))`. With `fixWith: "token"`, no token is ever written into a `var()` fallback, its own or another: a fallback is what renders when the tokens are missing, so the literal is written instead.
+Values that are `0`, percentages (when `allowPercentages` is on), hairlines (when `allowHairlines` is on, see below), keywords, or tokenized through one of `tokenFunctions` are never reported. A `var()` whose name matches `tokenPattern` is a token, but its fallback is a value: `padding: var(--space-1, 7px)` reports the `7px`, also in a nested `var(--a, var(--b, 7px))`. With `fixWith: "token"`, no token is ever written into a `var()` fallback, its own or another: a fallback is what renders when the tokens are missing, so the literal is written instead. A `var()` that is not a token is not followed unless `checkCustomProperties` is on (see [Custom properties](#custom-properties)).
 
 ## Examples
 
@@ -169,6 +169,31 @@ The message names the position: `clamp() minimum`, `clamp() maximum`, `min() arg
 
 `enforceInsideMathFunctions` is the older, blunter switch: it lints every length inside `calc()`, `clamp()`, `min()` and `max()`, preferred values included, unless `mathFunctionArguments` narrows it. With both on, a bound is reported once.
 
+## Custom properties
+
+A length moved into a local custom property is not checked by default: `gap: var(--chip-gap)` passes whatever `--chip-gap` holds, because the rule cannot know which property a custom property is for until something reads it. `checkCustomProperties: true` checks it at the read. When a checked property reads a custom property through `var()`, the value the custom property holds is checked against the scale of the property that reads it, and the finding sits on the `var()`:
+
+```css
+.chip {
+  --chip-gap: 6px;
+  gap: var(--chip-gap);
+}
+```
+
+```
+Unexpected off-scale value "6px". Use scale values (nearest: 4px or 8px). From --chip-gap on line 2. (rhythmguard/use-scale)
+```
+
+- Only custom properties declared in the linted file are read. A name that matches `tokenPattern` is a token and is not followed: tokens are checked where the scale is read, not at each use.
+- The declaration in the same rule wins, then one in a rule or at-rule around it (with nesting). With none there, every distinct value declared in the file is checked, since any of them can reach the element: `:root { --gap: 6px }` and `.dense { --gap: 10px }` give two findings on one `gap: var(--gap)`.
+- A chain is followed to its value and named: `From --base on line 2, through --gap.` A cycle ends the walk without a finding.
+- The scale is the reading property's. `--step: 15px` read by `font-size` is checked against the typography scale, and read by `width` (outside the checked groups) is not checked at all.
+- `calc()`, `clamp()`, `min()` and `max()` follow `enforceInsideMathFunctions` and `checkMathBounds`, in the custom property's value and around the `var()` alike.
+- The fallback of a `var()` is checked as before.
+- `--fix` changes nothing here: the length lives in another declaration, which other properties may read.
+
+The option is off by default in 3.x because it adds findings to existing configs.
+
 ## Options
 
 | Option | Type | Default | Description |
@@ -190,6 +215,7 @@ The message names the position: `clamp() minimum`, `clamp() maximum`, `min() arg
 | `allowPercentages` | `boolean` | `true` | Skips `%` values. When `false`, a percentage is reported without a fix: `Unexpected value "5%". Percentages are disabled for this rule.` |
 | `allowHairlines` | `boolean` | `true` | Skips non-zero lengths of one CSS pixel or less. See [Hairlines](#hairlines) |
 | `fixToScale` | `boolean` | `true` | Enables nearest-value autofix |
+| `checkCustomProperties` | `boolean` | `false` | Checks the value of a custom property declared in the file where a checked property reads it through `var()`. See [Custom properties](#custom-properties) |
 | `checkMathBounds` | `boolean` | `false` | Checks the `clamp()` minimum and maximum and each length argument of `min()` and `max()`. See [Fluid values](#fluid-values) |
 | `enforceInsideMathFunctions` | `boolean` | `false` | Lints inside `calc()`, `clamp()`, `min()`, `max()` |
 | `mathFunctionArguments` | `Record<mathFn, number[]>` | `{}` | Restricts linting to specific 1-based argument indexes per math function |

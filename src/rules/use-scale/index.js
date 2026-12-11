@@ -28,6 +28,7 @@ const {
   sassOperandNodes,
   shouldLintMathArgument,
   skipTokenFunction,
+  varName,
   walkRootValueNodes,
   walkTransformTranslateNodes,
   writeDeclarationValue,
@@ -339,6 +340,15 @@ const ruleFunction = (primary, secondaryOptions) => {
       return resolveSassVariable;
     };
 
+    // Built on the first var() that checkCustomProperties follows.
+    let customProperties = null;
+    const declarationsOf = (name, anchor) => {
+      if (!customProperties) {
+        customProperties = customPropertyIndex(root);
+      }
+      return reachingDeclarations(name, anchor, customProperties);
+    };
+
     root.walkDecls((decl) => {
       const prop = decl.prop.toLowerCase();
       if (prop.startsWith('--') || prop.startsWith('$')) {
@@ -360,111 +370,192 @@ const ruleFunction = (primary, secondaryOptions) => {
       // Operands of a Sass expression that did not resolve are reported, never rewritten (issue #234).
       const sassOperands = sassOperandNodes(parsed, decl.value);
 
-      // The bounds of clamp(), min() and max() are checked in translate
-      // functions as anywhere else (issue #272).
-      const checkedBounds = new Set();
-      const visit = (node, context) => {
-        if (node.type === 'function' && ladder) {
-          const found = multiplierInCalc(node, ladder.unit);
-          if (found) {
-            if (!onLadder(found.multiplier, ladder.multipliers)) {
-              const nearest = nearestScaleValues(Math.abs(found.multiplier), ladder.multipliers);
+      /**
+       * Walks the written value, or with `at` the value of a custom property the
+       * declaration reads: its findings then sit on the var() at `at`, carry
+       * `note` and are never fixed, since the length lives in another declaration.
+       */
+      const walkValue = (value, { anchor = decl, at = null, chain = [], note = '', translate = false } = {}) => {
+        const place = (node) => at || node;
+        const fixable = (node) => !at && !sassOperands.has(node);
+        const withNote = (text) => [text, note].filter(Boolean).join(' ');
+        const reportHere = (text, d, node, nearest, fixedValue, unit, extraNote, position) =>
+          report(text, decl, place(node), nearest, at ? null : fixedValue, unit, withNote(extraNote), position);
+
+        // The bounds of clamp(), min() and max() are checked in translate
+        // functions as anywhere else (issue #272).
+        const checkedBounds = new Set();
+        const visit = (node, context) => {
+          if (node.type === 'function' && ladder) {
+            const found = multiplierInCalc(node, ladder.unit);
+            if (found) {
+              if (!onLadder(found.multiplier, ladder.multipliers)) {
+                const nearest = nearestScaleValues(Math.abs(found.multiplier), ladder.multipliers);
+                reportValueNode({
+                  decl,
+                  message: messages.rejectedMultiplier(found.label, ladder.unit, formatMultiplier(nearest.lower), formatMultiplier(nearest.upper), withNote(takeNote())),
+                  node: place(found.numberNode),
+                  // A snapped multiplier moves layout like a snapped length; division is reported, not rewritten.
+                  replacement: options.fixToScale && found.fixable && fixable(found.numberNode) ? formatMultiplier(nearest.nearest) : null,
+                  result,
+                  ruleName,
+                });
+              }
+              return true;
+            }
+          }
+
+          if (node.type === 'word' && ladder && ladder.lengths && !(context.tokenFallbackOf && context.tokenFallbackOf.length > 0)) {
+            const length = parseLengthToken(node.value);
+            if (length && length.number !== 0 && length.unit && length.unit !== '%' && options.units.includes(length.unit)
+              && !(options.allowHairlines && isHairlineLength(length, options.baseFontSize))
+              && !isKeyword(node.value, options.ignoreValues)) {
               reportValueNode({
                 decl,
-                message: messages.rejectedMultiplier(found.label, ladder.unit, formatMultiplier(nearest.lower), formatMultiplier(nearest.upper), takeNote()),
-                node: found.numberNode,
-                // A snapped multiplier moves layout like a snapped length; division is reported, not rewritten.
-                replacement: options.fixToScale && found.fixable && !sassOperands.has(found.numberNode) ? formatMultiplier(nearest.nearest) : null,
+                message: messages.rejectedLength(node.value, ladder.unit, ladder.multipliers.map(formatMultiplier).join(', '), withNote(takeNote())),
+                node: place(node),
                 result,
                 ruleName,
               });
             }
-            return true;
-          }
-        }
-
-        if (node.type === 'word' && ladder && ladder.lengths && !(context.tokenFallbackOf && context.tokenFallbackOf.length > 0)) {
-          const length = parseLengthToken(node.value);
-          if (length && length.number !== 0 && length.unit && length.unit !== '%' && options.units.includes(length.unit)
-            && !(options.allowHairlines && isHairlineLength(length, options.baseFontSize))
-            && !isKeyword(node.value, options.ignoreValues)) {
-            reportValueNode({
-              decl,
-              message: messages.rejectedLength(node.value, ladder.unit, ladder.multipliers.map(formatMultiplier).join(', '), takeNote()),
-              node,
-              result,
-              ruleName,
-            });
-          }
-          return false;
-        }
-
-        if (node.type === 'function') {
-          const skipToken = skipTokenFunction(node, options.tokenFunctions, tokenRegex);
-          if (skipToken) {
-            return skipToken;
+            return false;
           }
 
-          if (options.checkMathBounds && isBoundFunction(node)) {
-            for (const bound of collectMathBounds(node)) {
-              if (checkedBounds.has(bound.node)) {
-                continue;
-              }
-              checkedBounds.add(bound.node);
-              if (isKeyword(bound.node.value, options.ignoreValues)) {
-                continue;
-              }
-              const boundReport = (value, d, n, nearest, fixed, unit, extra) => report(value, d, n, nearest, fixed, unit, extra, bound.position);
-              checkLengthValue({ avoidTokens: context.tokenFallbackOf, decl, fixable: !sassOperands.has(bound.node), node: bound.node, options, report: boundReport, scaleByUnit, scalePx });
+          if (node.type === 'function') {
+            const skipToken = skipTokenFunction(node, options.tokenFunctions, tokenRegex);
+            if (skipToken) {
+              return skipToken;
             }
+
+            // A custom property declared in this file is checked through the
+            // var() that reads it; the fallback is still walked as before.
+            if (options.checkCustomProperties && node.value.toLowerCase() === 'var' && shouldLintMathArgument(context, options)) {
+              const name = varName(node);
+              if (name.startsWith('--') && !chain.includes(name)) {
+                const target = at || { sourceIndex: node.sourceIndex, value: source.text.slice(node.sourceIndex, node.sourceEndIndex) };
+                const nextChain = [...chain, name];
+                for (const custom of declarationsOf(name, anchor)) {
+                  walkValue(valueParser(custom.value), { anchor: custom, at: target, chain: nextChain, note: customPropertyNote(nextChain, custom) });
+                }
+              }
+              return false;
+            }
+
+            if (options.checkMathBounds && isBoundFunction(node)) {
+              for (const bound of collectMathBounds(node)) {
+                if (checkedBounds.has(bound.node)) {
+                  continue;
+                }
+                checkedBounds.add(bound.node);
+                if (isKeyword(bound.node.value, options.ignoreValues)) {
+                  continue;
+                }
+                const boundReport = (text, d, n, nearest, fixed, unit, extra) => reportHere(text, d, n, nearest, fixed, unit, extra, bound.position);
+                checkLengthValue({ avoidTokens: context.tokenFallbackOf, decl, fixable: fixable(bound.node), node: bound.node, options, report: boundReport, scaleByUnit, scalePx });
+              }
+            }
+
+            if (
+              isMathFunction(node.value) &&
+              !options.enforceInsideMathFunctions
+            ) {
+              return true;
+            }
+
+            return false;
           }
 
-          if (
-            isMathFunction(node.value) &&
-            !options.enforceInsideMathFunctions
-          ) {
-            return true;
+          if (node.type !== 'word' || checkedBounds.has(node)) {
+            return false;
           }
 
+          if (isKeyword(node.value, options.ignoreValues)) {
+            return false;
+          }
+
+          if (!shouldLintMathArgument(context, options)) {
+            return false;
+          }
+
+          checkLengthValue({
+            avoidTokens: context.tokenFallbackOf,
+            decl,
+            fixable: fixable(node),
+            node,
+            options,
+            report: reportHere,
+            scaleByUnit,
+            scalePx,
+          });
+
           return false;
+        };
+
+        if (translate) {
+          walkTransformTranslateNodes(value, visit);
+        } else {
+          walkRootValueNodes(value, visit);
         }
-
-        if (node.type !== 'word' || checkedBounds.has(node)) {
-          return false;
-        }
-
-        if (isKeyword(node.value, options.ignoreValues)) {
-          return false;
-        }
-
-        if (!shouldLintMathArgument(context, options)) {
-          return false;
-        }
-
-        checkLengthValue({
-          avoidTokens: context.tokenFallbackOf,
-          decl,
-          fixable: !sassOperands.has(node),
-          node,
-          options,
-          report,
-          scaleByUnit,
-          scalePx,
-        });
-
-        return false;
       };
 
-      if (prop === 'transform') {
-        walkTransformTranslateNodes(parsed, visit);
-      } else {
-        walkRootValueNodes(parsed, visit);
-      }
+      walkValue(parsed, { translate: prop === 'transform' });
 
       writeDeclarationValue(decl, source, parsed);
     });
   };
 };
+
+/** The custom properties declared in the linted file, by name, in source order. */
+function customPropertyIndex(root) {
+  const index = new Map();
+  root.walkDecls((decl) => {
+    if (!decl.prop.startsWith('--')) {
+      return;
+    }
+    const declarations = index.get(decl.prop);
+    if (declarations) {
+      declarations.push(decl);
+    } else {
+      index.set(decl.prop, [decl]);
+    }
+  });
+  return index;
+}
+
+/**
+ * The declarations of `name` a var() in `anchor` can read: the last one in the
+ * nearest rule or at-rule around `anchor` that declares it, or else one per
+ * distinct value declared anywhere in the file, since any of them may reach
+ * the element.
+ */
+function reachingDeclarations(name, anchor, index) {
+  const declarations = index.get(name);
+  if (!declarations) {
+    return [];
+  }
+  for (let container = anchor.parent; container; container = container.parent) {
+    const own = declarations.filter((declaration) => declaration.parent === container);
+    if (own.length > 0) {
+      return [own[own.length - 1]];
+    }
+  }
+  const values = new Set();
+  return declarations.filter((declaration) => {
+    const value = declaration.value.trim();
+    if (values.has(value)) {
+      return false;
+    }
+    values.add(value);
+    return true;
+  });
+}
+
+/** Where a length read through var() was declared: "From --base on line 2, through --gap." */
+function customPropertyNote(chain, declaration) {
+  const line = declaration.source && declaration.source.start ? declaration.source.start.line : null;
+  const through = chain.length > 1 ? `, through ${chain.slice(0, -1).join(', ')}` : '';
+  return `From ${chain[chain.length - 1]}${line ? ` on line ${line}` : ''}${through}.`;
+}
 
 /**
  * The unit ladder the rule checks, or null. "auto" reads it from the linted
