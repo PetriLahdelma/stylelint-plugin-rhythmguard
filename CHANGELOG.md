@@ -6,6 +6,8 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+## [3.22.1] - 2026-12-11
+
 ### Changed
 
 - The npm description is one short sentence: "Stylelint rules that keep CSS and SCSS spacing on your design-token scale (DTCG, Style Dictionary, Tailwind v4 @theme, Sass), with autofix." The promise sentence stays on the READMEs, the companion packages and the playground.

@@ -1,6 +1,6 @@
 {
   "name": "stylelint-plugin-rhythmguard",
-  "version": "3.22.0",
+  "version": "3.22.1",
   "description": "Stylelint rules that keep CSS and SCSS spacing on your design-token scale (DTCG, Style Dictionary, Tailwind v4 @theme, Sass), with autofix.",
   "bin": {
     "rhythmguard": "src/cli/index.js"
