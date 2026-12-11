@@ -189,9 +189,15 @@ function parseTokenSources({
   const warnings = [];
   const matchesKind = createTokenKindMatcher(tokenKind);
   const kind = normalizeTokenKind(tokenKind);
+  // Every source is read once more up front, so a `{size.4}` alias or a `var(--size-4)`
+  // chain resolves into another configured source (a primitives file under a
+  // semantic one), not only into its own file.
+  const shared = readSharedSources(sources);
+  const emptyWarnings = [];
 
-  for (const source of sources) {
+  for (const [index, source] of sources.entries()) {
     const normalizedSource = normalizeTokenSource(source);
+    const entry = shared[index];
     const sourceReport = {
       file: formatPath(normalizedSource.resolvedPath),
       format: normalizedSource.format,
@@ -208,11 +214,9 @@ function parseTokenSources({
       continue;
     }
 
-    let text;
-    try {
-      text = stripBom(fs.readFileSync(normalizedSource.resolvedPath, 'utf8'));
-    } catch (err) {
-      const warning = `Unable to read token source ${normalizedSource.displayPath}: ${err.message}`;
+    const { text } = entry;
+    if (entry.readError) {
+      const warning = `Unable to read token source ${normalizedSource.displayPath}: ${entry.readError.message}`;
       sourceReport.warnings.push(warning);
       warnings.push(warning);
       sourceReports.push(sourceReport);
@@ -236,13 +240,14 @@ function parseTokenSources({
       : matchesKind;
     let read;
     try {
-      const document = normalizedSource.format === 'css' ? null : JSON.parse(text);
+      if (entry.parseError) throw entry.parseError;
+      const document = normalizedSource.format === 'css' ? null : entry.document;
       if (document !== null) {
         sourceReport.format = normalizedSource.requestedFormat === 'auto'
           ? detectJsonTokenFormat(document)
           : normalizedSource.format;
       }
-      const readWith = (selection) => readSourceTokens(normalizedSource, text, document, selection);
+      const readWith = (selection) => readSourceTokens(normalizedSource, text, document, selection, shared);
       read = readWith({ matchesKind: matchesSource, selectedBy: validPattern ? 'tokenPattern' : 'name' });
       // Names first; a source with no spacing length by name is read again by
       // the wider rule (any case, camelCase, `$type`). See RELAXED_SPACING_NAME.
@@ -277,6 +282,7 @@ function parseTokenSources({
       const warning = emptySourceWarning(normalizedSource, sourceReport.format, kind);
       sourceReport.warnings.push(warning);
       warnings.push(warning);
+      emptyWarnings.push({ report: sourceReport, resolvedPath: normalizedSource.resolvedPath, warning });
     }
 
     // Tokens but no length: always a warning, since the scale falls back (tf-02).
@@ -305,6 +311,18 @@ function parseTokenSources({
     sourceReports.push(sourceReport);
   }
 
+  // A source with no token of the kind that another source resolves through (a
+  // primitives file under a semantic one) is not empty: it is where their values
+  // come from. Known only once every source is read.
+  for (const { report, resolvedPath, warning } of emptyWarnings) {
+    const entry = shared.find((item) => item.resolvedPath === resolvedPath);
+    if (entry && entry.referenced) {
+      report.referenced = true;
+      report.warnings.splice(report.warnings.indexOf(warning), 1);
+      warnings.splice(warnings.indexOf(warning), 1);
+    }
+  }
+
   return {
     definitions,
     sources: sourceReports,
@@ -313,19 +331,103 @@ function parseTokenSources({
 }
 
 /**
+ * Every source read and parsed once, up front, so values resolve across
+ * sources: a JSON source's document, a stylesheet's root-scope custom
+ * properties. The main pass in parseTokenSources reads the same entries and
+ * reports a read or parse error held here. `referenced` turns true when
+ * another source resolves a value through this one.
+ */
+function readSharedSources(sources) {
+  const shared = [];
+  for (const source of sources) {
+    const normalized = normalizeTokenSource(source);
+    const entry = { referenced: false, resolvedPath: normalized.resolvedPath };
+    shared.push(entry);
+    if (!fs.existsSync(normalized.resolvedPath)) continue;
+    try {
+      entry.text = stripBom(fs.readFileSync(normalized.resolvedPath, 'utf8'));
+    } catch (error) {
+      entry.readError = error;
+      continue;
+    }
+    if (normalized.format === 'css') {
+      entry.variables = rootVariables(entry.text, hasLineComments(normalized.resolvedPath));
+      continue;
+    }
+    try {
+      entry.document = JSON.parse(entry.text);
+    } catch (error) {
+      entry.parseError = error;
+    }
+  }
+  return shared;
+}
+
+/**
+ * The custom properties a stylesheet declares for the whole page (`:root`,
+ * `html`, `@theme`), by name: the declaration outside any condition, else the
+ * first. What a `var()` chain in a token source resolves through.
+ */
+function rootVariables(text, lineComments) {
+  const variables = new Map();
+  for (const declaration of customPropertyDeclarations(text, { lineComments })) {
+    if (declaration.scope !== 'root') continue;
+    const unconditioned = declaration.conditions.length === 0;
+    if (!variables.has(declaration.token) || (unconditioned && !variables.get(declaration.token).unconditioned)) {
+      variables.set(declaration.token, { unconditioned, value: declaration.value });
+    }
+  }
+  return variables;
+}
+
+const VAR_CALL = /^var\(\s*(--[\w-]+)\s*(?:,\s*([\s\S]*))?\)$/i;
+const MAX_VAR_DEPTH = 32;
+
+/**
+ * A value that is one whole `var(--name)` (or `var(--name, fallback)`),
+ * followed through `lookup` to the value it ends on. A name nothing declares
+ * falls to its fallback; a cycle, a missing name with no fallback, and
+ * anything that is not a whole `var()` (a `calc()` over one) keep the text as
+ * written, which reads as a non-length.
+ */
+function resolveVarChain(value, lookup, seen = new Set()) {
+  const match = String(value).trim().match(VAR_CALL);
+  if (!match || seen.size >= MAX_VAR_DEPTH) {
+    return value;
+  }
+  const [, name, fallback] = match;
+  if (seen.has(name)) {
+    return value;
+  }
+  const next = lookup(name);
+  if (next === undefined) {
+    return fallback === undefined ? value : resolveVarChain(fallback.trim(), lookup, seen);
+  }
+  seen.add(name);
+  const resolved = resolveVarChain(next, lookup, seen);
+  seen.delete(name);
+  return resolved;
+}
+
+/**
  * One reading of a parsed source: the tokens `selection` picks, the tokens it
  * skipped with why, the deprecated tokens it left out, and how the tokens were
  * chosen (`selectedBy`): `tokenPattern`, `name`, or `type` when at least one
  * token was taken for its `$type` alone.
  */
-function readSourceTokens(source, text, document, selection) {
+function readSourceTokens(source, text, document, selection, shared = []) {
   const skipped = [];
   const deprecated = [];
+  const others = shared.filter((entry) => entry.resolvedPath !== source.resolvedPath);
   const tokens = document === null
-    ? collectCssTokens(text, selection.matchesKind, { lineComments: hasLineComments(source.resolvedPath) })
+    ? collectCssTokens(text, selection.matchesKind, {
+      lineComments: hasLineComments(source.resolvedPath),
+      otherVariables: others.filter((entry) => entry.variables),
+    })
     : collectJsonTokens(document, selection, {
       onDeprecated: (token) => deprecated.push(token),
       onSkip: (token, reason) => skipped.push(`${token} (${reason})`),
+      otherDocuments: others.filter((entry) => entry.document),
     });
   return {
     deprecated: Array.from(new Set(deprecated)).sort(),
@@ -413,11 +515,23 @@ function detectJsonTokenFormat(parsed) {
  * whether `//` starts a comment: true for SCSS and Less, false for a plain
  * `.css` file (see hasLineComments).
  */
-function collectCssTokens(source, matchesKind, { lineComments = true } = {}) {
+function collectCssTokens(source, matchesKind, { lineComments = true, otherVariables = [] } = {}) {
   const tokens = [];
+  const own = rootVariables(source, lineComments);
+  const lookup = (name) => {
+    if (own.has(name)) return own.get(name).value;
+    for (const entry of otherVariables) {
+      if (entry.variables.has(name)) {
+        entry.referenced = true;
+        return entry.variables.get(name).value;
+      }
+    }
+    return undefined;
+  };
   for (const declaration of customPropertyDeclarations(source, { lineComments })) {
     if (matchesKind(declaration.token)) {
-      tokens.push(declaration);
+      // `--space-s: var(--size-4)`: the length the chain ends on, as the page computes it.
+      tokens.push({ ...declaration, value: resolveVarChain(declaration.value, lookup) });
     }
   }
   for (const sassToken of collectScssTokens(source, matchesKind, { lineComments })) {
@@ -1210,11 +1324,12 @@ function collectJsonTokens(parsed, selection, hooks = {}) {
   }
 
   const tokens = [];
+  const otherDocuments = hooks.otherDocuments || [];
   const context = {
     matchesKind: selection.matchesKind,
     onDeprecated: hooks.onDeprecated || (() => {}),
     onSkip: hooks.onSkip || (() => {}),
-    root: parsed,
+    root: withOtherDocuments(parsed, otherDocuments),
     selectByType: Boolean(selection.selectByType),
   };
   const studio = tokensStudioSets(parsed);
@@ -1229,7 +1344,7 @@ function collectJsonTokens(parsed, selection, hooks = {}) {
   const seen = new Set();
   for (const name of studio.sets) {
     const setTokens = [];
-    walkJsonTokenGroup(parsed[name], [], setTokens, { ...context, root: studio.root, setName: name, studio: true });
+    walkJsonTokenGroup(parsed[name], [], setTokens, { ...context, root: withOtherDocuments(studio.root, otherDocuments), setName: name, studio: true });
     for (const token of setTokens) {
       const key = `${token.token}\n${token.value}`;
       if (!seen.has(key)) {
@@ -1502,6 +1617,7 @@ const MAX_JSON_REFERENCE_DEPTH = 32;
 // Raw values that are not plain JSON: a `$ref` token and a malformed dimension.
 const JSON_POINTER_REF = Symbol('json pointer reference');
 const INVALID_DIMENSION = Symbol('invalid dimension');
+const OTHER_DOCUMENTS = Symbol('other configured token documents');
 
 function isDimensionObject(value) {
   return isPlainObject(value)
@@ -1564,6 +1680,22 @@ function rawTokenValue(node) {
  * Dictionary's `size.base.value` the last segment is the value itself.
  */
 function lookupJsonReference(root, reference) {
+  const own = lookupInDocument(root, reference);
+  if (own !== undefined) {
+    return own;
+  }
+  // Not in this file: the other configured sources, in the order they were given.
+  for (const entry of (root && root[OTHER_DOCUMENTS]) || []) {
+    const found = lookupInDocument(entry.document, reference);
+    if (found !== undefined) {
+      entry.referenced = true;
+      return found;
+    }
+  }
+  return undefined;
+}
+
+function lookupInDocument(root, reference) {
   let node = root;
   for (const segment of reference.split('.').map((part) => part.trim())) {
     if (!isPlainObject(node) || !Object.prototype.hasOwnProperty.call(node, segment)) {
@@ -1572,6 +1704,17 @@ function lookupJsonReference(root, reference) {
     node = node[segment];
   }
   return isPlainObject(node) ? rawTokenValue(node) : node;
+}
+
+/**
+ * `root` with the other configured documents attached for lookupJsonReference,
+ * under a symbol: walks over the tree (Object.entries) never see them.
+ */
+function withOtherDocuments(root, otherDocuments) {
+  if (otherDocuments.length > 0 && isPlainObject(root)) {
+    Object.defineProperty(root, OTHER_DOCUMENTS, { configurable: true, value: otherDocuments });
+  }
+  return root;
 }
 
 /** The value a same-file JSON Pointer (`#/a/b/0`, RFC 6901) names, or undefined. */
