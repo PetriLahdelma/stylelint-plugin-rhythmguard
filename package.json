@@ -30,7 +30,12 @@
     "spacing-lint",
     "css-linter",
     "8pt-grid",
-    "4px-grid"
+    "4px-grid",
+    "vertical-rhythm",
+    "spacing-tokens",
+    "8-point-grid",
+    "design-system-lint",
+    "stylelint-rule"
   ],
   "type": "commonjs",
   "main": "src/index.js",
