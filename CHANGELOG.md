@@ -6,6 +6,10 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- `rhythmguard doctor` warns when `.rhythmguardrc.json` makes the audit check a different scale than the Stylelint rules. The audit does not read the Stylelint config, so a project that set `customScale` only there audited against the default scale, and class strings against Tailwind's ladder: `p-[6px]` and `gap-[10px]` passed the audit while the ESLint rule reported them, and the project's own `--space-*` steps showed up as off-scale token chains. The warning names both scales and the `"audit": { "scale": [...] }` line to add; a matching scale passes. Only an explicit or preset Stylelint scale is compared.
+
 ## [3.22.1] - 2026-12-11
 
 ### Changed

@@ -267,6 +267,28 @@ test('doctor warns when the ESLint rule checks a different scale than the styles
   assert.match(result.stdout, /All checks passed \(1 warning\)\./);
 });
 
+test('doctor warns when the audit checks a different scale than the Stylelint rules, and passes when they match', () => {
+  const files = {
+    '.stylelintrc.json': JSON.stringify({ plugins: ['stylelint-plugin-rhythmguard'], rules: { 'rhythmguard/use-scale': [true, { customScale: [0, 4, 8, 20, 80] }] } }),
+    'src/app.css': '.card { margin: 8px; }\n',
+  };
+  const unset = makeProject({ ...files, '.rhythmguardrc.json': JSON.stringify({ audit: { tokenKind: 'spacing' } }) });
+  linkStylelint(unset);
+  linkPlugin(unset);
+  const warned = runDoctorCli(unset);
+  assert.equal(warned.status, 0, warned.stdout + warned.stderr);
+  assert.match(warned.stdout, /! rhythmguard audit checks 0, 4, 8, 12, 16, 24, 32, 40, 48, 64px, not the Stylelint scale 0, 4, 8, 20, 80px from the "customScale" option of rhythmguard\/use-scale \(\.rhythmguardrc\.json sets no matching "scale"\)/);
+  assert.match(warned.stdout, /→ Add \{ "audit": \{ "scale": \[0, 4, 8, 20, 80\] \} \} to \.rhythmguardrc\.json/);
+
+  const matched = makeProject({ ...files, '.rhythmguardrc.json': JSON.stringify({ audit: { scale: [0, 4, 8, 20, 80] } }) });
+  linkStylelint(matched);
+  linkPlugin(matched);
+  const passed = runDoctorCli(matched);
+  assert.equal(passed.status, 0, passed.stdout + passed.stderr);
+  assert.match(passed.stdout, /✓ rhythmguard audit checks the same scale as Stylelint \(0, 4, 8, 20, 80px\)/);
+  assert.doesNotMatch(passed.stdout, /! rhythmguard audit checks/);
+});
+
 test('doctor warns about .scss files with no customSyntax', () => {
   const dir = makeProject({
     '.stylelintrc.json': JSON.stringify({ extends: ['stylelint-plugin-rhythmguard/configs/recommended'] }),
