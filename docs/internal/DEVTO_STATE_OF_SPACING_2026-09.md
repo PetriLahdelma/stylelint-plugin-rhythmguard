@@ -62,7 +62,7 @@ Only the 23 rows measured against their own scale are shown below. The 31 defaul
 
 ## What maintainers said, and what it changed
 
-Every repository whose tracker accepts a free-form issue got one with its audit attached before this edition was published, and about a dozen maintainers replied. The replies are paraphrased here and linked in the [outreach log](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/docs/outreach/embed-log.md).
+Every repository whose tracker accepts a free-form issue got one with its audit attached before this edition was published, and about a dozen maintainers replied. The replies are paraphrased here and linked in the [outreach log](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/docs/internal/outreach/embed-log.md).
 
 - **The scale lives in a package.** Primer's ladder is `--base-size-*` from `@primer/primitives`; AdminLTE inherits Bootstrap's `$spacers`; mittwald Flow's steps are `--size-px--*` in `@mittwald/flow-design-tokens`. A source scan cannot see any of that. Those rows are now measured against the installed package at a pinned version. Primer CSS went from 103 findings against its consumer tokens to 69 against its real ladder; mittwald Flow went from 2 to 0.
 - **Components reach the scale through a token layer**, so a literal scan measures the wrong layer (mittwald). The audit now follows `var()` chains from spacing tokens to their terminal values and reports which chains resolve on the scale, off it, or to a computed expression.
@@ -85,6 +85,6 @@ The three questions worth asking of the output, in order: which three values exp
 
 - Pinned commits, sparse checkouts limited to the paths in the manifest, findings classified by path heuristics and, where a maintainer replied, by per-repository labels. CI reruns the set on every change to the tool and fails when a finding moves.
 - Sass expressions in declarations are evaluated when the variables resolve from the linted file or a known token source (`$spacer * .3` reports as 4.8px). Unresolvable terms are left alone, so systems that route every length through a function still under-report.
-- The false-positive rate in the table is heuristic, then corrected by review where a maintainer engaged. Twelve of the fifty-eight repositories have. If a row about your project is wrong, the [issue linked from it](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/docs/outreach/embed-log.md) is the place to say so, and the next edition will carry the correction.
+- The false-positive rate in the table is heuristic, then corrected by review where a maintainer engaged. Twelve of the fifty-eight repositories have. If a row about your project is wrong, the [issue linked from it](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/docs/internal/outreach/embed-log.md) is the place to say so, and the next edition will carry the correction.
 
 The next edition is due in December 2026 over the same pinned commits, with a column for the change.

@@ -11,7 +11,7 @@
  *   ex-pin     aged minus the pin: the number a checkpoint compares to its target
  *
  *   node scripts/metrics/aged-downloads.mjs           # print the table
- *   node scripts/metrics/aged-downloads.mjs --write   # also append a row to docs/metrics.md
+ *   node scripts/metrics/aged-downloads.mjs --write   # also append a row to docs/internal/metrics.md
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 const PACKAGES = ['stylelint-plugin-rhythmguard', 'rhythmguard', 'eslint-plugin-rhythmguard'];
 const AGED_DAYS = 14;
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const metricsPath = path.join(repoRoot, 'docs', 'metrics.md');
+const metricsPath = path.join(repoRoot, 'docs', 'internal', 'metrics.md');
 
 async function getJson(url) {
   const response = await globalThis.fetch(url);

@@ -13,6 +13,19 @@ Nobody chose 13px; Rhythmguard reads the spacing scale from your design tokens, 
 
 Checked against: the spacing tokens of 16 design-token packages, read directly (Bootstrap, Carbon, Primer, PatternFly, GOV.UK Frontend, NHS.UK Frontend, Mozilla Protocol, WordPress, Wikimedia Codex, Radix Themes, Mantine, Polaris, Spectrum, mittwald Flow and Tailwind), and 57 public repositories, design systems and the apps built on them, pinned by commit and measured again whenever the rules or the scale inference change ([quiet benchmark](docs/QUIET_BENCHMARK.md)).
 
+## Rules
+
+| Rule | Reports | Example | Enabled by | Fix |
+| --- | --- | --- | --- | --- |
+| [`rhythmguard/use-scale`](docs/rules/use-scale.md) | Spacing lengths off your scale | `padding: 13px` → `12px` | `recommended`, `strict`, `tailwind` | 🔧 Nearest step |
+| [`rhythmguard/prefer-token`](docs/rules/prefer-token.md) | Raw values where a design token exists | `gap: 16px` → `var(--space-4)` | `strict`, `tailwind` | 🔧 Token from your map |
+| [`rhythmguard/no-offscale-transform`](docs/rules/no-offscale-transform.md) | Off-scale `translate*` offsets | `translateY(13px)` → `12px` | `strict`, `tailwind` | 🔧 Nearest step |
+| [`rhythmguard/use-motion-scale`](docs/rules/use-motion-scale.md) | Off-scale durations and raw easing curves (experimental) | `transition: opacity 130ms` → `150ms` | `motion` | 🔧 Nearest duration |
+| [`rhythmguard-tailwind/tailwind-class-use-scale`](docs/rules/tailwind-class-use-scale.md) | Off-scale arbitrary spacing in Tailwind class strings (ESLint, Oxlint) | `p-[13px]` → `p-[12px]` | Opt-in | 💡 Suggestions; `--fix` with `fixOffScale: "nearest"` |
+| [`rhythmguard-tailwind/tailwind-class-use-motion-scale`](docs/rules/tailwind-class-use-motion-scale.md) | Off-scale `duration-[...]`, `delay-[...]` and raw `ease-[...]` (ESLint, Oxlint) | `duration-[130ms]` → `duration-[150ms]` | Opt-in | 🔧 Nearest duration |
+
+Every rule validates its options up front. Unknown option names and wrong shapes are reported, never ignored. Configs are described under [Configs](#configs).
+
 ## Start here
 
 ```bash
@@ -149,19 +162,6 @@ npx rhythmguard fix ./src --value 10px --to "var(--space-sm)" --write
 
 `--plan` turns the report into a proposed `decisions` section: adopt a value onto the scale, allow it, or snap it. `fix` executes one decision as one reviewable change; it is a dry run that lists every line it would change until you add `--write`. See [decisions](docs/AUDIT.md#decisions). `stylelint --fix` writes the nearest step wherever a rule has a fix, all at once; `fixToScale: false` on `use-scale` and `no-offscale-transform` keeps the findings and drops that fix. `eslint --fix` rewrites a class only to one that renders the same value: the ESLint rule offers the two nearest steps as editor suggestions, and `fixOffScale: "nearest"` makes `--fix` write the nearest step.
 
-## Rules
-
-| Rule | What it reports | Fix |
-| --- | --- | --- |
-| [`rhythmguard/use-scale`](docs/rules/use-scale.md) | Length values off the configured scale | Nearest scale value |
-| [`rhythmguard/prefer-token`](docs/rules/prefer-token.md) | Raw literals where a design token exists | Token from your map |
-| [`rhythmguard/no-offscale-transform`](docs/rules/no-offscale-transform.md) | Off-scale `translate*` offsets | Nearest scale value |
-| [`rhythmguard/use-motion-scale`](docs/rules/use-motion-scale.md) | Off-scale durations and raw easing curves. Opt-in, experimental | Nearest duration |
-| [`rhythmguard-tailwind/tailwind-class-use-scale`](docs/rules/tailwind-class-use-scale.md) | Off-scale Tailwind arbitrary spacing values (`p-[13px]`) in class strings | Nearest scale value |
-| [`rhythmguard-tailwind/tailwind-class-use-motion-scale`](docs/rules/tailwind-class-use-motion-scale.md) | Off-scale `duration-[...]`, `delay-[...]`, raw `ease-[...]`. Opt-in | Nearest duration |
-
-Every rule validates its options up front. Unknown option names and wrong shapes are reported, never ignored.
-
 ## Configs
 
 `recommended`, `strict`, `tailwind`, `motion` (experimental), and `embed` for authors of shared configs (see [docs/FOR_CONFIG_AUTHORS.md](docs/FOR_CONFIG_AUTHORS.md)). All are `stylelint-plugin-rhythmguard/configs/<name>`. What each enables, the full custom setup, and the scale-selection precedence are in [docs/CONFIGS.md](docs/CONFIGS.md). Built-in and community scale presets are in [docs/SCALE_PRESETS.md](docs/SCALE_PRESETS.md).
@@ -182,7 +182,7 @@ It does not check colors or hex values, and the Stylelint rules do not see Tailw
 - [Agent evals](docs/AGENT_EVALS.md): does a finding get a coding agent to zero drift, in how many rounds, at what cost, against a rules-only control. First edition (2026-10-10): every model fixed every finding in one round with or without the findings; fixing from findings cost Sonnet 5 less than half as much
 - [Before/after excerpts](docs/ADOPTION_DIFFS.md) from the author's own sites
 - Browser playground: [petrilahdelma.github.io/stylelint-plugin-rhythmguard](https://petrilahdelma.github.io/stylelint-plugin-rhythmguard/) runs the real rules, bundled for the browser, on CSS or SCSS you paste; `scale: "auto"`, tokens and fixes included, and a test proves it reports what Stylelint reports
-- Project: [Architecture](docs/ARCHITECTURE.md), [Roadmap](ROADMAP.md), [Product analysis, September 2026](docs/STRATEGY_2026-09.md)
+- Project: [Architecture](docs/ARCHITECTURE.md), [Roadmap](ROADMAP.md), [Product analysis, September 2026](docs/internal/STRATEGY_2026-09.md)
 
 ## Seen in the wild
 

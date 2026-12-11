@@ -84,7 +84,7 @@ CI for this repository runs on self-hosted runners for pushes and same-repo bran
 
 ## What is frozen until 4.0
 
-Rhythmguard is in a feature freeze until 4.0 (plan: [`docs/COUNCIL_2027-2028.md`](./docs/COUNCIL_2027-2028.md), with the dates proposed in [`docs/PRODUCT_REVIEW_2026-11.md`](./docs/PRODUCT_REVIEW_2026-11.md)). Stylelint 18 support shipped in 3.18.0 without waiting for it. Please do not start work on these without an issue where the maintainer has agreed to an exception:
+Rhythmguard is in a feature freeze until 4.0 (plan: [`docs/internal/COUNCIL_2027-2028.md`](./docs/internal/COUNCIL_2027-2028.md), with the dates proposed in [`docs/internal/PRODUCT_REVIEW_2026-11.md`](./docs/internal/PRODUCT_REVIEW_2026-11.md)). Stylelint 18 support shipped in 3.18.0 without waiting for it. Please do not start work on these without an issue where the maintainer has agreed to an exception:
 
 - new rule options, property groups, presets, or default scales;
 - motion features and Tailwind class-name features beyond bug fixes;

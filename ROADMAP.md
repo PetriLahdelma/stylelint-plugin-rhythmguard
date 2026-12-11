@@ -1,16 +1,16 @@
 # Roadmap: October 2026 to June 2027
 
-Written 2026-09-24 from a review of the repository at 3.8.0, the outreach record, and research into competitors and platforms (sources at the end). It replaces the sequencing in sections 6 and 9.10 of [`docs/STRATEGY_2026-09.md`](./docs/STRATEGY_2026-09.md). The strategy's analysis of the market still stands.
+Written 2026-09-24 from a review of the repository at 3.8.0, the outreach record, and research into competitors and platforms (sources at the end). It replaces the sequencing in sections 6 and 9.10 of [`docs/internal/STRATEGY_2026-09.md`](./docs/internal/STRATEGY_2026-09.md). The strategy's analysis of the market still stands.
 
 Every item links to an issue with a "done when" line. Milestones: [2026 Q4](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/milestone/1), [2027 Q1](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/milestone/2), [2027 Q2](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/milestone/3). This page is revised at the end of each quarter, and the checkpoint on 2027-03-31 can change everything after it.
 
 ## Update, 2026-11-05
 
-A product review against the goal of being the first choice for frontend developers and AI-assisted authors working with scales, [`docs/PRODUCT_REVIEW_2026-11.md`](./docs/PRODUCT_REVIEW_2026-11.md), amends the council plan of record in sixteen places (its section 9) and sets five phases from 2026-11-05 to 2027-07-30. Its first release, 3.18.0 with the Stylelint 18 peer range, ships the week of 2026-11-09. The 160 verified findings behind it are in [`docs/reviews/2026-11-05-findings.md`](./docs/reviews/2026-11-05-findings.md).
+A product review against the goal of being the first choice for frontend developers and AI-assisted authors working with scales, [`docs/internal/PRODUCT_REVIEW_2026-11.md`](./docs/internal/PRODUCT_REVIEW_2026-11.md), amends the council plan of record in sixteen places (its section 9) and sets five phases from 2026-11-05 to 2027-07-30. Its first release, 3.18.0 with the Stylelint 18 peer range, ships the week of 2026-11-09. The 160 verified findings behind it are in [`docs/internal/reviews/2026-11-05-findings.md`](./docs/internal/reviews/2026-11-05-findings.md).
 
 ## Update, 2026-10-30
 
-The 2026-10-18 council report, [`docs/COUNCIL_2027-2028.md`](./docs/COUNCIL_2027-2028.md), is now the plan of record for what comes after this roadmap. Its thesis: Rhythmguard 4.0 is a small, stable, token-file-native scale ratchet whose findings never change within a major, and new capability comes from a named external user. Sections 1 to 3 below are kept as written on 2026-09-24.
+The 2026-10-18 council report, [`docs/internal/COUNCIL_2027-2028.md`](./docs/internal/COUNCIL_2027-2028.md), is now the plan of record for what comes after this roadmap. Its thesis: Rhythmguard 4.0 is a small, stable, token-file-native scale ratchet whose findings never change within a major, and new capability comes from a named external user. Sections 1 to 3 below are kept as written on 2026-09-24.
 
 **Feature freeze until 4.0.** No new rule options, property groups, presets or scale research; no motion features; patch releases never change message text. Bug fixes, docs, token-source fixes and compatibility work are welcome. The full list is in [`CONTRIBUTING.md`](./CONTRIBUTING.md#what-is-frozen-until-40).
 
@@ -27,7 +27,7 @@ The 2026-10-18 council report, [`docs/COUNCIL_2027-2028.md`](./docs/COUNCIL_2027
 | Contributors: `npm run check`, dev container, Discussions, first-contribution path, good first issues (#326, #327) | Done |
 | Primer config draft, one message to doctor-school | Posted 2026-10-30 as primer/stylelint-config#782 and doctor-school/ds-platform#3591; no reply yet. Research for the doctor-school draft found its Stylelint glue was never needed (`scaleSources` reads their DTCG files on 3.6.0); only the ESLint rule needs the array. The September Primer draft was withdrawn: `primer/spacing` already checks spacing |
 
-**Amendment 1, 2026-11-01:** the ESLint plugin becomes a first-class product, on a measured bet with a go/no-go on 2026-11-15 and a demand test on 2027-03-31. Plan and evidence: [`docs/ESLINT_PLAN.md`](./docs/ESLINT_PLAN.md); changes to the council plan: [Amendment 1](./docs/COUNCIL_2027-2028.md#amendment-1-2026-11-01-eslint-as-a-first-class-product). **Go/no-go, decided 2026-11-01: no-go.** Of the 20 most-starred Tailwind v4 apps, 15 have off-scale spacing, but 3 of 41 reviewed findings are drift; most are values repeated 5 to 43 times in the same app ([`benchmarks/tailwind-v4/RESULTS.md`](./benchmarks/tailwind-v4/RESULTS.md)). The scale-aware rule and v4 step checking are not built. 3.16.0 shipped the rest: the ESLint plugin installs without Stylelint, runs under Oxlint in CI, documents ESLint bulk suppressions, and links a rerunnable comparison with the other Tailwind lint tools. The demand test on 2027-03-31 still runs.
+**Amendment 1, 2026-11-01:** the ESLint plugin becomes a first-class product, on a measured bet with a go/no-go on 2026-11-15 and a demand test on 2027-03-31. Plan and evidence: [`docs/internal/ESLINT_PLAN.md`](./docs/internal/ESLINT_PLAN.md); changes to the council plan: [Amendment 1](./docs/internal/COUNCIL_2027-2028.md#amendment-1-2026-11-01-eslint-as-a-first-class-product). **Go/no-go, decided 2026-11-01: no-go.** Of the 20 most-starred Tailwind v4 apps, 15 have off-scale spacing, but 3 of 41 reviewed findings are drift; most are values repeated 5 to 43 times in the same app ([`benchmarks/tailwind-v4/RESULTS.md`](./benchmarks/tailwind-v4/RESULTS.md)). The scale-aware rule and v4 step checking are not built. 3.16.0 shipped the rest: the ESLint plugin installs without Stylelint, runs under Oxlint in CI, documents ESLint bulk suppressions, and links a rerunnable comparison with the other Tailwind lint tools. The demand test on 2027-03-31 still runs.
 
 **4.0** ships the week Stylelint 18.0.0 is released, no later than 2027-02-28: Node `^22.22.2 || ^24.15.0 || >=26` (Stylelint 18's floor), peer `^17 || ^18`, `fixWith: "token"` and one default scale, structured findings, contract tests for messages. Tracked in #172.
 
@@ -103,13 +103,13 @@ Four rules follow from that:
 
 1. **October, week 1.** Publish the companions ([#61](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/issues/61)) and switch the README's first command back to `npx rhythmguard`. Send the reply to Materialize once it is confirmed.
 2. **October.** Run and publish agent eval edition 1 ([#169](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/issues/169)). It is the one artifact the Tailwind agent-lint conversation will quote, and the harness is built. Report a null result as plainly as a good one.
-3. **October to November: the shared-config round** ([`docs/outreach/embed/`](./docs/outreach/embed/README.md)).
+3. **October to November: the shared-config round** ([`docs/internal/outreach/embed/`](./docs/internal/outreach/embed/README.md)).
    - Primer first, since its maintainers already engaged and its token package is read.
    - Bootstrap's config waits for a Bootstrap v6 release (decided 2026-09-27), then goes out with the v6 numbers.
    - WordPress, Wikimedia and GitLab after [#167](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/issues/167) makes their consumers measurable against their own scales.
    - 10up last, if at all.
-   - One draft at a time, each confirmed, and every outcome logged in [`embed-log.md`](./docs/outreach/embed-log.md).
-4. **November.** Publish the State of Spacing 2026-09 article once the five own-scale rows without an audit issue are handled ([checklist](./docs/outreach/state-of-spacing-2026-09-submissions.md)). Then submit it to CSS Weekly, Frontend Focus, Smashing and JavaScript Weekly.
+   - One draft at a time, each confirmed, and every outcome logged in [`embed-log.md`](./docs/internal/outreach/embed-log.md).
+4. **November.** Publish the State of Spacing 2026-09 article once the five own-scale rows without an audit issue are handled ([checklist](./docs/internal/outreach/state-of-spacing-2026-09-submissions.md)). Then submit it to CSS Weekly, Frontend Focus, Smashing and JavaScript Weekly.
 5. **December.** The State of Spacing 2026-12 edition ([#171](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/issues/171)), with an output-preserving column and the change since September. File talk proposals as 2027 calls for papers open: CSS Day, Smashing Conf, Into Design Systems.
 
 ## 6. 2027 Q1: 4.0, the ESLint route, and the checkpoint
@@ -162,7 +162,7 @@ Otherwise Q2 continues what Q1 set: Stylelint 18 and Node 26 follow-ups, the Sta
 - eight or more external repositories depend on it;
 - monthly downloads pass 10,000 with the release spikes removed.
 
-If none holds, Rhythmguard moves to maintenance: compatibility releases for Stylelint, ESLint and Node, security fixes, and the benchmark and State of Spacing editions. There is no new outreach and no new features. [`STRATEGY_2026-09.md`](./docs/STRATEGY_2026-09.md) section 7 calls that "a fine outcome". It should be reached on these numbers, not drifted into.
+If none holds, Rhythmguard moves to maintenance: compatibility releases for Stylelint, ESLint and Node, security fixes, and the benchmark and State of Spacing editions. There is no new outreach and no new features. [`STRATEGY_2026-09.md`](./docs/internal/STRATEGY_2026-09.md) section 7 calls that "a fine outcome". It should be reached on these numbers, not drifted into.
 
 ## 9. Not doing, and why
 
@@ -185,7 +185,7 @@ If none holds, Rhythmguard moves to maintenance: compatibility releases for Styl
 
 Checked 2026-09-24 unless dated otherwise.
 
-- Outreach record: [`docs/outreach/embed-log.md`](./docs/outreach/embed-log.md); USWDS [uswds/uswds#6900](https://github.com/uswds/uswds/issues/6900); Bootstrap [twbs/bootstrap#42907](https://github.com/twbs/bootstrap/issues/42907); Materialize [materializecss/materialize#665](https://github.com/materializecss/materialize/issues/665).
+- Outreach record: [`docs/internal/outreach/embed-log.md`](./docs/internal/outreach/embed-log.md); USWDS [uswds/uswds#6900](https://github.com/uswds/uswds/issues/6900); Bootstrap [twbs/bootstrap#42907](https://github.com/twbs/bootstrap/issues/42907); Materialize [materializecss/materialize#665](https://github.com/materializecss/materialize/issues/665).
 - @shadcn/lint: [repository](https://github.com/shadcn-ui/lint), [evals](https://github.com/shadcn-ui/lint/blob/main/docs/evals.md), issues [#19](https://github.com/shadcn-ui/lint/issues/19), [#44](https://github.com/shadcn-ui/lint/issues/44), [#49](https://github.com/shadcn-ui/lint/issues/49).
 - Tailwind canonical candidates: [tailwindcss#19059](https://github.com/tailwindlabs/tailwindcss/pull/19059), [tailwindcss#19379](https://github.com/tailwindlabs/tailwindcss/pull/19379).
 - Tailwind lint plugins: [eslint-plugin-tailwindcss#375](https://github.com/francoismassart/eslint-plugin-tailwindcss/issues/375) and [#483](https://github.com/francoismassart/eslint-plugin-tailwindcss/issues/483); [eslint-plugin-better-tailwindcss](https://github.com/schoero/eslint-plugin-better-tailwindcss).

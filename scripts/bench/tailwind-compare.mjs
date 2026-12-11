@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The competitor test behind docs/ESLINT_PLAN.md and the ESLint package
+ * The competitor test behind docs/internal/ESLINT_PLAN.md and the ESLint package
  * README: one TSX file of spacing classes, run through each Tailwind lint tool
  * (ESLint plugins, oxlint-tailwindcss under Oxlint, the Tailwind CLI)
  * at the versions pinned in benchmarks/tailwind-compare/package.json, and

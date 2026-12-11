@@ -1,6 +1,6 @@
 # Tailwind v4 apps: pre-registration
 
-Phase 0 of [docs/ESLINT_PLAN.md](../../docs/ESLINT_PLAN.md) asks one question before any ESLint work is built: do Tailwind v4 apps drift off their spacing scale often enough to sell a rule on? This file fixes the sample, the measurement and the pass mark **before anything is measured**. It was committed on 2026-11-01, before any linter ran on these repositories. Changes after that date go in the change log at the end, with a reason, and the result reports both the original and the changed definition.
+Phase 0 of [docs/internal/ESLINT_PLAN.md](../../docs/internal/ESLINT_PLAN.md) asks one question before any ESLint work is built: do Tailwind v4 apps drift off their spacing scale often enough to sell a rule on? This file fixes the sample, the measurement and the pass mark **before anything is measured**. It was committed on 2026-11-01, before any linter ran on these repositories. Changes after that date go in the change log at the end, with a reason, and the result reports both the original and the changed definition.
 
 ## The sample
 

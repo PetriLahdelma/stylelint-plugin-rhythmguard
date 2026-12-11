@@ -4,7 +4,7 @@
  * per repository and a pause between posts. Skips repositories that are
  * archived, have issues disabled, or have switched blank issues off (their
  * templates are the accepted channel; those drafts are left for a person).
- * Appends every outcome to docs/outreach/embed-log.md.
+ * Appends every outcome to docs/internal/outreach/embed-log.md.
  *
  *   node scripts/bench/outreach-post.mjs --dry-run
  *   node scripts/bench/outreach-post.mjs --only forem,zulip
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const manifestPath = path.join(repoRoot, 'benchmarks', 'quiet', 'outreach.json');
-const logPath = path.join(repoRoot, 'docs', 'outreach', 'embed-log.md');
+const logPath = path.join(repoRoot, 'docs', 'internal', 'outreach', 'embed-log.md');
 
 function gh(args, { allowFail = false } = {}) {
   try {

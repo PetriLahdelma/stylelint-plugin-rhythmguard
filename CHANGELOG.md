@@ -6,6 +6,13 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- The npm description is one short sentence: "Stylelint rules that keep CSS and SCSS spacing on your design-token scale (DTCG, Style Dictionary, Tailwind v4 @theme, Sass), with autofix." The promise sentence stays on the READMEs, the companion packages and the playground.
+- The README opens with the rules table: an example per rule, the config that enables it and the fix it offers.
+- The npm tarball no longer includes `CHANGELOG.md` and `CONTRIBUTING.md`; npmjs.com links them on GitHub. Unpacked size drops from 950 kB to 776 kB.
+- Maintainer planning records moved from `docs/` to `docs/internal/`.
+
 ## [3.22.0] - 2026-12-11
 
 ### Added

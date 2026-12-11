@@ -41,7 +41,7 @@ Input: `p-[13px] m-[12px] gap-[0.75rem] px-[14px]`, default theme, tested 2026-1
 | Tailwind CLI 4.3.3 `canonicalize` | `p-[0.8125rem]` becomes `p-3.25`; `p-[13px]` is left as is |
 | Rhythmguard 3.15.0 | "Use `p-3` (12px) or `p-4` (16px)" |
 
-None of the three ESLint plugins reads a DTCG or JSON token file; all three read the Tailwind CSS entry instead. Rerun: `node scripts/bench/tailwind-compare.mjs` ([`benchmarks/tailwind-compare/RESULTS.md`](../benchmarks/tailwind-compare/RESULTS.md)).
+None of the three ESLint plugins reads a DTCG or JSON token file; all three read the Tailwind CSS entry instead. Rerun: `node scripts/bench/tailwind-compare.mjs` ([`benchmarks/tailwind-compare/RESULTS.md`](../../benchmarks/tailwind-compare/RESULTS.md)).
 
 **Canonicalisation launders drift, and our rule misses the result.** Tailwind v4 accepts any quarter step of `--spacing` as a plain class, so `p-3.25` is a valid 13px padding. @shadcn/lint suggests `p-3.25` for `p-[13px]`, and better-tailwindcss and the Tailwind CLI rewrite the rem form `p-[0.8125rem]` to it, after which every "no arbitrary values" rule passes the class. Rhythmguard 3.15.0 passes it too. Probed on 2026-11-01 with `scale: [0,4,8,12,16,24,32]`:
 
@@ -109,7 +109,7 @@ Revisit a separate repository only if someone other than the maintainer takes ov
 | --- | --- | --- | --- |
 | 0. Measure | 2026-11-02 to 11-15 | Measure 20 public Tailwind v4 apps, fixed in advance in `benchmarks/tailwind-v4/`; prototype v4 step checking on a branch (no release); commit the competitor comparison script | Go/no-go below |
 | 1. Build | 2026-11-16 to 12-20 | Items 5 to 8 after the 2026-11-01 no-go (items 1 to 8 had it passed) as 3.x minors under the amended freeze; `--preserve` (#166) lands in the same window | Local gate green; Oxlint job green |
-| 2. Distribute | 2026-12 to 2027-01 | One article built on the laundering finding with the reproducible script; Tailwind Discussions show-and-tell; one awesome-list PR. Each post confirmed by the maintainer before it goes out | Posted and logged in `docs/outreach/` |
+| 2. Distribute | 2026-12 to 2027-01 | One article built on the laundering finding with the reproducible script; Tailwind Discussions show-and-tell; one awesome-list PR. Each post confirmed by the maintainer before it goes out | Posted and logged in `docs/internal/outreach/` |
 | 3. 4.0 | with Stylelint 18.0.0, no later than 2027-02-28 | v4 step checking on by default; engine split; repository rename; migration notes for doctor-school's config | Upgrade of doctor-school's config and the benchmark rows with zero unexplained new findings |
 | Checkpoint | 2027-03-31 | Demand test below | Decision written into the council plan |
 
@@ -124,7 +124,7 @@ Build phase 1 only if both hold:
 
 If either fails, Tailwind apps do not drift enough to sell a rule on. Ship items 5 to 8 (Oxlint, clean install, docs), leave the ESLint plugin a companion, and record the result here.
 
-**Result, 2026-11-01** ([`benchmarks/tailwind-v4/RESULTS.md`](../benchmarks/tailwind-v4/RESULTS.md)). Two raters (the agent and a blind second rater) agreed on 33 of 41 findings, with Cohen's kappa 0.69:
+**Result, 2026-11-01** ([`benchmarks/tailwind-v4/RESULTS.md`](../../benchmarks/tailwind-v4/RESULTS.md)). Two raters (the agent and a blind second rater) agreed on 33 of 41 findings, with Cohen's kappa 0.69:
 
 - **Criterion 1 passes:** 15 of 20 apps have off-scale rhythm values.
 - **Criterion 2 fails:** 3 of 41 reviewed findings are drift, against a bar of 33. The review covers 41 findings, not 50, because of the per-app cap.
