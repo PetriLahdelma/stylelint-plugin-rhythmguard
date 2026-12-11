@@ -854,8 +854,35 @@ function checkRhythmguardConfig(ctx) {
   if (options) {
     checkRhythmguardTokenSources(ctx, audit, path.dirname(configPath));
     checkRhythmguardMotionConfig(ctx, audit);
+    compareAuditScale(ctx, options);
   }
   checkRhythmguardBaseline(ctx, audit);
+}
+
+/**
+ * The scale `rhythmguard audit` checks with this .rhythmguardrc.json, compared
+ * with the one the Stylelint rules check. The audit does not read the Stylelint config, so a project
+ * that sets its scale only there audits against the default scale, and
+ * class strings against Tailwind's ladder: values the linters reject pass the
+ * audit, and the project's own token steps show up as off-scale token chains.
+ * Only an explicit or preset stylesheet scale is compared; "auto" on either
+ * side resolves from its own sources and is left alone.
+ */
+function compareAuditScale(ctx, auditOptions) {
+  const stylesheet = ctx.scale;
+  if (!stylesheet || !['explicit', 'preset'].includes(stylesheet.source) || !Array.isArray(auditOptions.scale)) {
+    return;
+  }
+  const values = normalizeScale(auditOptions.scale, auditOptions.baseFontSize || 16);
+  if (sameValues(values, stylesheet.values)) {
+    ctx.pass('audit-scale', `rhythmguard audit checks the same scale as Stylelint (${formatScale(values)})`);
+    return;
+  }
+  ctx.warn(
+    'audit-scale',
+    `rhythmguard audit checks ${formatScale(values)}, not the Stylelint scale ${formatScale(stylesheet.values)} from ${stylesheet.label} (.rhythmguardrc.json sets no matching "scale"); values the linters reject can pass the audit`,
+    `Add { "audit": { "scale": [${stylesheet.values.join(', ')}] } } to .rhythmguardrc.json`,
+  );
 }
 
 // The ignore file the audit would read from cwd; the default one only when present.
