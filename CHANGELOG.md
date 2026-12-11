@@ -10,6 +10,10 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 - `checkCustomProperties` on `use-scale` checks lengths held in local custom properties. `.chip { --chip-gap: 6px; gap: var(--chip-gap); }` passed: the rule skipped custom property declarations, and a `var()` that was not a token was walked for its fallback only. With the option on, a `var()` in a checked property is followed to the custom property declared in the same file (in the same rule, then in a rule around it, else every distinct value in the file) and through any chain, and the value is checked against the scale of the property that reads it: `Unexpected off-scale value "6px". Use scale values (nearest: 4px or 8px). From --chip-gap on line 2.` The finding sits on the `var()` and is never fixed. Tokens (`tokenPattern`) are not followed, and math functions follow `enforceInsideMathFunctions` and `checkMathBounds` as elsewhere. Off by default in 3.x.
 
+### Fixed
+
+- The shipped configs type-check in TypeScript projects that use `"module": "nodenext"`. `import recommended from 'stylelint-plugin-rhythmguard/configs/recommended'` in a `stylelint.config.mts`, or `require()` of it in a `.cts` file, typed the config as `{ default: config }`, so `recommended.rules` was an error although the code ran: the declaration said `export default` for a module whose CommonJS entry sets `module.exports` to the config. It now says `export =`, which matches both entries. `npm run typecheck` also checks the package the way a nodenext project resolves it, through `exports` with no path aliases (`tsconfig.consumer.json`).
+
 ## [3.21.1] - 2026-12-11
 
 ### Fixed
