@@ -36,7 +36,7 @@ The same TSX file through each tool, default Tailwind theme, scale `[0, 4, 8, 12
 | `p-[12px]` | no finding | Use `p-3` | Use `p-3` | Same value as `p-3` | no finding (on the scale) |
 | `p-3.25` | no finding | no finding | no finding | no finding | no finding |
 
-oxlint-tailwindcss runs under Oxlint 1.93.0 with `no-arbitrary-value`, `prefer-scale-token`, `no-unnecessary-arbitrary-value` and `enforce-canonical` on. It offers the nearest steps of your Tailwind theme (`p-3` or `p-3.5` for 13px); Rhythmguard offers the nearest steps of the scale you set.
+oxlint-tailwindcss runs under Oxlint 1.97.0 with `no-arbitrary-value`, `prefer-scale-token`, `no-unnecessary-arbitrary-value` and `enforce-canonical` on. It offers the nearest steps of your Tailwind theme (`p-3` or `p-3.5` for 13px); Rhythmguard offers the nearest steps of the scale you set.
 
 The last row is the gap every tool shares, this one included: Tailwind v4 accepts any quarter step as a plain class, and nothing checks `p-3.25` against a scale. Rhythmguard catches the value before it is rewritten. Rerun the comparison with `node scripts/bench/tailwind-compare.mjs` in the repository; [full table](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/benchmarks/tailwind-compare/RESULTS.md).
 
@@ -124,7 +124,7 @@ The rules run unchanged through Oxlint's JS plugin support:
 }
 ```
 
-CI runs this config on Oxlint 1.93.0, on TSX, for findings, their locations, `--fix` and `--fix-suggestions` (which writes the nearest step). Oxlint's JS plugins are alpha, and in Vue, Svelte and Astro files Oxlint lints only the `<script>` blocks, so class strings in templates are not checked there; keep ESLint for those files.
+CI runs this config on Oxlint 1.97.0, on TSX, for findings, their locations, `--fix` and `--fix-suggestions` (which writes the nearest step). Oxlint's JS plugins are alpha, and in Vue, Svelte and Astro files Oxlint lints only the `<script>` blocks, so class strings in templates are not checked there; keep ESLint for those files.
 
 ### In your editor
 

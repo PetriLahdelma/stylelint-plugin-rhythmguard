@@ -6,10 +6,17 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+## [3.21.1] - 2026-12-11
+
 ### Fixed
 
 - Token sources resolve through each other. A semantic DTCG file whose tokens alias a primitives file (`"$value": "{size.4}"`) gave no scale even with both files configured: references were followed only within their own file, so every token read as "an alias to a token outside this file" and the scale fell back to the default, while the warning said to add the file the aliases point to. A reference now resolves in its own file first, then in the other configured sources in the order given. A primitives file that only serves those aliases is no longer reported as yielding no spacing tokens.
 - `var()` chains in a CSS token source resolve. A generated stylesheet that declares `--size-4: 4px` and `--space-s: var(--size-4)` in `:root` gave no scale: the chain read as "a var() chain", not a length. A token whose whole value is `var(--name)` or `var(--name, fallback)` now resolves through the page-wide (`:root`, `html`, `@theme`) custom properties of its own file, then of the other configured stylesheets, preferring a declaration outside `@media` and other conditions. A component variable (`.chip { --chip-pad: 3px }`), a cycle and `calc()` over a `var()` keep their text, as before.
+
+### Changed
+
+- CI tests the ESLint companion rules on Oxlint 1.97.0 (was 1.93.0). The Tailwind comparison runs oxlint-tailwindcss under the same Oxlint, with the same findings.
+- Development dependencies `cross-spawn` (7.1.2) and `minimatch` (11.0.12) move to patched versions (Dependabot alerts for Windows command injection and slow wildcard compiles). The published packages never included either.
 
 ## [3.21.0] - 2026-12-01
 
