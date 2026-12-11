@@ -79,7 +79,7 @@ Rhythmguard reads Primer's ladder (scratch project depending on `@primer/primiti
 
 ## Open questions for Petri
 
-1. The ask has changed. The September draft asked Primer to embed the rule; this one asks whether `gap`/`inset` are skipped on purpose and whether a README note for opted-out consumers is welcome. Is that still worth sending, given the council's split on the config round (`docs/COUNCIL_2027-2028.md`, "Outreach")?
+1. The ask has changed. The September draft asked Primer to embed the rule; this one asks whether `gap`/`inset` are skipped on purpose and whether a README note for opted-out consumers is welcome. Is that still worth sending, given the council's split on the config round (`docs/internal/COUNCIL_2027-2028.md`, "Outreach")?
 2. Question 1 is a contribution to their rule, not a Rhythmguard pitch. Send it even if the README note is unwelcome? It could also go alone, with the README question dropped.
 3. MEGAMOJI's one off-ladder value is 1px from a step. It shows the gap (nothing checks it) more than the size of the problem. Keep it, or lead with the 13 declarations `primer/spacing` would reject?
 4. `embed/README.md` row 2 still says the Primer precondition is "None" and cites mahogany and ARKA. Update it in the same PR as this draft, or once the message is confirmed?

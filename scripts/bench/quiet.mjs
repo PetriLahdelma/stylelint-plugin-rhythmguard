@@ -2,7 +2,7 @@
 /**
  * Quiet benchmark: run `rhythmguard audit --scale auto` against public design
  * systems and shared-config consumers, classify every finding, and report a
- * per-repo false-positive rate. Track B2 in docs/STRATEGY_2026-09.md.
+ * per-repo false-positive rate. Track B2 in docs/internal/STRATEGY_2026-09.md.
  *
  *   npm run bench:quiet                 # clone/update every repo, audit, write docs/QUIET_BENCHMARK.md
  *   npm run bench:quiet -- --only radix-themes,open-props

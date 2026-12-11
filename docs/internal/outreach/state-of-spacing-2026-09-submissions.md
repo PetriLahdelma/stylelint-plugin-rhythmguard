@@ -5,7 +5,7 @@ Strategy section 9.7. The artifact is the data edition, not the plugin. Nothing 
 ## Before posting the article
 
 - [ ] Own-scale rows in the article table that have no audit issue yet, because their trackers require a template or are disabled: **Mastodon** (blank issues off), **Grafana** (blank issues off), **n8n** (blank issues off), **Discourse** (issues disabled; Meta forum instead), **Tabler** (blank issues off). Section 9.1 says a row is published only after its repository has the audit. Either post those five by hand through their templates, or drop the rows from the article table and keep them in the edition page only.
-- [ ] Publish `docs/DEVTO_STATE_OF_SPACING_2026-09.md` on Dev.to (`published: true`), with `canonical_url` left pointing at the edition page in the repository.
+- [ ] Publish `docs/internal/DEVTO_STATE_OF_SPACING_2026-09.md` on Dev.to (`published: true`), with `canonical_url` left pointing at the edition page in the repository.
 - [ ] Record the Dev.to URL here and in `embed-log.md`.
 
 ## Submission texts

@@ -180,3 +180,9 @@ test('the CLI binary and the main entry point are inside the published files lis
     assert.ok(published.some((entry) => file.replace(/^\.\//, '').startsWith(entry)), `${file} is published`);
   }
 });
+
+test('the tarball leaves out contributor-only files; npmjs.com links them on GitHub (gap analysis 2026-12)', () => {
+  for (const file of ['CHANGELOG.md', 'CONTRIBUTING.md', 'docs', 'test', 'benchmarks']) {
+    assert.ok(!packageJson.files.includes(file), `${file} is not published`);
+  }
+});

@@ -10,7 +10,7 @@ Rhythmguard has one maintainer. This page is for whoever keeps it running while 
 | Publish a release of all three packages | Write access: creating a GitHub release runs `release.yml`, which publishes through npm trusted publishing. No npm token or npm account is involved |
 | Deprecate a broken version on npm | An npm maintainer on the three packages (`npm deprecate <pkg>@<version> "<reason>"`) |
 | Change repository variables (`HOSTED_GATE`, `RELEASE_ON_FARM`, `PUBLISH_COMPANIONS`) | Admin |
-| Answer a security report | Anyone with write access can acknowledge it; [`SECURITY.md`](../SECURITY.md) promises an acknowledgement within 72 hours |
+| Answer a security report | Anyone with write access can acknowledge it; [`SECURITY.md`](../../SECURITY.md) promises an acknowledgement within 72 hours |
 
 ## Ship a fix
 
@@ -19,7 +19,7 @@ Rhythmguard has one maintainer. This page is for whoever keeps it running while 
 3. Merge the pull request. Do not wait for pull-request checks: the local gate is the merge gate.
 4. Cut the release on a branch with `node scripts/release/prepare.mjs X.Y.Z`, which makes every version edit and runs the gate again; merge that pull request too.
 5. `gh release create vX.Y.Z --target <merge-sha> --title vX.Y.Z --notes-file .release-notes.md`.
-6. Check that `release.yml` and `Post Publish Smoke` are green, and that `npm view stylelint-plugin-rhythmguard@X.Y.Z version` answers. [`RELEASE_CHECKLIST.md`](./RELEASE_CHECKLIST.md) has the details and the failure cases.
+6. Check that `release.yml` and `Post Publish Smoke` are green, and that `npm view stylelint-plugin-rhythmguard@X.Y.Z version` answers. [`RELEASE_CHECKLIST.md`](../RELEASE_CHECKLIST.md) has the details and the failure cases.
 
 The release verify and the post-publish smoke run on GitHub-hosted runners, so a release does not depend on the maintainer's machines.
 

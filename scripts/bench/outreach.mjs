@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Drafts one audit issue per benchmark repository from the quiet benchmark
- * results (strategy B4 and 9.1). Writes docs/outreach/audits/<repo>.md and a
+ * results (strategy B4 and 9.1). Writes docs/internal/outreach/audits/<repo>.md and a
  * posting manifest at benchmarks/quiet/outreach.json; posting is a separate,
  * paced step so every draft can be read before anything leaves this machine.
  *
@@ -15,7 +15,7 @@ import { assessScale, topCounts } from './state-of-spacing.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const resultsDir = path.join(repoRoot, 'benchmarks', 'quiet', 'results');
-const outDir = path.join(repoRoot, 'docs', 'outreach', 'audits');
+const outDir = path.join(repoRoot, 'docs', 'internal', 'outreach', 'audits');
 const manifestOut = path.join(repoRoot, 'benchmarks', 'quiet', 'outreach.json');
 
 function githubSlug(url) {
@@ -106,5 +106,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const onlyIndex = process.argv.indexOf('--only');
   const only = onlyIndex !== -1 ? new Set(String(process.argv[onlyIndex + 1] || '').split(',').filter(Boolean)) : null;
   const entries = draftAll({ only });
-  process.stdout.write(`drafted ${entries.length} audit issues under docs/outreach/audits/\n`);
+  process.stdout.write(`drafted ${entries.length} audit issues under docs/internal/outreach/audits/\n`);
 }

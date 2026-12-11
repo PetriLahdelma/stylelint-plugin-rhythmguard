@@ -1,6 +1,6 @@
 # Rhythmguard Product Direction, September 2026
 
-> **Planning moved to [`ROADMAP.md`](../ROADMAP.md) on 2026-09-24.** That page replaces the sequencing in sections 6 and 9.10 below with a plan for October 2026 to June 2027, built on what the outreach and a review of the field showed since this document was written. The market analysis here still stands.
+> **Planning moved to [`ROADMAP.md`](../../ROADMAP.md) on 2026-09-24.** That page replaces the sequencing in sections 6 and 9.10 below with a plan for October 2026 to June 2027, built on what the outreach and a review of the field showed since this document was written. The market analysis here still stands.
 
 Date: 2026-09-05. Author: full-repo review after a two-month pause (last commit 2026-07-01).
 
@@ -159,14 +159,14 @@ Semver note, decided 2026-09-05: `scale: "auto"` ships opt-in in 2.2 together wi
 
 #### B2. Quiet benchmark
 
-Status 2026-09-05: harness shipped (`npm run bench:quiet`, results in [`QUIET_BENCHMARK.md`](./QUIET_BENCHMARK.md)). First run found that every repository fell back to `rhythmic-4`; fixing that (calc-wrapped tokens, Tailwind v4 base, prefixed names) and removing percentage findings from `prefer-token` were the first two defaults the benchmark bought. Remaining heuristic false positives were dominated by 1px hairlines. Decision 2026-09-05: hairlines (non-zero lengths of one CSS pixel or less) are exempt by default in all three scale rules via `allowHairlines`, with `allowHairlines: false` as the opt-out; shipped in 2.2 as a false-positive fix and explained in the `use-scale` rule doc.
+Status 2026-09-05: harness shipped (`npm run bench:quiet`, results in [`QUIET_BENCHMARK.md`](../QUIET_BENCHMARK.md)). First run found that every repository fell back to `rhythmic-4`; fixing that (calc-wrapped tokens, Tailwind v4 base, prefixed names) and removing percentage findings from `prefer-token` were the first two defaults the benchmark bought. Remaining heuristic false positives were dominated by 1px hairlines. Decision 2026-09-05: hairlines (non-zero lengths of one CSS pixel or less) are exempt by default in all three scale rules via `allowHairlines`, with `allowHairlines: false` as the opt-out; shipped in 2.2 as a false-positive fix and explained in the `use-scale` rule doc.
 
 
 Define "quiet" as findings a maintainer of the scanned repo would accept as real drift. Run `recommended` against twenty public design systems and shared-config consumers (start with Primer CSS, Gutenberg, Penpot, Liveblocks, Taiga UI, Koobiq, mittwald Flow, Bootstrap, Orbit, shadcn/ui) using the existing `scripts/bench` harness extended with a review-classification step. Publish results in `docs/QUIET_BENCHMARK.md` with a per-repo false-positive rate. Target under 5% before any outreach. The Digitaltableteur adoption already showed the required profile: warning level, autofix off, baseline ratchet. Anything the benchmark flags as systematic noise (reduced-motion overrides, generated assets, third-party CSS, `0.01ms`) becomes a default ignore or a documented allowance, not a per-consumer setting.
 
 #### B3. Embed kit for shared-config authors
 
-Status 2026-09-05: shipped. `configs/embed` and [`FOR_CONFIG_AUTHORS.md`](./FOR_CONFIG_AUTHORS.md). The guide also covers the case the first external adopter (doctor-school/ds-platform) solved on their own: tokens that live in a package or a Style Dictionary build, fed through `scaleSources`.
+Status 2026-09-05: shipped. `configs/embed` and [`FOR_CONFIG_AUTHORS.md`](../FOR_CONFIG_AUTHORS.md). The guide also covers the case the first external adopter (doctor-school/ds-platform) solved on their own: tokens that live in a package or a Style Dictionary build, fed through `scaleSources`.
 
 A short `docs/FOR_CONFIG_AUTHORS.md`: the exact `rules` block to add, why warning level, how consumers opt out per file, how consumers override the scale, the dependency footprint (zero hard deps, Stylelint 16 and 17), and the support commitment. Ship a `stylelint-plugin-rhythmguard/embed` config entry point that is `recommended` with `scale: "auto"` and warning severity and nothing else, so config authors have a stable one-liner that will not change shape between minors.
 
@@ -191,7 +191,7 @@ Design-system monorepos that already carry opinionated plugins (each is a large 
 - penpot/penpot, liveblocks/liveblocks, mastodon/share
 - koobiq/react-components, mittwald/flow, kiwicom/orbit, corex-ui/corex-ui, LouisMazel/maz-ui
 
-Method: open an issue, not a PR, attaching the audit and offering to maintain the config block. Accept "warning-level, one rule, off by default in strict mode" as a win. Record every response in `docs/outreach/embed-log.md` because the pattern of objections is the next backlog.
+Method: open an issue, not a PR, attaching the audit and offering to maintain the config block. Accept "warning-level, one rule, off by default in strict mode" as a win. Record every response in `docs/internal/outreach/embed-log.md` because the pattern of objections is the next backlog.
 
 #### B5. Upstream the scale-aware arbitrary-value rule
 
@@ -216,7 +216,7 @@ A developer in a repository we have never seen runs one command with no configur
 
 ### Deferred
 
-- MCP server or other agent-native surfaces. The audit JSON contract plus the `AGENTS.md` block in [`FOR_AGENTS.md`](./FOR_AGENTS.md) (shipped 2026-09-05) is enough for coding agents today.
+- MCP server or other agent-native surfaces. The audit JSON contract plus the `AGENTS.md` block in [`FOR_AGENTS.md`](../FOR_AGENTS.md) (shipped 2026-09-05) is enough for coding agents today.
 - Oxlint support for the ESLint plugin, until B6 triggers.
 - Any new property group, scale preset or reporter format.
 - Articles, newsletter submissions and conference proposals about features, until B4 has produced at least two embedded configs to write about. Data pieces from the benchmark are not deferred; see section 9.
@@ -257,7 +257,7 @@ The deferral in section 6 ("articles until B4 has produced two embedded configs"
 
 ### 9.1 The artifact: State of Spacing (issue #70)
 
-Status 2026-09-06: generator shipped (`npm run bench:state-of-spacing`, output in [`STATE_OF_SPACING.md`](./STATE_OF_SPACING.md) and `docs/state-of-spacing/<edition>.{md,json}`). Manifest widened to 57 repositories the same day and the edition regenerated over all of them. Audit issues drafted per repository by `npm run bench:outreach` and posted where the repository accepts free-form issues; repositories with blank issues switched off, issues disabled, archived, or hosted off GitHub are listed in [`outreach/embed-log.md`](./outreach/embed-log.md) for a person to handle through their channel. Publication of the edition as an article waits for those and for the first responses.
+Status 2026-09-06: generator shipped (`npm run bench:state-of-spacing`, output in [`STATE_OF_SPACING.md`](../STATE_OF_SPACING.md) and `docs/state-of-spacing/<edition>.{md,json}`). Manifest widened to 57 repositories the same day and the edition regenerated over all of them. Audit issues drafted per repository by `npm run bench:outreach` and posted where the repository accepts free-form issues; repositories with blank issues switched off, issues disabled, archived, or hosted off GitHub are listed in [`outreach/embed-log.md`](./outreach/embed-log.md) for a person to handle through their channel. Publication of the edition as an article waits for those and for the first responses.
 
 A standing report generated from the benchmark: every repository, its inferred scale and where it came from, off-scale count, cleanliness, top three values, top three properties, and the trend since the last edition. Published as `docs/STATE_OF_SPACING.md` from the same script that writes `QUIET_BENCHMARK.md`, cut as a dated edition each quarter, and posted once as an article with the table embedded. The framing is consistency, not shame: each row links to the audit the maintainer can run themselves, and the edition is published only after every repository in it has an issue with its audit attached (B4, which this makes concrete). Widen from 20 to 50 repositories before the first edition so no single team feels singled out. Rankings are what get quoted; the property table is what gets argued about, and argument is the goal.
 
@@ -271,7 +271,7 @@ A `spacing drift` badge for READMEs, the way coverage badges spread coverage too
 
 ### 9.4 Agents as the distribution channel that talks back (issue #69)
 
-Coding agents generate most new off-scale values and read `AGENTS.md`. Publish the [`FOR_AGENTS.md`](./FOR_AGENTS.md) block as installable skill packs where agents look for them: a Claude Code skill, a Cursor rules file, a Copilot instructions snippet, each one file and each linking back. An agent that runs `npx rhythmguard` on a user's repository puts the name into a conversation the maintainer never had to start. The MCP server stays deferred; the skill files are an afternoon.
+Coding agents generate most new off-scale values and read `AGENTS.md`. Publish the [`FOR_AGENTS.md`](../FOR_AGENTS.md) block as installable skill packs where agents look for them: a Claude Code skill, a Cursor rules file, a Copilot instructions snippet, each one file and each linking back. An agent that runs `npx rhythmguard` on a user's repository puts the name into a conversation the maintainer never had to start. The MCP server stays deferred; the skill files are an afternoon.
 
 ### 9.5 Fix pull requests, not only issues
 
