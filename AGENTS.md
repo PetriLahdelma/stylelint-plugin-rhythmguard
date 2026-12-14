@@ -12,8 +12,12 @@ Read before non-trivial work:
 - For broader retrieval, search adjacent concepts with `~/SAPDevelop/llm-wiki/wiki/tools/qmd-query.sh "stylelint-plugin-rhythmguard <task or topic>"`.
 - Open relevant pages under `~/SAPDevelop/llm-wiki/wiki` before deciding.
 
-Write after durable discoveries:
-- Capture decisions, reusable gotchas, cross-project patterns, source summaries, and project-state changes with `~/SAPDevelop/llm-wiki/wiki/tools/llm-wiki-capture.mjs --project "stylelint-plugin-rhythmguard" --kind decision --title "<title>" --summary "<what changed and why>"`.
-- Do not capture secrets, raw logs, transient TODOs, or live coordination state.
-- Do not edit compiled wiki pages from this repo. Capture first; the LLM-wiki ingest pass will file it into entities, concepts, patterns, or synthesis.
+Capture at the end of a task when one of these happened (one capture per trigger):
+- a PR merged with a decision or its reason (`--kind decision`);
+- a problem or gotcha cost more than about 15 minutes (`--kind gotcha`);
+- you saw a pattern that also shows up in another repo (`--kind pattern`);
+- a release, migration or infrastructure change landed (`--kind decision`).
+
+Command: `~/SAPDevelop/llm-wiki/wiki/tools/llm-wiki-capture.mjs --project "stylelint-plugin-rhythmguard" --kind <kind> --title "<title>" --summary "<what changed and why>"`.
+Never capture secrets, personal data, raw logs or transient TODOs. Do not edit compiled wiki pages from this repo; the wiki's ingest pass files captures into pages.
 <!-- LLM-WIKI:END -->
