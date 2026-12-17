@@ -27,7 +27,7 @@ jobs:
   check:
     name: findings match snapshots (pinned commits)
     if: github.event_name != 'schedule'
-    runs-on: [self-hosted, stylelint-plugin-rhythmguard]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,7 +43,7 @@ jobs:
   upstream:
     name: upstream HEADs (informational)
     if: github.event_name == 'schedule'
-    runs-on: [self-hosted, stylelint-plugin-rhythmguard]
+    runs-on: ubuntu-latest
     continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
