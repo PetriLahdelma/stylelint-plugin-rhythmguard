@@ -39,10 +39,16 @@ export function extractAgentsBlock(markdown) {
 /** Where spacing is written: stylesheets and the files that carry class strings. */
 export const PACK_GLOBS = ['**/*.css', '**/*.scss', '**/*.jsx', '**/*.tsx', '**/*.vue', '**/*.svelte', '**/*.astro', '**/*.html'];
 
+/**
+ * The skills CLI and the Claude Code plugin can be installed for a user, not a
+ * project, so their skill also loads where nobody has set Rhythmguard up.
+ */
+const NOT_SET_UP = 'If this project has no Rhythmguard dependency or config, nothing here is enforced yet. The audit still runs through `npx`; use it to check your own change, and do not install or configure anything unless the task asks for it.';
+
 const SOURCE_LINE = `Source: ${SOURCE} in the stylelint-plugin-rhythmguard repository (${SOURCE_URL}).`;
 
 /** The Claude Code skill, as init installs it and as the plugin ships it. */
-function claudeSkill(block, footer) {
+function claudeSkill(block, footer, preface = []) {
   return [
     '---',
     'name: rhythmguard',
@@ -57,6 +63,7 @@ function claudeSkill(block, footer) {
     ...PACK_GLOBS.map((glob) => `  - "${glob}"`),
     '---',
     '',
+    ...preface,
     block.trimEnd(),
     '',
     footer,
@@ -175,6 +182,8 @@ export function buildRepoFiles(block) {
       'license: MIT',
       '---',
       '',
+      NOT_SET_UP,
+      '',
       block.trimEnd(),
       '',
       `${SOURCE_LINE} Update it with \`npx skills update rhythmguard\`.\n`,
@@ -191,7 +200,7 @@ export function buildRepoFiles(block) {
       license: 'MIT',
       keywords: ['css', 'tailwindcss', 'spacing', 'design-tokens', 'stylelint', 'eslint'],
     }, null, 2)}\n`,
-    'plugins/rhythmguard/skills/rhythmguard/SKILL.md': claudeSkill(block, `${SOURCE_LINE}\n`),
+    'plugins/rhythmguard/skills/rhythmguard/SKILL.md': claudeSkill(block, `${SOURCE_LINE}\n`, [NOT_SET_UP, '']),
     '.claude-plugin/marketplace.json': `${JSON.stringify({
       name: 'rhythmguard',
       owner: { name: 'Petri Lahdelma', url: 'https://github.com/PetriLahdelma' },

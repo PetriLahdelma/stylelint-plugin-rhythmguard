@@ -127,8 +127,8 @@ Install the agent skill: `npx skills add PetriLahdelma/stylelint-plugin-rhythmgu
 Record today's drift once, then fail only on what a change adds:
 
 ```bash
-npx rhythmguard audit ./src --write-baseline
-npx rhythmguard audit ./src --since-baseline --fail-on-new-drift
+npx rhythmguard audit . --scale auto --write-baseline
+npx rhythmguard audit . --scale auto --since-baseline --fail-on-new-drift
 ```
 
 In GitHub Actions, [`PetriLahdelma/rhythmguard-action@v1`](https://github.com/PetriLahdelma/rhythmguard-action) runs the audit, annotates the diff, comments on the pull request and fails on new drift in one step. Token debt (a raw value a token could replace) stays in the report and fails the gate only with `--fail-on-new-token-debt`. `--format markdown` writes a pull-request report, `--format github` writes annotations, and a shields.io badge document puts the score in your README. Full reference in [docs/AUDIT.md](docs/AUDIT.md); the rollout recipe and the badge workflow are in [docs/CI_ADOPTION.md](docs/CI_ADOPTION.md). ESLint-only projects can use ESLint's bulk suppressions instead of a baseline file: [Adopting it on an existing codebase](packages/eslint-plugin-rhythmguard#adopting-it-on-an-existing-codebase).
@@ -155,9 +155,9 @@ A finding reads the same in the editor as on the command line, and links to its 
 The quickstart, `audit` and `--plan` never change a stylesheet or a component; they print. Until 4.0 labels each fix by whether it keeps the rendered output, one rule holds: fixes can move layout; run `--plan` first.
 
 ```bash
-npx rhythmguard audit ./src --plan
-npx rhythmguard fix ./src --value 10px --to "var(--space-sm)"
-npx rhythmguard fix ./src --value 10px --to "var(--space-sm)" --write
+npx rhythmguard audit . --scale auto --plan
+npx rhythmguard fix . --value 10px --to "var(--space-sm)"
+npx rhythmguard fix . --value 10px --to "var(--space-sm)" --write
 ```
 
 `--plan` turns the report into a proposed `decisions` section: adopt a value onto the scale, allow it, or snap it. `fix` executes one decision as one reviewable change; it is a dry run that lists every line it would change until you add `--write`. See [decisions](docs/AUDIT.md#decisions). `stylelint --fix` writes the nearest step wherever a rule has a fix, all at once; `fixToScale: false` on `use-scale` and `no-offscale-transform` keeps the findings and drops that fix. `eslint --fix` rewrites a class only to one that renders the same value: the ESLint rule offers the two nearest steps as editor suggestions, and `fixOffScale: "nearest"` makes `--fix` write the nearest step.
@@ -168,7 +168,7 @@ npx rhythmguard fix ./src --value 10px --to "var(--space-sm)" --write
 
 ## What it does not do
 
-It does not check colors or hex values, and the Stylelint rules do not see Tailwind class strings (the ESLint plugin does). It reads CSS and SCSS; Less and CSS-in-JS are not read, and the audit does not read component `<style>` blocks. In class strings it checks bracketed values (`p-[13px]`); a bare Tailwind v4 step such as `p-3.25` passes, as it does in every tool in [the comparison](docs/COMPARISON.md). Pair it with a color linter if you need one. Nor does it judge type for reading: whether a measure, a fluid heading or a number column works for the reader is the job of [Measured Type](#type-pair-it-with-measured-type).
+It reads source files, not the rendered page; to compare what a browser draws, use a visual regression tool. It does not check colors or hex values, and the Stylelint rules do not see Tailwind class strings (the ESLint plugin does). It reads CSS and SCSS; Less and CSS-in-JS are not read, and the audit does not read component `<style>` blocks. In class strings it checks bracketed values (`p-[13px]`); a bare Tailwind v4 step such as `p-3.25` passes, as it does in every tool in [the comparison](docs/COMPARISON.md). Pair it with a color linter if you need one. Nor does it judge type for reading: whether a measure, a fluid heading or a number column works for the reader is the job of [Measured Type](#type-pair-it-with-measured-type).
 
 ## Guides
 
@@ -184,12 +184,25 @@ It does not check colors or hex values, and the Stylelint rules do not see Tailw
 - Browser playground: [petrilahdelma.github.io/stylelint-plugin-rhythmguard](https://petrilahdelma.github.io/stylelint-plugin-rhythmguard/) runs the real rules, bundled for the browser, on CSS or SCSS you paste; `scale: "auto"`, tokens and fixes included, and a test proves it reports what Stylelint reports
 - Project: [Architecture](docs/ARCHITECTURE.md), [Roadmap](ROADMAP.md), [Product analysis, September 2026](docs/internal/STRATEGY_2026-09.md)
 
-## Seen in the wild
+## Who uses it
 
-Public links only. None of these projects endorses Rhythmguard.
+Rhythmguard is young (first release February 2026) and few public projects depend on it yet. You can check that yourself: [GitHub code search](https://github.com/search?q=%22stylelint-plugin-rhythmguard%22+path%3Apackage.json&type=code) lists the public repositories with it in `package.json`, the author's own included. npm download counts include CI and mirrors, so they do not count users.
+
+Do you run it? Say so in [Discussions](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/discussions). A project is listed here as a user only after it agrees.
+
+### Seen in the wild
+
+Public work on spacing scales that Rhythmguard had a part in. These projects are not listed as users, and none of them endorses it.
 
 - Materialize merged [#670](https://github.com/materializecss/materialize/pull/670) on 2026-10-12: its spacing scale as CSS variables, with six declarations snapped onto it, after an audit issue ([#665](https://github.com/materializecss/materialize/issues/665)). Rhythmguard's author opened the pull request at the maintainer's request.
 - Maintainers and contributors said in public issues where their spacing scale lives, and `scale: "auto"` reads those packages: WordPress Gutenberg ([#82502](https://github.com/WordPress/gutenberg/issues/82502)), NHS.UK Frontend ([#2085](https://github.com/nhsuk/nhsuk-frontend/issues/2085)), PatternFly ([#8579](https://github.com/patternfly/patternfly/issues/8579)), Primer ([#3166](https://github.com/primer/css/issues/3166)), mittwald Flow ([#3129](https://github.com/mittwald/flow/issues/3129)) and Mozilla Protocol ([#1132](https://github.com/mozilla/protocol/issues/1132)).
+
+## What you can rely on
+
+- **Maintenance.** One maintainer, who aims to answer issues and pull requests within a week ([CONTRIBUTING](CONTRIBUTING.md#review)) and to acknowledge security reports within 72 hours ([SECURITY](SECURITY.md#response-targets)). Releases are in the [changelog](CHANGELOG.md).
+- **Versioning.** Semver, with one exception to know about: until 4.0, a 3.x minor may add opt-in options, change defaults of the ESLint rule, and fix bugs in ways that remove findings or change which scale is detected ([policy](CONTRIBUTING.md#semver)). For example, 3.20.0 changed the audit's default scale and 3.21.0 turned off the ESLint rule's default autofix. New defaults that add findings wait for 4.0. If your CI gate must not move, pin an exact version.
+- **If the project slows down.** The [roadmap](ROADMAP.md#8-metrics-and-the-checkpoint) sets the fallback in advance: compatibility releases for Stylelint, ESLint and Node, and security fixes, without new features.
+- **Leaving.** It is a dev dependency under MIT and nothing in your CSS refers to it, apart from any disable comments you add. To remove it, uninstall the packages and delete its Stylelint and ESLint config, `.rhythmguardrc.json`, `.rhythmguard-baseline.json`, its entries in `eslint-suppressions.json`, the CI step, and whatever `init --agents` wrote: the marked block in `AGENTS.md` or `CLAUDE.md`, and the skill, Cursor and Copilot files.
 
 ## Type: pair it with Measured Type
 

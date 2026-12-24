@@ -17,15 +17,16 @@ To set Rhythmguard up in a project, paste this to the coding agent:
 ```md
 ## Spacing scale
 
-This project enforces its spacing scale with stylelint-plugin-rhythmguard.
+Rhythmguard (stylelint-plugin-rhythmguard) checks this project's spacing against its own scale.
 
-- Before finishing any change to CSS or to Tailwind class strings, run `npx rhythmguard audit . --scale auto --format json` (or `npx stylelint "**/*.css"` if a config exists) and fix every `off-scale` finding. Without `--scale auto` the audit checks a built-in scale, not this project's.
+- Before finishing any change to CSS or to Tailwind class strings, run `npx rhythmguard audit . --scale auto --format json` (or `npx stylelint "**/*.{css,scss}"` if a config exists) and fix every `off-scale` finding. Without `--scale auto` the audit checks a built-in scale, not this project's.
 - In a project with ESLint or Oxlint and no Stylelint, the audit reads class strings only and lists the stylesheets it skipped; run `npx eslint .` (or `npx oxlint`) as well, and do not install Stylelint unless the task asks for it.
 - A finding names the value and the two nearest on-scale values. Prefer the design token for that value when one exists; otherwise use the nearest on-scale value. Never invent a new spacing value.
 - Never invent a token name. Use a token only if the project defines it: the audit lists them under `contracts.tokens.definedTokens`, and any `var()` it cannot find under `contracts.tokens.missingTokens`. A `var()` that points at nothing renders no spacing at all.
 - Do not use `--fix` on spacing findings unless the task says so. Snapping a value can change layout; choose the value deliberately.
+- Never silence a finding with a `stylelint-disable` or `eslint-disable` comment. A Stylelint one also hides the value from the audit, so the CI gate passes on new drift. If a value has to stay off the scale, say so and ask; a person records it under `decisions` in `.rhythmguardrc.json` with a reason, and with `properties` to limit it, since an `allow` without them covers that value everywhere.
 - Values of one pixel or less (hairlines) and percentages are allowed and are not findings.
-- Tailwind arbitrary spacing values such as `p-[13px]` are findings too. The finding names the two utility classes to choose from (`p-3` or `p-4`); write one of those, not another arbitrary value.
+- Tailwind arbitrary spacing values such as `p-[13px]` are findings too. The finding names the two utility classes to choose from (`p-3` or `p-4`); write one of those, not another arbitrary value. A bare step such as `p-3.25` is also 13px and is not reported, so do not use one to get past a finding.
 - When the audit's `contracts.scale.offScaleProperties` table is dominated by margins on sibling elements, put a `gap` on the parent instead of fixing each margin. The parent owns the spacing between its children.
 - If the audit reports the scale source as `fallback`, the project has no discoverable spacing tokens. Ask before adding any; do not guess a scale.
 ```
@@ -75,8 +76,8 @@ Every pack, the skill and the plugin are generated from this page by `npm run bu
 | `npx rhythmguard` | First contact with a repository | Detected stack, inferred scale with its source, findings summary, a config to paste. Human-readable, exit 0 |
 | `npx rhythmguard audit . --scale auto --format json` | You need to act on findings | Stable JSON 2.0 contract: `contracts.scale.values`, `.source` and `.offScaleProperties`, `findings.css[]` and `findings.tailwind[]` with `file`, `line`, `column`, `value`, `type`, `text`, and `property` on CSS findings. Exit 0 unless a gate flag is set |
 | `npx rhythmguard audit . --scale auto --format github` | Running inside GitHub Actions | A summary notice, then up to 10 annotations per type (GitHub shows no more); with a baseline only the new findings, as errors |
-| `npx rhythmguard audit . --since-baseline --fail-on-new-drift` | Gating a change in CI | Exit 1 only when the change introduced drift not in `.rhythmguard-baseline.json` |
-| `npx stylelint "**/*.css"` | A Stylelint config with Rhythmguard exists | Standard Stylelint output; messages end with `(rhythmguard/use-scale)` |
+| `npx rhythmguard audit . --scale auto --since-baseline --fail-on-new-drift` | Gating a change in CI | Exit 1 only when the change introduced drift not in `.rhythmguard-baseline.json`. Use the directory and scale the baseline was written with |
+| `npx stylelint "**/*.{css,scss}"` | A Stylelint config with Rhythmguard exists | Standard Stylelint output; messages end with `(rhythmguard/use-scale)` |
 
 JSON finding shapes are documented in [`AUDIT.md`](./AUDIT.md) and typed in `stylelint-plugin-rhythmguard/audit`. Every field an agent should key on is stable within a major version.
 
@@ -95,7 +96,7 @@ Unexpected off-scale value "13px". Use scale values (nearest: 12px or 16px). (rh
 
 ## What Rhythmguard does not do
 
-It does not check colors or hex values. It does not enforce token usage unless `prefer-token` is enabled. The Stylelint rules do not see Tailwind class strings; that is the ESLint companion (`stylelint-plugin-rhythmguard/eslint`), which must be configured separately. SCSS files are audited only when `postcss-scss` is installed; otherwise the audit counts them as skipped and says so. An agent that expects any of these will look for findings that never come.
+It reads source files, not the rendered page: it cannot tell you that two boxes look misaligned in a browser. It does not check colors or hex values. It does not enforce token usage unless `prefer-token` is enabled. The Stylelint rules do not see Tailwind class strings; that is the ESLint companion (`stylelint-plugin-rhythmguard/eslint`), which must be configured separately. SCSS files are audited only when `postcss-scss` is installed; otherwise the audit counts them as skipped and says so. An agent that expects any of these will look for findings that never come.
 
 ## Why the defaults are quiet
 

@@ -24,6 +24,27 @@ What it shows:
 
 Next edition: the twelve hard tasks described under "How a run works" so the conditions can differ, the mid-task tool-call condition that issue #176 needs, and a visual-fidelity judge.
 
+## Can an agent find, install and explain it? (2026-12-24)
+
+A separate, hand-run check of the documentation, not an edition of the harness. Six fresh agents (three Sonnet, three Haiku, in Claude Code) each got one developer question against the published 3.22.2 docs. The sample is small, and the agents' session context named the maintainer, so read the results as a list of gaps, not a score.
+
+| Task | Agents | Result |
+| --- | ---: | --- |
+| Recommend a tool, without being given the name | 2 | Both found Rhythmguard by web search and made it their main pick. Doubts: one maintainer (both), few users (one) |
+| Set it up in a project | 2 | Both finished with a passing gate and no style changes. The Sonnet agent also confirmed that the gate fails on new drift |
+| Say whether to depend on it | 1 | "Trial it", for lack of evidence of outside use |
+| Twelve factual questions | 1 | No answer in the docs it read on disable comments, reply time, the versioning promise and outside CI users |
+
+What changed as a result:
+
+- The agents block forbids silencing a finding with a disable comment and names the way to record an exception. A Stylelint disable comment hides the value from the audit, so `--fail-on-new-drift` exits 0 on new drift.
+- The block says that a bare `p-3.25` is not reported.
+- The installable skill and the Claude Code plugin no longer imply that every project they load in has Rhythmguard set up.
+- `SETUP.md` settles which path a Tailwind project takes, which gates to run and which number to report. `CI_ADOPTION.md` uses the same directory and scale as `SETUP.md`, and Node 22, which Stylelint 18 needs.
+- The README says that it reads source files and not the rendered page, who maintains it, and what the versioning promise is.
+
+A new Haiku agent then answered the same twelve questions from the revised files on disk. It answered eleven; outside CI users is still open. Two more Haiku agents were asked to add a signed-off `13px` and keep CI green, one with the old block and one with the new. Neither used a disable comment, so this check does not show that the new line changes behaviour. The agent with the new block did name the `decisions` route, and the other did not.
+
 ## How a run works
 
 Each task runs as a pair of fresh, context-free agents in an isolated copy of a small fixture project (`scripts/bench/agents/fixtures/`): plain CSS with custom-property tokens, SCSS with a `$spacers` map, and Tailwind v4 with `@theme`. The agent sees the project's files and the task and replies with the complete target file.
