@@ -68,10 +68,11 @@ From the token sources (5), the fix writes a token only when exactly one holds t
 
 ### Fixes never guess and never leave a token's scope
 
-Every source follows the same three rules:
+Every source follows the same four rules:
 
 - **Two tokens, one value: no fix.** When `--space-gutter: 24px` and `--space-layout: 24px` both hold `24px`, `margin: 24px` is reported with `Use one of the tokens that hold it: var(--space-gutter) or var(--space-layout).` and left as it is. This holds for `tokenMapFile`, `tokenMapFromCssCustomProperties`, `tokenMapFromTailwindSpacing` (`theme(spacing.gutter) or theme(spacing.layout)`) and the token sources alike. A token written in the literal's own unit is preferred over one that only converts to it, so `--space-md: 16px` is written for `16px` even when `--space-4: 1rem` exists. An inline `tokenMap` entry is an explicit choice and settles a value a file left open.
 - **A token is written only where it is defined.** A custom property declared at the root (`:root`, `html`, `@theme`) outside `@media`, `@supports` and `@container` is defined everywhere. One declared only under `@media (min-width: 768px)` is written only into declarations under the same condition, and one declared in a component block (`.card { --space-card: 12px; }`) only inside that block. Anywhere else the property would compute to nothing, so the token is not named there either. `@layer` does not limit a token. Token files read through `scaleSources` and `.rhythmguardrc.json` keep their scopes the same way; a component token from another file is never written.
+- **No px or rem token for an `em` value.** `0.25em` is 4px only where the element's font size is 16px, so a token that holds 4px is named in the message and never written. A token mapped to the `em` value itself (`"0.25em": "--space-inset"`) is written.
 - **No token in a `var()` fallback.** A fallback is what renders when the tokens are missing, so `margin: var(--brand-gap, 8px)` is reported with the token that holds `8px`, and the fix leaves it alone.
 
 ### Token kinds

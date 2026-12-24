@@ -40,6 +40,15 @@ function isHairlineLength(parsedLength, baseFontSize) {
   return px !== null && px > 0 && px <= 1;
 }
 
+/**
+ * Whether a length follows the font size of the element it is set on. toPx()
+ * reads em through the root size, which is right only where the two match:
+ * good enough to report a value, never to rewrite it (fix-04).
+ */
+function followsElementFontSize(unit) {
+  return unit === 'em';
+}
+
 function toPx(number, unit, baseFontSize) {
   if (unit === '' || unit === 'px') {
     return number;
@@ -237,6 +246,7 @@ function pxAside(value, baseFontSize) {
 module.exports = {
   nearestText,
   fixedLengthValue,
+  followsElementFontSize,
   formatLength,
   formatNumber,
   fromPx,

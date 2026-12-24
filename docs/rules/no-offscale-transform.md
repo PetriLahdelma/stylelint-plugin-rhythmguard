@@ -41,7 +41,7 @@ Unexpected transform translation value "18px". Use scale values (nearest: 16px o
 
 ## Autofix
 
-Same deterministic nearest-value fix as `use-scale`, applied only to translation arguments. Set `fixToScale: false` to report without rewriting.
+Same deterministic nearest-value fix as `use-scale`, applied only to translation arguments. As there, an `em` value is reported and not rewritten. Set `fixToScale: false` to report without rewriting.
 
 ## Options
 

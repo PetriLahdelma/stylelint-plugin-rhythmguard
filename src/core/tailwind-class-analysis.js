@@ -1,6 +1,7 @@
 'use strict';
 
 const {
+  followsElementFontSize,
   formatLength,
   formatNumber,
   isHairlineLength,
@@ -327,7 +328,8 @@ function analyzeClassToken(token, options, scalePx) {
   const upper = replacementFor(nearest.upper);
 
   return {
-    fixedToken: beyondScale ? null : wrap(fixed.candidate),
+    // An em value gets none either: the step is only right at the root size.
+    fixedToken: beyondScale || followsElementFontSize(parsedLength.unit) ? null : wrap(fixed.candidate),
     // The classes for the two nearest steps, offered as editor suggestions.
     // Unlike `fixedToken`, the step past the top is offered too: a reader
     // picks it, nothing writes it unasked.

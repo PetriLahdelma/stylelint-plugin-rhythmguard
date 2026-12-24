@@ -161,7 +161,7 @@ Autofix rewrites a class only to one that renders the same value. With `reportEq
 
 Writes the utility class for the nearest scale step: `p-[13px]` becomes `p-3`, `md:-m-[13px]!` becomes `md:-m-3!`, `m-[-13px]` becomes `-m-3`, `-m-[-13px]` (two signs, a positive margin in Tailwind) becomes `m-3`, and `p-[0.8125rem]` becomes `p-3`. Variants, the negative sign and important markers are kept. The class number is the snapped px value divided by `spacingUnit` (Tailwind's `--spacing`, `0.25rem`: 4px by default, `baseFontSize / 4` when `baseFontSize` is set), so a scale of 4px multiples at a 16px root always produces a whole number and a 2px step produces `p-1.5`. At a 10px root a step is 2.5px, so `p-[1.3rem]` is fixed to `p-[1.2rem]` rather than `p-3`, which would be 7.5px there.
 
-`em` values keep the arbitrary form and their unit: `p-[1.1em]` becomes `p-[1em]`. Utility classes are root-relative, and an `em` value follows the element's own font size, so no class is the same length.
+`em` values are reported and never rewritten, also with `fixOffScale: "nearest"`: an `em` value follows the element's own font size, which the rule cannot see. The suggestions keep the arbitrary form and the unit (`p-[1em]` and `p-[1.5em]` for `p-[1.1em]`), since utility classes are root-relative.
 
 When the snapped value is not a quarter step of the unit, the fix keeps the arbitrary form and writes the nearest step inside it (`p-[4px]`). Tailwind v4 generates any quarter step; v3 generates the quarter steps of its default scale up to `3.5` and whole numbers above, so a v3 project whose scale needs `p-4.5` should set `spacingUnit: false` to keep the arbitrary-value fix.
 

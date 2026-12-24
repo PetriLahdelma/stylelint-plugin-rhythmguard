@@ -50,3 +50,9 @@ test('replaceLength can be limited to some properties and can write a literal', 
   const { css } = run('.a { margin: 10px; padding: 10px; }', { px: 10, properties: ['margin'], replacement: '8px' });
   assert.equal(css, '.a { margin: 8px; padding: 10px; }');
 });
+
+test('replaceLength rewrites an em literal only when the value asked for is in em', () => {
+  const source = '.a { font-size: 32px; padding: 0.25em 4px; margin: -0.25em 0.25rem; }';
+  assert.equal(run(source, { px: 4, replacement: '8px' }).css, '.a { font-size: 32px; padding: 0.25em 8px; margin: -0.25em 8px; }');
+  assert.equal(run(source, { em: 0.25, px: 4, replacement: '0.5em' }).css, '.a { font-size: 32px; padding: 0.5em 4px; margin: calc(-1 * 0.5em) 0.25rem; }');
+});
