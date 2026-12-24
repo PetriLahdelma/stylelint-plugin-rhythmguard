@@ -1,8 +1,8 @@
 'use strict';
 
 const { propertyKindOf } = require('../core/css-vocabulary');
-const { decisionFor } = require('../core/decisions');
-const { formatLength, nearestScaleValues, normalizeScale, parseLengthToken, toPx } = require('../core/length');
+const { decisionFor, decisionInUnitOf } = require('../core/decisions');
+const { emNumber, formatLength, nearestScaleValues, normalizeScale, parseLengthToken, toPx } = require('../core/length');
 
 /**
  * Decisions applied to audit findings, and the plan that proposes them.
@@ -10,9 +10,17 @@ const { formatLength, nearestScaleValues, normalizeScale, parseLengthToken, toPx
  * ones stay. The plan lists every off-scale value seen, keeping decisions
  * already written and adding `undecided` entries for the rest.
  */
+function findingValue(finding) {
+  return finding.value || finding.rawValue;
+}
+
+/** 'em' for an em finding, 'px' for the rest: what decides which decision applies first. */
+function findingUnit(finding) {
+  return emNumber(findingValue(finding)) === null ? 'px' : 'em';
+}
+
 function findingPx(finding, baseFontSize) {
-  const raw = finding.value || finding.rawValue;
-  const parsed = typeof raw === 'string' ? parseLengthToken(raw.trim()) : null;
+  const parsed = parseLengthToken(findingValue(finding));
   return parsed ? toPx(Math.abs(parsed.number), parsed.unit || 'px', baseFontSize) : null;
 }
 
@@ -30,7 +38,7 @@ function applyDecisions({ baseFontSize, cssFindings, decisions, tailwindFindings
       return true;
     }
     const px = findingPx(finding, baseFontSize);
-    const decision = px === null ? null : decisionFor(px, findingProperty(finding), decisions);
+    const decision = px === null ? null : decisionFor(px, findingProperty(finding), decisions, findingUnit(finding));
     if (decision && (decision.decision === 'adopt' || decision.decision === 'allow')) {
       suppressed += 1;
       return false;
@@ -70,6 +78,8 @@ function createFindingScaleResolver({ baseFontSize, groupScales, scale }) {
  * scale it was checked against, and the decision so far (`undecided` for
  * anything nobody has looked at). A value found in groups with different
  * scales (`15px` as a font size and as a padding) gets one entry per scale.
+ * `10px` and `0.625em` are two entries, since `rhythmguard fix` rewrites them
+ * apart; `10px` and `0.625rem` are one.
  */
 function buildDecisionPlan({ baseFontSize, decisions, groupScales = {}, offScaleFindings, scale }) {
   const scaleOf = createFindingScaleResolver({ baseFontSize, groupScales, scale });
@@ -79,10 +89,11 @@ function buildDecisionPlan({ baseFontSize, decisions, groupScales = {}, offScale
     const px = findingPx(finding, baseFontSize);
     if (px === null) continue;
     const checkedAgainst = scaleOf(finding);
-    const key = `${px}|${checkedAgainst.key}`;
-    const group = groups.get(key) || { count: 0, properties: new Map(), px, scale: checkedAgainst, spellings: new Map() };
+    const unit = findingUnit(finding);
+    const key = `${px}|${unit}|${checkedAgainst.key}`;
+    const group = groups.get(key) || { count: 0, properties: new Map(), px, scale: checkedAgainst, spellings: new Map(), unit };
     group.count += 1;
-    const spelling = (finding.value || finding.rawValue).trim();
+    const spelling = findingValue(finding).trim();
     group.spellings.set(spelling, (group.spellings.get(spelling) || 0) + 1);
     const property = findingProperty(finding);
     if (property) group.properties.set(property, (group.properties.get(property) || 0) + 1);
@@ -94,13 +105,21 @@ function buildDecisionPlan({ baseFontSize, decisions, groupScales = {}, offScale
     const nearest = scalePx ? nearestScaleValues(px, scalePx) : null;
     return nearest ? [formatLength(nearest.lower, 'px'), formatLength(nearest.upper, 'px')] : [];
   };
-  const groupsForPx = (px) => [...groups.values()].filter((group) => group.px === px);
+  // A group takes the decisions in its own unit. With none there, an adopt or
+  // allow in the other unit covers it, as it does in the rules; a snap does not,
+  // because `rhythmguard fix --decided` would leave the group as it is.
+  const covers = (decision, group) => {
+    if (decision.px !== group.px) return false;
+    if (decisionInUnitOf(decision, group.unit)) return true;
+    return (decision.decision === 'adopt' || decision.decision === 'allow')
+      && !decisions.some((other) => other.px === group.px && decisionInUnitOf(other, group.unit));
+  };
 
   const entries = [];
   const decided = new Set();
   for (const decision of decisions || []) {
-    const found = groupsForPx(decision.px);
-    decided.add(decision.px);
+    const found = [...groups.values()].filter((group) => covers(decision, group));
+    for (const group of found) decided.add(group);
     // A decision covers the value on every property it names; its nearest steps
     // come from the one scale its findings were checked against, if just one.
     const scales = [...new Set(found.map((group) => group.scale))];
@@ -115,7 +134,7 @@ function buildDecisionPlan({ baseFontSize, decisions, groupScales = {}, offScale
     });
   }
   for (const group of groups.values()) {
-    if (decided.has(group.px)) continue;
+    if (decided.has(group)) continue;
     entries.push({
       value: mostCommon(group.spellings)[0],
       decision: 'undecided',

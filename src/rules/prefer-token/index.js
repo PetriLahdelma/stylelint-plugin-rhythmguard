@@ -76,9 +76,10 @@ function listTokens(tokens) {
  * #221). A key several tokens hold returns those that fit the property as
  * `candidates` and no token: the rule names them and fixes nothing (fix-06).
  * A token an em value only reaches through px is `namedOnly`: at another font
- * size it is another length, so the rule names it and does not write it.
+ * size it is another length, so the rule names it and does not write it. So is
+ * a token defined in em that a px or rem value reaches through px (`emTokens`).
  */
-function resolveTokenReplacement(tokenMap, ambiguous, raw, parsedLength, options, prop) {
+function resolveTokenReplacement({ ambiguous, emTokens, tokenMap }, raw, parsedLength, options, prop) {
   const unit = parsedLength.unit || 'px';
   const negative = parsedLength.number < 0;
   // [key, negate, namedOnly]: the literal as written, then normalized, then in px.
@@ -94,7 +95,8 @@ function resolveTokenReplacement(tokenMap, ambiguous, raw, parsedLength, options
     }
   }
 
-  for (const [key, negate, namedOnly = false] of lookups) {
+  for (const [key, negate, throughPx = false] of lookups) {
+    const isNamedOnly = (token) => throughPx || (Object.hasOwn(emTokens, key) && emTokens[key].includes(token));
     if (Object.prototype.hasOwnProperty.call(ambiguous, key)) {
       const candidates = ambiguous[key].filter((token) => tokenFitsProperty(token, prop));
       if (candidates.length === 0) {
@@ -103,11 +105,11 @@ function resolveTokenReplacement(tokenMap, ambiguous, raw, parsedLength, options
       if (candidates.length > 1) {
         return { candidates };
       }
-      return { namedOnly, replacement: negate ? negateReplacement(candidates[0]) : candidates[0], token: candidates[0] };
+      return { namedOnly: isNamedOnly(candidates[0]), replacement: negate ? negateReplacement(candidates[0]) : candidates[0], token: candidates[0] };
     }
     if (Object.prototype.hasOwnProperty.call(tokenMap, key)) {
       const token = tokenMap[key];
-      return { namedOnly, replacement: negate ? negateReplacement(token) : token, token };
+      return { namedOnly: isNamedOnly(token), replacement: negate ? negateReplacement(token) : token, token };
     }
   }
 
@@ -178,9 +180,11 @@ const ruleFunction = (primary, secondaryOptions) => {
     const tokenRegex = createTokenRegex(options.tokenPattern, { result, root, ruleName });
     const origins = {};
     const ambiguous = {};
+    const emTokens = {};
     const loaderWarnings = [];
     const tokenMap = buildEffectiveTokenMap({
       ambiguous,
+      emTokens,
       options,
       origins,
       root,
@@ -232,7 +236,7 @@ const ruleFunction = (primary, secondaryOptions) => {
       // there (fix-02).
       const reportNode = (node, parsedLength, position = null, avoidTokens = []) => {
         const fixable = !sassOperands.has(node) && avoidTokens.length === 0;
-        const mapped = resolveTokenReplacement(tokenMap, ambiguous, node.value, parsedLength, options, prop);
+        const mapped = resolveTokenReplacement({ ambiguous, emTokens, tokenMap }, node.value, parsedLength, options, prop);
         if (mapped && mapped.candidates) {
           if (mapped.candidates.some((candidate) => avoidTokens.includes(replacementToken(candidate)))) {
             return;

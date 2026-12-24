@@ -114,7 +114,7 @@ function renderMarkdown(report, options = {}) {
     lines.push('- Keep Rhythmguard in CI to prevent new drift.');
   } else {
     const command = options.auditCommand || auditCommand({ dir: report.directory });
-    lines.push(`- Propose one decision per off-scale value with ${markdownCode(`${command} --plan`)}, then rewrite each decided value with ${markdownCode('npx rhythmguard fix <dir> --value <px> --to <step or token>')}. Snapping every value at once can move layout.`);
+    lines.push(`- Propose one decision per off-scale value with ${markdownCode(`${command} --plan`)}, then rewrite each decided value with ${markdownCode('npx rhythmguard fix <dir> --value <length> --to <step or token>')}. Snapping every value at once can move layout.`);
     lines.push('- Review Tailwind arbitrary spacing values with UX/design-system owners.');
     lines.push('- Convert repeated raw on-scale values into existing design tokens.');
   }
