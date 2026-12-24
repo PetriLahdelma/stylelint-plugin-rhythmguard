@@ -65,7 +65,7 @@ test('runTask drives before, with-findings and rules-only through a scripted mod
   assert.deepEqual([record.rulesOnly.findings, record.rulesOnly.rounds, record.rulesOnly.outcome], [3, 2, 'non-convergent']);
   assert.equal(prompts.length, 1 + 1 + 2, 'one generation, one correction, two control rounds');
   assert.ok(prompts[1].includes('src/notice.css:1'), 'findings name the file and line');
-  assert.ok(prompts[2].includes('This project enforces its spacing scale'), 'the control gets the agents block');
+  assert.ok(prompts[2].includes("checks this project's spacing against its own scale"), 'the control gets the agents block');
   assert.ok(record.after.cost > 0 && record.rulesOnly.cost > record.after.cost);
 });
 

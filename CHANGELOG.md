@@ -10,7 +10,8 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 - The agents block (`init --agents`, the skill and the Claude Code plugin) tells agents not to silence a finding with a disable comment, which also hides it from the audit and the CI gate, and names `decisions` in `.rhythmguardrc.json` as the route for an exception. It also says that a bare `p-3.25` is not reported.
 - The skill and the Claude Code plugin say what to do in a project that has not set Rhythmguard up: check your own change and install nothing.
-- `docs/SETUP.md` and `docs/CI_ADOPTION.md` agree on the directory, the scale, the gates and the Node version.
+- `docs/SETUP.md`, `docs/CI_ADOPTION.md`, `docs/FOR_AGENTS.md`, `docs/TAILWIND.md` and the READMEs write the baseline and run the gate on the same directory with `--scale auto`. The CI guide uses Node 22.
+- `CONTRIBUTING.md` states what 3.x minors may still change until 4.0, as Amendment 2 decided on 2026-11-05.
 - The README has "Who uses it" and "What you can rely on", and says that Rhythmguard reads source files, not the rendered page.
 
 ## [3.22.2] - 2026-12-11

@@ -91,6 +91,8 @@ Rhythmguard is in a feature freeze until 4.0 (plan: [`docs/internal/COUNCIL_2027
 - Less support, an MCP server, or a port to `@eslint/css` (#173, #175, #176 say what would reopen them);
 - any change to message text in a patch release.
 
+[Amendment 2](./docs/internal/COUNCIL_2027-2028.md#amendment-2-2026-11-05-fix-what-lies-first-then-40-as-a-tested-contract) sets what 3.x minors may still ship: bug fixes that remove findings, fixes or gate failures, opt-in behaviour for a verified defect or a named user, and defaults of the ESLint rule. Any default that adds findings waits for 4.0.
+
 Always welcome: bug fixes with a failing test, false-positive reports, token-source fixes (Style Dictionary, DTCG, Sass maps, token packages), docs, benchmark rows and drift labels, and compatibility work for new Node, Stylelint and ESLint versions.
 
 ## Where things live
@@ -114,6 +116,8 @@ Always welcome: bug fixes with a failing test, false-positive reports, token-sou
 - Patch: bug fixes, docs, internal changes.
 - Minor: new options, presets, sources, or behaviour that does not change existing reports.
 - Major: any change to default reports for existing configs, to autofix behaviour, or to exported entry points.
+
+Until 4.0 there is one exception, from [Amendment 2](./docs/internal/COUNCIL_2027-2028.md#amendment-2-2026-11-05-fix-what-lies-first-then-40-as-a-tested-contract): a 3.x minor may ship bug fixes that remove findings, fixes or gate failures, and may change defaults of the ESLint rule (3.21.0 turned off its default autofix). A misconfigured token source may start failing, because a silent pass is a bug.
 
 `configs/recommended`, `configs/strict`, `configs/tailwind`, `configs/motion` and `configs/embed` stay stable within a major. The `embed` config's shape is frozen within a major because shared configs depend on it.
 

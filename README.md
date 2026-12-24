@@ -127,8 +127,8 @@ Install the agent skill: `npx skills add PetriLahdelma/stylelint-plugin-rhythmgu
 Record today's drift once, then fail only on what a change adds:
 
 ```bash
-npx rhythmguard audit ./src --scale auto --write-baseline
-npx rhythmguard audit ./src --scale auto --since-baseline --fail-on-new-drift
+npx rhythmguard audit . --scale auto --write-baseline
+npx rhythmguard audit . --scale auto --since-baseline --fail-on-new-drift
 ```
 
 In GitHub Actions, [`PetriLahdelma/rhythmguard-action@v1`](https://github.com/PetriLahdelma/rhythmguard-action) runs the audit, annotates the diff, comments on the pull request and fails on new drift in one step. Token debt (a raw value a token could replace) stays in the report and fails the gate only with `--fail-on-new-token-debt`. `--format markdown` writes a pull-request report, `--format github` writes annotations, and a shields.io badge document puts the score in your README. Full reference in [docs/AUDIT.md](docs/AUDIT.md); the rollout recipe and the badge workflow are in [docs/CI_ADOPTION.md](docs/CI_ADOPTION.md). ESLint-only projects can use ESLint's bulk suppressions instead of a baseline file: [Adopting it on an existing codebase](packages/eslint-plugin-rhythmguard#adopting-it-on-an-existing-codebase).
@@ -155,9 +155,9 @@ A finding reads the same in the editor as on the command line, and links to its 
 The quickstart, `audit` and `--plan` never change a stylesheet or a component; they print. Until 4.0 labels each fix by whether it keeps the rendered output, one rule holds: fixes can move layout; run `--plan` first.
 
 ```bash
-npx rhythmguard audit ./src --plan
-npx rhythmguard fix ./src --value 10px --to "var(--space-sm)"
-npx rhythmguard fix ./src --value 10px --to "var(--space-sm)" --write
+npx rhythmguard audit . --scale auto --plan
+npx rhythmguard fix . --value 10px --to "var(--space-sm)"
+npx rhythmguard fix . --value 10px --to "var(--space-sm)" --write
 ```
 
 `--plan` turns the report into a proposed `decisions` section: adopt a value onto the scale, allow it, or snap it. `fix` executes one decision as one reviewable change; it is a dry run that lists every line it would change until you add `--write`. See [decisions](docs/AUDIT.md#decisions). `stylelint --fix` writes the nearest step wherever a rule has a fix, all at once; `fixToScale: false` on `use-scale` and `no-offscale-transform` keeps the findings and drops that fix. `eslint --fix` rewrites a class only to one that renders the same value: the ESLint rule offers the two nearest steps as editor suggestions, and `fixOffScale: "nearest"` makes `--fix` write the nearest step.
@@ -200,9 +200,9 @@ Public work on spacing scales that Rhythmguard had a part in. These projects are
 ## What you can rely on
 
 - **Maintenance.** One maintainer, who aims to answer issues and pull requests within a week ([CONTRIBUTING](CONTRIBUTING.md#review)) and to acknowledge security reports within 72 hours ([SECURITY](SECURITY.md#response-targets)). Releases are in the [changelog](CHANGELOG.md).
-- **Versioning.** Semver. Default findings for an existing config, autofix behaviour and entry points change only in a major version ([policy](CONTRIBUTING.md#semver)). New features are frozen until 4.0; fixes and compatibility work continue.
+- **Versioning.** Semver, with one exception to know about: until 4.0, a 3.x minor may add opt-in options, change defaults of the ESLint rule, and fix bugs in ways that remove findings or change which scale is detected ([policy](CONTRIBUTING.md#semver)). For example, 3.20.0 changed the audit's default scale and 3.21.0 turned off the ESLint rule's default autofix. New defaults that add findings wait for 4.0. If your CI gate must not move, pin an exact version.
 - **If the project slows down.** The [roadmap](ROADMAP.md#8-metrics-and-the-checkpoint) sets the fallback in advance: compatibility releases for Stylelint, ESLint and Node, and security fixes, without new features.
-- **Leaving.** It is a dev dependency under MIT and nothing in your CSS refers to it, apart from any disable comments you add. To remove it, delete its config, baseline and CI step.
+- **Leaving.** It is a dev dependency under MIT and nothing in your CSS refers to it, apart from any disable comments you add. To remove it, uninstall the packages and delete its Stylelint and ESLint config, `.rhythmguardrc.json`, `.rhythmguard-baseline.json`, its entries in `eslint-suppressions.json`, the CI step, and whatever `init --agents` wrote: the marked block in `AGENTS.md` or `CLAUDE.md`, and the skill, Cursor and Copilot files.
 
 ## Type: pair it with Measured Type
 

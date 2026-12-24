@@ -161,8 +161,8 @@ The comparison script runs this block as written, on a JSX file of spacing, widt
 @shadcn/lint does not read stylesheets, so the stylesheet side stays with Stylelint and the audit, whose baseline covers class strings too:
 
 ```bash
-npx rhythmguard audit . --write-baseline
-npx rhythmguard audit . --since-baseline --fail-on-new-drift
+npx rhythmguard audit . --scale auto --write-baseline
+npx rhythmguard audit . --scale auto --since-baseline --fail-on-new-drift
 ```
 
 For the ESLint side alone, ESLint's bulk suppressions (ESLint 9.24 or newer) record today's findings for both plugins, so CI fails only on new ones:

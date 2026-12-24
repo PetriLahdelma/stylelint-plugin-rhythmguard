@@ -27,14 +27,14 @@ No install, no config. It detects your stack and token files, infers your spacin
 ## Commands
 
 ```bash
-npx rhythmguard audit ./src --format markdown                  # a report to share in a pull request
-npx rhythmguard audit ./src --write-baseline                   # record today's drift
-npx rhythmguard audit ./src --since-baseline --fail-on-new-drift   # in CI: fail only on new drift
-npx rhythmguard audit ./src --format github                    # inline annotations in GitHub Actions
-npx rhythmguard audit ./src --plan                             # propose a decision for every off-scale value
-npx rhythmguard fix ./src --value 10px --to "var(--space-sm)"  # one decision as one reviewable change
-npx rhythmguard init                                           # starter config for your stack
-npx rhythmguard doctor                                         # check the setup
+npx rhythmguard audit . --scale auto --format markdown                     # a report to share in a pull request
+npx rhythmguard audit . --scale auto --write-baseline                      # record today's drift
+npx rhythmguard audit . --scale auto --since-baseline --fail-on-new-drift  # in CI: fail only on new drift
+npx rhythmguard audit . --scale auto --format github                       # inline annotations in GitHub Actions
+npx rhythmguard audit . --scale auto --plan                                # propose a decision for every off-scale value
+npx rhythmguard fix . --value 10px --to "var(--space-sm)"                  # one decision as one reviewable change
+npx rhythmguard init                                                       # starter config for your stack
+npx rhythmguard doctor                                                     # check the setup
 ```
 
 Reports come as text, Markdown, JSON, HTML, GitHub annotations or a README badge. Full reference: [docs/AUDIT.md](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/docs/AUDIT.md). In GitHub Actions, [`PetriLahdelma/rhythmguard-action`](https://github.com/PetriLahdelma/rhythmguard-action) runs the audit, comments on the pull request and fails on new drift in one step.

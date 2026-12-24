@@ -11,7 +11,7 @@ npx rhythmguard audit . --scale auto --write-baseline
 git add .rhythmguard-baseline.json
 ```
 
-`--scale auto` checks against the scale in your own tokens; without it, and without a scale in `.rhythmguardrc.json`, the audit uses the built-in default. Use the same directory and scale here and in CI.
+`--scale auto` checks against the scale in your own tokens; without it, and without a scale in `.rhythmguardrc.json`, the audit uses the built-in default. Use the same directory and scale here and in CI: a gate on a narrower directory misses new drift outside it, and one on a wider directory or another scale fails on old drift.
 
 The baseline records known findings. Future checks can compare against it without forcing a full cleanup first.
 
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: PetriLahdelma/rhythmguard-action@v1
         with:
-          directory: src
+          directory: .
 ```
 
 Once a baseline is committed (step 1 below), add `require-baseline: "true"` so that deleting or renaming it fails the job instead of quietly switching the comparison off. The action runs the `rhythmguard` CLI package at `^3` unless `version` says otherwise; versions of the action before 1.1.0 ran the plugin package, which since 3.16.0 has no Stylelint of its own and cannot read stylesheets there.
@@ -89,7 +89,7 @@ Stylelint 17 removed its built-in GitHub formatter. The audit CLI can emit GitHu
 
 ```yaml
       - name: Rhythmguard annotations
-        run: npx rhythmguard audit ./src --format github
+        run: npx rhythmguard audit . --scale auto --format github
 ```
 
 Run it from the repository root so `file=` paths match the checked-out tree. Combine with `--since-baseline --fail-on-new-drift` to annotate everything but fail only on new drift. `--output` works with this format too if you prefer to `cat` the file in a later step.
@@ -99,14 +99,14 @@ Run it from the repository root so `file=` paths match the checked-out tree. Com
 The markdown output is designed for review comments:
 
 ```bash
-npx rhythmguard audit ./src --format markdown --output rhythmguard-report.md
+npx rhythmguard audit . --scale auto --format markdown --output rhythmguard-report.md
 gh pr comment "$PR_NUMBER" --body-file rhythmguard-report.md
 ```
 
 If you prefer generated artifacts, use HTML:
 
 ```bash
-npx rhythmguard audit ./src --format html --output rhythmguard-report.html
+npx rhythmguard audit . --scale auto --format html --output rhythmguard-report.html
 ```
 
 ## 4. Tighten gradually
@@ -121,7 +121,7 @@ Recommended rollout order:
 Keep motion checks opt-in until the team has reviewed local false positives:
 
 ```bash
-npx rhythmguard audit ./src --include-motion --format markdown
+npx rhythmguard audit . --scale auto --include-motion --format markdown
 ```
 
 ## 5. Show a badge
@@ -146,7 +146,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx rhythmguard audit ./src --scale auto --format badge --output badges/spacing.json
+      - run: npx rhythmguard audit . --scale auto --format badge --output badges/spacing.json
       - name: Publish to the badges branch
         run: |
           git config user.name github-actions
