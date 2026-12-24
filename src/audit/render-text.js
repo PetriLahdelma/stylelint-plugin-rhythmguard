@@ -32,6 +32,7 @@ function renderText(report, options = {}) {
     ...(report.scanned && report.scanned.nonAuthoredSkipped > 0 ? [`  Non-authored skipped     ${String(report.scanned.nonAuthoredSkipped).padStart(4)}  (vendored, minified or built CSS; --include-non-authored audits them)`] : []),
     ...(report.scanned && report.scanned.linksOutsideRoot > 0 ? [`  Links not followed       ${String(report.scanned.linksOutsideRoot).padStart(4)}  (they point outside the scanned directory)`] : []),
     ...(parseErrors(report).length > 0 ? [`  Parse errors             ${String(parseErrors(report).length).padStart(4)}  (not audited)`] : []),
+    ...(report.summary && report.summary.disabledFindings > 0 ? [`  Hidden by disables       ${String(report.summary.disabledFindings).padStart(4)}  (stylelint-disable comments; --ignore-disables counts them)`] : []),
     `  Files with issues        ${String(report.filesWithIssues).padStart(4)}`,
     `  Scale cleanliness        ${scoreBar(report.scaleCleanliness)}  ${report.scaleCleanliness}%`,
   ];

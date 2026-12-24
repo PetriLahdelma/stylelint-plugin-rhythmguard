@@ -6,6 +6,11 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- `rhythmguard audit --ignore-disables` (`"ignoreDisables": true` under `audit` in `.rhythmguardrc.json`, `ignoreDisables` in the API) counts findings under `stylelint-disable` comments, so a comment can no longer carry new drift past `--fail-on-new-drift`. Turn it on before writing the baseline, or write the baseline again. Off by default in 3.x, so no existing gate changes; 4.0 turns it on.
+- The audit says how many findings `stylelint-disable` comments hide, in the text, Markdown, HTML and GitHub outputs when there are any, and as `summary.disabledFindings` in JSON. The number is in no other count.
+
 ## [3.23.0] - 2026-12-24
 
 ### Fixed

@@ -118,6 +118,7 @@ Four rules follow from that:
   - Node floor 22.22. Stylelint 16, 17 and 18 all supported.
   - `fixWith: "token"` becomes the default, as promised in 3.6.0.
   - One default scale for the rules, the audit and the ESLint rule. Today the audit and the ESLint rule default to seven steps and the Stylelint rules to ten, so the editor and CI can disagree.
+  - `audit.ignoreDisables` is on by default, so a `stylelint-disable` comment no longer hides new drift from the gate (opt-in in 3.x).
   - Findings carry structured metadata on the warning, so the audit no longer parses message text.
   - `docs/MIGRATING_TO_4.md`.
 - **4.1: `use-scale` for `@eslint/css`** ([#173](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/issues/173)). One `eslint.config.js` for plain CSS and class strings with the same scale. It reaches teams without Stylelint, ESLint's MCP server and Copilot code review. It shares fixtures with the Stylelint rule, and a contract test requires identical findings.

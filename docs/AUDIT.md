@@ -214,6 +214,7 @@ Shared settings go in `.rhythmguardrc.json`, loaded automatically when present. 
     "includeMotion": false,
     "includeNonAuthored": false,
     "checkMathBounds": false,
+    "ignoreDisables": true,
     "scales": { "typography": [14, 16, 18, 20, 24, 32, 40] },
     "tokenCandidateMinCount": 2,
     "minCleanliness": 90,
@@ -252,6 +253,14 @@ Baseline files carry `formatVersion: 3`. Files written by 3.x up to 3.11.0 (`for
 
 A git-scoped run judges only the files it scanned. With `--staged` or `--since`, `--since-baseline` counts a baseline finding as resolved only when its file was scanned, and `--write-baseline` replaces the entries for the scanned files and keeps every other entry, so a scoped run never shrinks the baseline (a `formatVersion: 1` baseline has to be rewritten by a full run first). In any run, a finding in a stylesheet that was skipped, ignored or failed to parse is neither resolved nor new.
 
+## Disable comments
+
+A `stylelint-disable` comment hides its findings from the audit too, so by default a commented line with new drift passes the gate. The reports say how many findings are hidden (`summary.disabledFindings` in JSON), counting each rule that would have reported.
+
+With `"ignoreDisables": true` under `audit` in `.rhythmguardrc.json` (`--ignore-disables`, or `ignoreDisables: true` in the API), those findings are ordinary ones: they count in totals, cleanliness, baselines and every gate. Then the way to accept a value is a [decision](#decisions) with a reason, or the baseline. Stylelint itself still honours the comments.
+
+Turn it on before you write the baseline. In a project that already has one, run `--write-baseline` again after turning it on, or the values already under comments count as new. Set it in the config file rather than on one command, so the baseline and the gate always agree. It is off by default in 3.x, so existing gates do not change; 4.0 turns it on.
+
 ## Missing tokens
 
 The token contract lists every spacing token a stylesheet uses in `var()` that nothing defines (`contracts.tokens.missingTokens`, `summary.missingTokens`). With `--report-missing-tokens` (`reportMissingTokens: true` in the API, `"reportMissingTokens": true` under `audit` in `.rhythmguardrc.json`), each such `var()` is also a finding: `type: "missing-token"`, `rule: "rhythmguard/missing-token"`, the token as `value`, at the `var()`'s line and column, with its property. Missing-token findings count in `totalFindings`, cleanliness, `--max-findings`, baselines and `--fail-on-new-drift`, and the text report lists them under `MISSING TOKENS IN USE`. A token counts as defined when a scanned stylesheet, a token source (of any kind), an installed token package, or a skipped vendored or built stylesheet defines it; a `var()` inside a comment is not a finding. The flag is off by default in 3.x, so default findings do not grow.
@@ -289,7 +298,7 @@ const report = await createAuditReport({ dir: './src', noConfig: true });
 const contract = toAuditContractReport(report);
 ```
 
-`createAuditReport` takes the scan and scale options of `rhythmguard audit` (`dir`, `scale`, `scales`, `baseFontSize`, `tokenSources`, `tokenSourceFormat`, `tokenKind`, `tokenCandidateMinCount`, `includeMotion`, `includeNonAuthored`, `checkMathBounds`, `reportMissingTokens`, `ignorePath`, `ignorePatterns`, `since`, `staged`, `sinceBaseline`, `writeBaseline`, `baselinePath`, `configPath`, `noConfig`), and `.rhythmguardrc.json` fills in the ones you leave out. A key set to `undefined` counts as left out. The output and gate options (`format`, `outputPath`, `maxFindings`, `minCleanliness`, `failOnNewDrift`, `failOnNewTokenDebt`, `badgeMetric`) belong to the CLI and do nothing here: read `report.summary.totalFindings`, `report.summary.scaleCleanliness`, `report.baseline.newDriftCount` and `report.baseline.newTokenDebtCount` and decide in your own code.
+`createAuditReport` takes the scan and scale options of `rhythmguard audit` (`dir`, `scale`, `scales`, `baseFontSize`, `tokenSources`, `tokenSourceFormat`, `tokenKind`, `tokenCandidateMinCount`, `includeMotion`, `includeNonAuthored`, `ignoreDisables`, `checkMathBounds`, `reportMissingTokens`, `ignorePath`, `ignorePatterns`, `since`, `staged`, `sinceBaseline`, `writeBaseline`, `baselinePath`, `configPath`, `noConfig`), and `.rhythmguardrc.json` fills in the ones you leave out. A key set to `undefined` counts as left out. The output and gate options (`format`, `outputPath`, `maxFindings`, `minCleanliness`, `failOnNewDrift`, `failOnNewTokenDebt`, `badgeMetric`) belong to the CLI and do nothing here: read `report.summary.totalFindings`, `report.summary.scaleCleanliness`, `report.baseline.newDriftCount` and `report.baseline.newTokenDebtCount` and decide in your own code.
 
 Dependency-free dashboard and Figma-friendly export examples: [`AUDIT_API_EXAMPLES.md`](./AUDIT_API_EXAMPLES.md). Validation history and product rationale: [`AUDIT_2_VALIDATION.md`](./internal/AUDIT_2_VALIDATION.md).
 

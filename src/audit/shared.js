@@ -80,6 +80,7 @@ function createDefaultAuditOptions() {
     ignorePath: DEFAULT_IGNORE_PATH,
     ignorePatterns: [],
     checkMathBounds: false,
+    ignoreDisables: false,
     includeMotion: false,
     includeNonAuthored: false,
     ladderMinStepPx: 2,

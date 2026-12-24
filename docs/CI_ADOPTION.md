@@ -81,6 +81,8 @@ jobs:
 
 The audit covers stylesheets and Tailwind class strings. If the project also runs the ESLint plugin, add `npx eslint . --pass-on-unpruned-suppressions` as a step, as in [SETUP.md step 7](./SETUP.md#7-baseline-and-ci-gate).
 
+A `stylelint-disable` comment hides a finding from this gate unless `.rhythmguardrc.json` sets `"ignoreDisables": true` under `audit`. Set it before you write the baseline; if a baseline exists, write it again afterwards. See [Disable comments](./AUDIT.md#disable-comments). It needs a version after 3.23.0; earlier ones ignore the key.
+
 For repos without a committed baseline, remove `--since-baseline` and `--fail-on-new-drift`, then gate with `--max-findings 0` only after the first cleanup pass.
 
 ## 2b. Inline annotations without a formatter

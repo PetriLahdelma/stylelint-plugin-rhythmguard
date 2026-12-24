@@ -33,6 +33,7 @@ function renderHtml(report) {
     metricHtml('Scale cleanliness', `${report.scaleCleanliness}%`),
     metricHtml('CSS files', report.cssFilesScanned),
     metricHtml('Template files', report.templateFilesScanned),
+    ...(report.summary && report.summary.disabledFindings > 0 ? [metricHtml('Hidden by stylelint-disable (not counted)', report.summary.disabledFindings)] : []),
     ...(parseErrorRows(report).length > 0 ? [metricHtml('Parse errors (not audited)', parseErrorRows(report).length)] : []),
     '</section>',
     renderHtmlTable('Parse Errors (not audited)', ['File', 'Error'], parseErrorRows(report)),

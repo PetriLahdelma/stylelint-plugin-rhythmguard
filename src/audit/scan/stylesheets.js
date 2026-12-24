@@ -57,6 +57,7 @@ async function runStylelintAudit(cssFiles, options) {
     empty.scssSkipped = 0;
     empty.stylelintIgnored = 0;
     empty.stylelintMissing = 0;
+    empty.disabledFindings = 0;
     empty.unauditedFiles = [];
     return empty;
   }
@@ -69,6 +70,7 @@ async function runStylelintAudit(cssFiles, options) {
     missing.scssSkipped = 0;
     missing.stylelintIgnored = 0;
     missing.stylelintMissing = cssFiles.length;
+    missing.disabledFindings = 0;
     missing.unauditedFiles = [...cssFiles];
     return missing;
   }
@@ -120,9 +122,10 @@ async function runStylelintAudit(cssFiles, options) {
 
   // A project's own .stylelintignore may exclude every file we pass; that is
   // a count to report, not a reason for the audit to throw.
+  const ignoreDisables = options.ignoreDisables === true;
   const lint = (files, config) => (options.readSource
-    ? lintSources(stylelint, files, config, options.readSource)
-    : stylelint.lint({ allowEmptyInput: true, config, files }).then((result) => result.results || []));
+    ? lintSources(stylelint, files, { config, ignoreDisables }, options.readSource)
+    : stylelint.lint({ allowEmptyInput: true, config, files, ignoreDisables }).then((result) => result.results || []));
 
   if (plainFiles.length > 0) {
     results.push(...await lint(plainFiles, { plugins: [pluginPath], rules }));
@@ -150,13 +153,14 @@ async function runStylelintAudit(cssFiles, options) {
   results.scssSkipped = skippedScssFiles.length;
   results.stylelintIgnored = ignoredFiles.length;
   results.stylelintMissing = 0;
+  results.disabledFindings = ignoreDisables ? 0 : countDisabledFindings(results);
   // Neither kind was audited: they count as neither scanned nor clean.
   results.unauditedFiles = [...skippedScssFiles, ...ignoredFiles];
   return results;
 }
 
 /** Lints each file from the text the reader returns (the staged blob in a --staged run). */
-async function lintSources(stylelint, files, config, readSource) {
+async function lintSources(stylelint, files, lintOptions, readSource) {
   const results = [];
   for (const file of files) {
     let code;
@@ -166,10 +170,22 @@ async function lintSources(stylelint, files, config, readSource) {
       // Unreadable since the scan (deleted, permissions): this pass reads only what it can.
       continue;
     }
-    const result = await stylelint.lint({ allowEmptyInput: true, code, codeFilename: file, config });
+    const result = await stylelint.lint({ allowEmptyInput: true, code, codeFilename: file, ...lintOptions });
     results.push(...(result.results || []));
   }
   return results;
+}
+
+/**
+ * Findings a stylelint-disable comment hides. Stylelint keeps them on the
+ * PostCSS result, where its own needless-disable report reads them. Without
+ * the count, a comment turned new drift into a clean audit and a passing gate
+ * with nothing in the output to show for it (ai-09).
+ */
+function countDisabledFindings(results) {
+  return results.reduce((total, { _postcssResult: postcssResult }) => (
+    total + ((postcssResult && postcssResult.stylelint && postcssResult.stylelint.disabledWarnings) || []).length
+  ), 0);
 }
 
 /**

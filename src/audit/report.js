@@ -227,6 +227,7 @@ async function createAuditReport(options) {
   const lintOptions = {
     baseFontSize: parsed.baseFontSize,
     checkMathBounds: parsed.checkMathBounds,
+    ignoreDisables: parsed.ignoreDisables,
     includeMotion: parsed.includeMotion,
     readSource: scanFiles.readSource,
     scale: scale.values,
@@ -270,6 +271,7 @@ async function createAuditReport(options) {
     cssFiles,
     cssFindings,
     dir: parsed.dir,
+    disabledFindings: cssResults.disabledFindings || 0,
     externalTokenDefinitions: tokenSourceResult.definitions,
     includeMotion: parsed.includeMotion,
     knownTokens: parsed.reportMissingTokens === true
