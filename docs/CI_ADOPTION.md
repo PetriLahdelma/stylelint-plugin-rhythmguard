@@ -7,9 +7,11 @@ Use this rollout when a codebase already has spacing drift and you want Rhythmgu
 Run this once on the current codebase and commit the generated file:
 
 ```bash
-npx rhythmguard audit ./src --write-baseline
+npx rhythmguard audit . --scale auto --write-baseline
 git add .rhythmguard-baseline.json
 ```
+
+`--scale auto` checks against the scale in your own tokens; without it, and without a scale in `.rhythmguardrc.json`, the audit uses the built-in default. Use the same directory and scale here and in CI.
 
 The baseline records known findings. Future checks can compare against it without forcing a full cleanup first.
 
@@ -54,14 +56,15 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci
 
       - name: Audit design-system drift
         run: |
-          npx rhythmguard audit ./src \
+          npx rhythmguard audit . \
+            --scale auto \
             --since origin/${{ github.base_ref }} \
             --since-baseline \
             --fail-on-new-drift \
@@ -75,6 +78,8 @@ jobs:
           name: rhythmguard-report
           path: rhythmguard-report.md
 ```
+
+The audit covers stylesheets and Tailwind class strings. If the project also runs the ESLint plugin, add `npx eslint . --pass-on-unpruned-suppressions` as a step, as in [SETUP.md step 7](./SETUP.md#7-baseline-and-ci-gate).
 
 For repos without a committed baseline, remove `--since-baseline` and `--fail-on-new-drift`, then gate with `--max-findings 0` only after the first cleanup pass.
 

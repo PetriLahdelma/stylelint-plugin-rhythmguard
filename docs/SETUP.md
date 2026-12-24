@@ -12,17 +12,17 @@ The rest of this page is for the agent. Run the steps in order from the project 
 npx rhythmguard
 ```
 
-This audits the project without changing anything and prints what it detected (Tailwind, a Stylelint config, token files), the spacing scale it inferred and where from, the findings, and the install line and config for this project. It exits 0.
+This audits the project without changing anything and prints what it detected (Tailwind, a Stylelint config, token files), the spacing scale it inferred and where from, the findings, and the install line and config for this project. It exits 0. If `npx` asks to install the `rhythmguard` package, answer yes.
 
 ## 2. Pick the path
 
 | The project has | Path | Steps |
 | --- | --- | --- |
 | Stylesheets (`.css`, `.scss`) and no Tailwind | Stylelint | 3a, 4a |
-| Tailwind (`tailwindcss` or `@tailwindcss/*` in `package.json`) | Stylelint for the CSS, ESLint for class strings | 3a, 3b, 4a, 4b |
-| Tailwind class strings, and the user wants no Stylelint, or the project lints with ESLint only | ESLint only | 3b, 4b |
+| Tailwind (`tailwindcss` or `@tailwindcss/*` in `package.json`) and stylesheets with spacing of their own | Stylelint for the CSS, ESLint for class strings | 3a, 3b, 4a, 4b |
+| Tailwind class strings and no spacing in stylesheets beyond the `@theme` file, or the user wants no Stylelint | ESLint only | 3b, 4b |
 
-When unsure, take the Stylelint path; the ESLint plugin can be added later. In an ESLint-only project, do not install Stylelint unless the user asks.
+Every path then runs steps 5, 6, 7 and 9. When unsure, take the Stylelint path; the ESLint plugin can be added later. If the project lints with ESLint only and its stylesheets do have spacing, ask before adding Stylelint; when you cannot ask, take the ESLint only path and report that the stylesheets are not checked.
 
 ## 3. Install
 
@@ -66,7 +66,7 @@ This writes `.stylelintrc.json` with the config step 1 printed (it reproduces th
 npx stylelint "**/*.{css,scss}"
 ```
 
-It reports the off-scale values (`Unexpected off-scale value "13px"`). Findings are expected; a config error (exit 78) is not.
+It reports the off-scale values (`Unexpected off-scale value "13px"`). Findings are expected and exit 2; a config error (exit 78) is not.
 
 ### 4b. ESLint
 
@@ -87,7 +87,7 @@ export default [
 ];
 ```
 
-Without TypeScript, drop the `typescript-eslint` import and the `parser` key. Vue and Svelte files need their own parser; see the [eslint-plugin-rhythmguard README](../packages/eslint-plugin-rhythmguard/README.md#other-file-types).
+Without TypeScript, drop the `typescript-eslint` import and the `parser` key. Vue and Svelte files need their own parser; see the [eslint-plugin-rhythmguard README](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/packages/eslint-plugin-rhythmguard/README.md#other-file-types).
 
 ```bash setup=eslint expect=p-[13px]
 npx eslint .
@@ -125,7 +125,7 @@ npx rhythmguard audit . --scale auto --write-baseline
 npx rhythmguard audit . --scale auto --since-baseline --fail-on-new-drift
 ```
 
-ESLint path, and Tailwind projects on both: ESLint's bulk suppressions record the current findings. They apply to rules set to `error`, as in step 4b.
+ESLint path. A Tailwind project that took both paths runs these as well as the Stylelint gate above. ESLint's bulk suppressions record the current findings. They apply to rules set to `error`, as in step 4b.
 
 ```bash setup=eslint
 npx eslint . --suppress-all
@@ -135,14 +135,14 @@ npx eslint . --suppress-all
 npx eslint . --pass-on-unpruned-suppressions
 ```
 
-Both gates exit 0 now and exit 1 when a change adds an off-scale value. Commit `.rhythmguard-baseline.json` and `eslint-suppressions.json`. In GitHub Actions, run the gates after `npm ci`; add `--format github` to the audit for annotations on the pull request:
+Both gates exit 0 now and exit 1 when a change adds an off-scale value. Commit `.rhythmguard-baseline.json` and `eslint-suppressions.json`. In GitHub Actions, run the gates for your path after `npm ci`; add `--format github` to the audit for annotations on the pull request:
 
 ```yaml
 - run: npx rhythmguard audit . --scale auto --since-baseline --fail-on-new-drift --format github
 - run: npx eslint . --pass-on-unpruned-suppressions
 ```
 
-[CI_ADOPTION.md](./CI_ADOPTION.md) has the full workflow.
+[CI_ADOPTION.md](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/docs/CI_ADOPTION.md) has a full workflow file for a project that has none.
 
 ## 8. Optional: findings in the editor's agent through `@eslint/mcp`
 
@@ -172,4 +172,4 @@ Then ask the agent to "lint src/components/Button.tsx with ESLint and explain th
 
 ## 9. Hand off
 
-Report to the user: the path taken, the scale and its source (from step 5), the number of findings recorded in the baseline, and the files written (`.stylelintrc.json`, `.rhythmguardrc.json`, `eslint.config.js`, `AGENTS.md`, the baseline files). Fixing the recorded drift is a separate task; `npx rhythmguard audit . --scale auto --plan` proposes one decision per off-scale value.
+Report to the user: the path taken, the scale and its source (from step 5), the number of off-scale values recorded (the audit prints it; the baseline file also counts token opportunities, so its total is higher), and the files written (`.stylelintrc.json`, `.rhythmguardrc.json`, `eslint.config.js`, `AGENTS.md`, the baseline files). Fixing the recorded drift is a separate task; `npx rhythmguard audit . --scale auto --plan` proposes one decision per off-scale value.

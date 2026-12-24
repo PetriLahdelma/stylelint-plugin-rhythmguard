@@ -127,8 +127,8 @@ Install the agent skill: `npx skills add PetriLahdelma/stylelint-plugin-rhythmgu
 Record today's drift once, then fail only on what a change adds:
 
 ```bash
-npx rhythmguard audit ./src --write-baseline
-npx rhythmguard audit ./src --since-baseline --fail-on-new-drift
+npx rhythmguard audit ./src --scale auto --write-baseline
+npx rhythmguard audit ./src --scale auto --since-baseline --fail-on-new-drift
 ```
 
 In GitHub Actions, [`PetriLahdelma/rhythmguard-action@v1`](https://github.com/PetriLahdelma/rhythmguard-action) runs the audit, annotates the diff, comments on the pull request and fails on new drift in one step. Token debt (a raw value a token could replace) stays in the report and fails the gate only with `--fail-on-new-token-debt`. `--format markdown` writes a pull-request report, `--format github` writes annotations, and a shields.io badge document puts the score in your README. Full reference in [docs/AUDIT.md](docs/AUDIT.md); the rollout recipe and the badge workflow are in [docs/CI_ADOPTION.md](docs/CI_ADOPTION.md). ESLint-only projects can use ESLint's bulk suppressions instead of a baseline file: [Adopting it on an existing codebase](packages/eslint-plugin-rhythmguard#adopting-it-on-an-existing-codebase).
@@ -168,7 +168,7 @@ npx rhythmguard fix ./src --value 10px --to "var(--space-sm)" --write
 
 ## What it does not do
 
-It does not check colors or hex values, and the Stylelint rules do not see Tailwind class strings (the ESLint plugin does). It reads CSS and SCSS; Less and CSS-in-JS are not read, and the audit does not read component `<style>` blocks. In class strings it checks bracketed values (`p-[13px]`); a bare Tailwind v4 step such as `p-3.25` passes, as it does in every tool in [the comparison](docs/COMPARISON.md). Pair it with a color linter if you need one. Nor does it judge type for reading: whether a measure, a fluid heading or a number column works for the reader is the job of [Measured Type](#type-pair-it-with-measured-type).
+It reads source files, not the rendered page; to compare what a browser draws, use a visual regression tool. It does not check colors or hex values, and the Stylelint rules do not see Tailwind class strings (the ESLint plugin does). It reads CSS and SCSS; Less and CSS-in-JS are not read, and the audit does not read component `<style>` blocks. In class strings it checks bracketed values (`p-[13px]`); a bare Tailwind v4 step such as `p-3.25` passes, as it does in every tool in [the comparison](docs/COMPARISON.md). Pair it with a color linter if you need one. Nor does it judge type for reading: whether a measure, a fluid heading or a number column works for the reader is the job of [Measured Type](#type-pair-it-with-measured-type).
 
 ## Guides
 
@@ -184,12 +184,25 @@ It does not check colors or hex values, and the Stylelint rules do not see Tailw
 - Browser playground: [petrilahdelma.github.io/stylelint-plugin-rhythmguard](https://petrilahdelma.github.io/stylelint-plugin-rhythmguard/) runs the real rules, bundled for the browser, on CSS or SCSS you paste; `scale: "auto"`, tokens and fixes included, and a test proves it reports what Stylelint reports
 - Project: [Architecture](docs/ARCHITECTURE.md), [Roadmap](ROADMAP.md), [Product analysis, September 2026](docs/internal/STRATEGY_2026-09.md)
 
-## Seen in the wild
+## Who uses it
 
-Public links only. None of these projects endorses Rhythmguard.
+Rhythmguard is young (first release February 2026) and few public projects depend on it yet. You can check that yourself: [GitHub code search](https://github.com/search?q=%22stylelint-plugin-rhythmguard%22+path%3Apackage.json&type=code) lists the public repositories with it in `package.json`, the author's own included. npm download counts include CI and mirrors, so they do not count users.
+
+Do you run it? Say so in [Discussions](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/discussions). A project is listed here as a user only after it agrees.
+
+### Seen in the wild
+
+Public work on spacing scales that Rhythmguard had a part in. These projects are not listed as users, and none of them endorses it.
 
 - Materialize merged [#670](https://github.com/materializecss/materialize/pull/670) on 2026-10-12: its spacing scale as CSS variables, with six declarations snapped onto it, after an audit issue ([#665](https://github.com/materializecss/materialize/issues/665)). Rhythmguard's author opened the pull request at the maintainer's request.
 - Maintainers and contributors said in public issues where their spacing scale lives, and `scale: "auto"` reads those packages: WordPress Gutenberg ([#82502](https://github.com/WordPress/gutenberg/issues/82502)), NHS.UK Frontend ([#2085](https://github.com/nhsuk/nhsuk-frontend/issues/2085)), PatternFly ([#8579](https://github.com/patternfly/patternfly/issues/8579)), Primer ([#3166](https://github.com/primer/css/issues/3166)), mittwald Flow ([#3129](https://github.com/mittwald/flow/issues/3129)) and Mozilla Protocol ([#1132](https://github.com/mozilla/protocol/issues/1132)).
+
+## What you can rely on
+
+- **Maintenance.** One maintainer, who aims to answer issues and pull requests within a week ([CONTRIBUTING](CONTRIBUTING.md#review)) and to acknowledge security reports within 72 hours ([SECURITY](SECURITY.md#response-targets)). Releases are in the [changelog](CHANGELOG.md).
+- **Versioning.** Semver. Default findings for an existing config, autofix behaviour and entry points change only in a major version ([policy](CONTRIBUTING.md#semver)). New features are frozen until 4.0; fixes and compatibility work continue.
+- **If the project slows down.** The [roadmap](ROADMAP.md#8-metrics-and-the-checkpoint) sets the fallback in advance: compatibility releases for Stylelint, ESLint and Node, and security fixes, without new features.
+- **Leaving.** It is a dev dependency under MIT and nothing in your CSS refers to it, apart from any disable comments you add. To remove it, delete its config, baseline and CI step.
 
 ## Type: pair it with Measured Type
 

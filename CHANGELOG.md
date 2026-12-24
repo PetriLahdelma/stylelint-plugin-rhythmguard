@@ -6,6 +6,13 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- The agents block (`init --agents`, the skill and the Claude Code plugin) tells agents not to silence a finding with a disable comment, which also hides it from the audit and the CI gate, and names `decisions` in `.rhythmguardrc.json` as the route for an exception. It also says that a bare `p-3.25` is not reported.
+- The skill and the Claude Code plugin say what to do in a project that has not set Rhythmguard up: check your own change and install nothing.
+- `docs/SETUP.md` and `docs/CI_ADOPTION.md` agree on the directory, the scale, the gates and the Node version.
+- The README has "Who uses it" and "What you can rely on", and says that Rhythmguard reads source files, not the rendered page.
+
 ## [3.22.2] - 2026-12-11
 
 ### Fixed

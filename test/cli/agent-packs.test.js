@@ -22,6 +22,7 @@ test('the agents block is extracted from FOR_AGENTS.md and every pack contains i
   assert.match(block, /^## Spacing scale/);
   assert.match(block, /npx rhythmguard audit \. --scale auto --format json/, 'the agent audits against the project scale (ai-01)');
   assert.match(block, /Never invent a token name/);
+  assert.match(block, /Never silence a finding with a `stylelint-disable`/, 'the agent is told not to route around the linter (agent evals 2026-10-10)');
 
   const packs = buildPacks(block);
   assert.deepEqual(Object.keys(packs).sort(), ['agents-md/rhythmguard.md', 'claude-code/SKILL.md', 'copilot/rhythmguard.instructions.md', 'cursor/rhythmguard.mdc']);
@@ -60,6 +61,7 @@ test('the committed skill, Claude Code plugin and llms.txt are up to date with F
   }
   for (const skill of ['skills/rhythmguard/SKILL.md', 'plugins/rhythmguard/skills/rhythmguard/SKILL.md']) {
     assert.ok(files[skill].includes(block.trim()), `${skill} embeds the block verbatim`);
+    assert.match(files[skill], /If this project has no Rhythmguard dependency or config, nothing here is enforced yet/, `${skill} can load in a project that never set Rhythmguard up`);
   }
 });
 
