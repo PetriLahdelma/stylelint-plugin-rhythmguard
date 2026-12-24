@@ -5,7 +5,7 @@ const path = require('node:path');
 const postcss = require('postcss');
 const valueParser = require('postcss-value-parser');
 const { PROPERTY_GROUP_PATTERNS } = require('../core/css-vocabulary');
-const { numbersEqual, parseLengthToken, toPx } = require('../core/length');
+const { followsElementFontSize, numbersEqual, parseLengthToken, toPx } = require('../core/length');
 const { negateReplacement } = require('../core/token-index');
 const { isTokenFunction, propertyMatches, walkRootValueNodes } = require('../core/value-nodes');
 const { nonAuthoredReason } = require('./non-authored');
@@ -18,7 +18,10 @@ const { resolveScssSyntax } = require('./scan/stylesheets');
  * It walks declaration values the way the rules do, so `10px` inside `110px`,
  * inside `var(--x, 10px)`, on a non-spacing property or in a token definition
  * is never touched. Matching is by px, so `0.625rem` is the same value as
- * `10px`. The sign is kept: a negative literal becomes a negated replacement.
+ * `10px`. An em literal follows its element's font size, so it matches only a
+ * replacement asked for in em (`em`, the number), by that number, and such a
+ * replacement matches nothing else. The sign is kept: a negative literal
+ * becomes a negated replacement.
  */
 const TOKEN_FUNCTIONS = ['var', 'theme', 'token'];
 const ANY_TOKEN = /./;
@@ -29,15 +32,24 @@ const ANY_TOKEN = /./;
  * one replacement writes is never matched again, so decisions 10px -> 14px and
  * 14px -> 16px leave padding: 10px at 14px. The first matching entry wins.
  */
-function normalizeReplacements({ px, replacement, replacements }) {
-  return Array.isArray(replacements) ? replacements : [{ px, replacement }];
+function normalizeReplacements({ em = null, px, replacement, replacements }) {
+  return Array.isArray(replacements) ? replacements : [{ em, px, replacement }];
 }
 
-function replaceLength(root, { baseFontSize = 16, properties = null, px, replacement, replacements }) {
+function matchesReplacement(length, entry, baseFontSize) {
+  const em = entry.em ?? null;
+  if (followsElementFontSize(length.unit) || em !== null) {
+    return followsElementFontSize(length.unit) && em !== null && numbersEqual(Math.abs(length.number), em);
+  }
+  const px = toPx(Math.abs(length.number), length.unit, baseFontSize);
+  return px !== null && numbersEqual(px, entry.px);
+}
+
+function replaceLength(root, { baseFontSize = 16, em = null, properties = null, px, replacement, replacements }) {
   const patterns = properties && properties.length > 0
     ? properties.map((property) => property.toLowerCase())
     : PROPERTY_GROUP_PATTERNS.spacing;
-  const planned = normalizeReplacements({ px, replacement, replacements });
+  const planned = normalizeReplacements({ em, px, replacement, replacements });
   const changes = [];
 
   root.walkDecls((decl) => {
@@ -59,8 +71,7 @@ function replaceLength(root, { baseFontSize = 16, properties = null, px, replace
       if (!length || length.number === 0 || length.unit === '%' || length.unit === '') {
         return false;
       }
-      const nodePx = toPx(Math.abs(length.number), length.unit, baseFontSize);
-      const match = nodePx === null ? null : planned.find((entry) => numbersEqual(nodePx, entry.px));
+      const match = planned.find((entry) => matchesReplacement(length, entry, baseFontSize));
       if (!match) {
         return false;
       }
@@ -128,7 +139,7 @@ function parseStylesheet(filePath, source) {
 
 /**
  * Apply one replacement (`px` and `replacement`), or several in one pass
- * (`replacements: [{ px, replacement }]`), across a directory. Dry run unless
+ * (`replacements: [{ em, px, replacement }]`), across a directory. Dry run unless
  * `write`; the dry run reports exactly what a write would write. Returns
  * the per-file changes and which files were skipped (unparseable, or SCSS
  * without postcss-scss). `ignorePatterns` are root-relative paths and globs,

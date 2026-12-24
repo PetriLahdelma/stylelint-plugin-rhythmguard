@@ -292,3 +292,24 @@ test('fix --help lists --include-non-authored (#331)', () => {
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /--include-non-authored/);
 });
+
+test('fix --value matches em values only when the value is in em', () => {
+  const dir = fixture();
+  const file = path.join(dir, 'src', 'a.css');
+  const source = '.a { font-size: 20px; margin: 10px; padding: 0.625em; }\n';
+  fs.writeFileSync(file, source);
+  runFix(dir, 'src', '--value', '0.625em', '--to', '0.5em', '--write');
+  assert.equal(fs.readFileSync(file, 'utf8'), '.a { font-size: 20px; margin: 10px; padding: 0.5em; }\n');
+  fs.writeFileSync(file, source);
+  runFix(dir, 'src', '--value', '10px', '--to', '8px', '--write');
+  assert.equal(fs.readFileSync(file, 'utf8'), '.a { font-size: 20px; margin: 8px; padding: 0.625em; }\n');
+});
+
+test('fix --decided applies an em snap to em values only', () => {
+  const dir = fixture();
+  const file = path.join(dir, 'src', 'a.css');
+  fs.writeFileSync(file, '.a { margin: 10px; padding: 0.625em; }\n');
+  fs.writeFileSync(path.join(dir, '.rhythmguardrc.json'), JSON.stringify({ decisions: [{ decision: 'snap', to: '0.5em', value: '0.625em' }] }));
+  runFix(dir, 'src', '--decided', '--write');
+  assert.equal(fs.readFileSync(file, 'utf8'), '.a { margin: 10px; padding: 0.5em; }\n');
+});

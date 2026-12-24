@@ -3,6 +3,7 @@
 const stylelint = require('stylelint');
 const valueParser = require('postcss-value-parser');
 const {
+  followsElementFontSize,
   formatLength,
   isHairlineLength,
   numbersEqual,
@@ -74,23 +75,26 @@ function listTokens(tokens) {
  * Keys are signed, so a positive literal never finds a negative token (issue
  * #221). A key several tokens hold returns those that fit the property as
  * `candidates` and no token: the rule names them and fixes nothing (fix-06).
+ * A token an em value only reaches through px is `namedOnly`: at another font
+ * size it is another length, so the rule names it and does not write it.
  */
 function resolveTokenReplacement(tokenMap, ambiguous, raw, parsedLength, options, prop) {
   const unit = parsedLength.unit || 'px';
   const negative = parsedLength.number < 0;
-  // [key, negate]: the literal as written, then normalized, then in px.
+  // [key, negate, namedOnly]: the literal as written, then normalized, then in px.
   const lookups = [[raw, false], [formatLength(parsedLength.number, unit), false]];
   if (negative) lookups.push([formatLength(Math.abs(parsedLength.number), unit), true]);
   if (options.unitStrategy === 'convert') {
     const px = toPx(parsedLength.number, parsedLength.unit, options.baseFontSize);
     if (px !== null) {
       // Formatted, so 1.1rem at a 14px base is "15.4px", not "15.400000000000002px" (issue #275).
-      lookups.push([formatLength(px, 'px'), false]);
-      if (negative) lookups.push([formatLength(Math.abs(px), 'px'), true]);
+      const namedOnly = followsElementFontSize(unit);
+      lookups.push([formatLength(px, 'px'), false, namedOnly]);
+      if (negative) lookups.push([formatLength(Math.abs(px), 'px'), true, namedOnly]);
     }
   }
 
-  for (const [key, negate] of lookups) {
+  for (const [key, negate, namedOnly = false] of lookups) {
     if (Object.prototype.hasOwnProperty.call(ambiguous, key)) {
       const candidates = ambiguous[key].filter((token) => tokenFitsProperty(token, prop));
       if (candidates.length === 0) {
@@ -99,11 +103,11 @@ function resolveTokenReplacement(tokenMap, ambiguous, raw, parsedLength, options
       if (candidates.length > 1) {
         return { candidates };
       }
-      return { replacement: negate ? negateReplacement(candidates[0]) : candidates[0], token: candidates[0] };
+      return { namedOnly, replacement: negate ? negateReplacement(candidates[0]) : candidates[0], token: candidates[0] };
     }
     if (Object.prototype.hasOwnProperty.call(tokenMap, key)) {
       const token = tokenMap[key];
-      return { replacement: negate ? negateReplacement(token) : token, token };
+      return { namedOnly, replacement: negate ? negateReplacement(token) : token, token };
     }
   }
 
@@ -241,7 +245,7 @@ const ruleFunction = (primary, secondaryOptions) => {
             return;
           }
           const origin = origins[mapped.token] || null;
-          reportValueNode({ decl, message: messages.rejected(node.value, mapped.replacement, origin, takeNote(), [], position), node, replacement: fixable ? mapped.replacement : null, result, ruleName });
+          reportValueNode({ decl, message: messages.rejected(node.value, mapped.replacement, origin, takeNote(), [], position), node, replacement: fixable && !mapped.namedOnly ? mapped.replacement : null, result, ruleName });
           return;
         }
         const indexed = resolveFromIndex(tokenIndex, parsedLength, prop, options, decl);

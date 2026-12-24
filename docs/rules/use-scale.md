@@ -67,7 +67,9 @@ The exemption is by resolved size, not by literal: `0.0625rem` at a 16px base is
 
 ## Autofix
 
-Deterministic: the value is replaced with the nearest scale step, preserving sign and unit (`rem` and `em` are converted through `baseFontSize` unless `unitStrategy` is `exact`). Turn it off with `fixToScale: false` when snapping would change visuals you have not reviewed; the Digitaltableteur rollout runs the rule at warning level with autofix disabled.
+Deterministic: the value is replaced with the nearest scale step, preserving sign and unit (`rem` is converted through `baseFontSize` unless `unitStrategy` is `exact`). Turn it off with `fixToScale: false` when snapping would change visuals you have not reviewed; the Digitaltableteur rollout runs the rule at warning level with autofix disabled.
+
+An `em` value is reported and never rewritten. It follows the font size of its own element, which a linter cannot see: at `font-size: 20px`, `0.6em` is exactly 12px, but read through a 16px root it looks like 9.6px, and snapping it would move an on-scale value off the scale. For the same reason the nearest steps in the message are only right where the element has the root font size. To check `em` against a scale of its own, with a fix, use `unitStrategy: "exact"` and list the steps in `em`; to leave it out of checking, set `units: ["px", "rem"]`.
 
 ## Automatic scale
 
@@ -208,7 +210,7 @@ The option is off by default in 3.x because it adds findings to existing configs
 | `unitLadder` | `"auto" \| { unit, multipliers, lengths? }` | `undefined` | Check spacing written as multiples of a custom property with no fixed length. See [unit ladders](#unit-ladders) |
 | `units` | `string[]` | `['px','rem','em']` | Units considered for scale enforcement |
 | `unitStrategy` | `'convert' \| 'exact'` | `'convert'` | `convert` compares through px conversion. `exact` compares against same-unit scale values (for `vw`, `cqi`, and similar) |
-| `baseFontSize` | `number` | `16` | Used for `rem` and `em` conversion |
+| `baseFontSize` | `number` | `16` | Used for `rem` and `em` conversion. `em` values are compared this way but not [rewritten](#autofix) |
 | `tokenPattern` | `string` | `^--space-` | Regex for accepted token variable names |
 | `tokenFunctions` | `string[]` | `['var','theme','token']` | Functions treated as tokenized values |
 | `allowNegative` | `boolean` | `true` | Allows negative scale values. When `false`, a negative value is reported without a fix: `Unexpected value "-8px". Negative values are disabled for this rule.` |

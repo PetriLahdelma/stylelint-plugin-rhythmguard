@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * A fix writes rem and em with four decimals. At a base font size other than
+ * A fix writes rem with four decimals. At a base font size other than
  * 16 the written value is not exactly the scale step (0.6667rem at 18px is
  * 12.0006px), and the next run must still read it as on the scale (issue #224).
  */
@@ -21,7 +21,7 @@ async function fixTwice(code, rules) {
 
 for (const baseFontSize of BASES) {
   test(`use-scale fix then re-lint is clean at baseFontSize ${baseFontSize}`, async () => {
-    const code = '.a { padding: 0.7rem; margin: 0.3rem 1.1em; gap: 0.45rem; inset: -0.7rem; }';
+    const code = '.a { padding: 0.7rem; margin: 0.3rem 1.1rem; gap: 0.45rem; inset: -0.7rem; }';
     const rules = { 'rhythmguard/use-scale': [true, { baseFontSize, scale: SCALE }] };
     const { again, first, second } = await fixTwice(code, rules);
     assert.notEqual(first.code, code, 'the first pass fixes something');
@@ -30,7 +30,7 @@ for (const baseFontSize of BASES) {
   });
 
   test(`no-offscale-transform fix then re-lint is clean at baseFontSize ${baseFontSize}`, async () => {
-    const code = '.a { transform: translate(0.7em, -0.3rem); translate: 0.45rem 1.1em; }';
+    const code = '.a { transform: translate(0.7rem, -0.3rem); translate: 0.45rem 1.1rem; }';
     const rules = { 'rhythmguard/no-offscale-transform': [true, { baseFontSize, scale: SCALE }] };
     const { again, first, second } = await fixTwice(code, rules);
     assert.notEqual(first.code, code, 'the first pass fixes something');

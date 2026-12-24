@@ -300,7 +300,7 @@ test('em values keep the arbitrary form: they follow the element font size, util
     'Unexpected Tailwind arbitrary spacing value "p-[1.1em]". Use scale values (nearest: 16px or 24px).',
     'Unexpected Tailwind arbitrary spacing value "-m-[0.8em]". Use scale values (nearest: 12px or 16px).',
   ]);
-  assert.equal(fixed.output, "const c = cn('p-[1em] -m-[0.75em]');");
+  assert.equal(fixed.output, "const c = cn('p-[1.1em] -m-[0.8em]');", 'reported, never rewritten');
 });
 
 test('a double negative is a positive value and is fixed to the positive class (#277)', () => {

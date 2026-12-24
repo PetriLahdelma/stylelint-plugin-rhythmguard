@@ -6,6 +6,11 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- Autofix no longer rewrites `em` values through the root font size. An `em` length follows its own element's font size, so at `font-size: 32px` `prefer-token` turned `padding: 0.25em` (8px) into a 4px token, and at `font-size: 20px` `use-scale` turned `0.6em` (12px) into `0.5em` (10px). `use-scale`, `no-offscale-transform`, `prefer-token` and `tailwind-class-use-scale` with `fixOffScale: "nearest"` still report the same `em` values with the same messages and suggestions, and leave the value as written. A token mapped to an `em` value and `unitStrategy: "exact"` with an `em` scale still fix. An `em` value that `--fix` used to change now stays reported until someone edits it.
+- `rhythmguard fix` rewrites an `em` value only when `--value`, or the snap decision, is in `em`, and such a value matches `em` literals only. `--value 10px` used to rewrite `0.625em` too.
+
 ### Changed
 
 - The agents block (`init --agents`, the skill and the Claude Code plugin) tells agents not to silence a finding with a disable comment, which also hides it from the audit and the CI gate, and names `decisions` in `.rhythmguardrc.json` as the route for an exception. It also says that a bare `p-3.25` is not reported.

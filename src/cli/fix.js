@@ -1,7 +1,7 @@
 'use strict';
 
 const { loadRcDecisions } = require('../core/decisions');
-const { parseLengthToken, toPx } = require('../core/length');
+const { followsElementFontSize, parseLengthToken, toPx } = require('../core/length');
 const { OPTIONS: AUDIT_OPTIONS, parseBaseFontSize } = require('../audit/args');
 const { runCodemod } = require('../audit/codemod');
 const { resolveIgnorePatterns } = require('../audit/config');
@@ -19,11 +19,13 @@ const HELP = `Usage: rhythmguard fix <dir> --value <length> --to <replacement> [
 
 Replace one spacing literal everywhere it appears on a spacing property, or
 execute the snap decisions in .rhythmguardrc.json that name a "to". Matching is
-by px, so --value 10px also rewrites 0.625rem. Token definitions, values inside
-var()/theme()/token(), and non-spacing properties are never touched. Dry run by
-default. Files the audit skips are skipped too: .rhythmguardignore, audit.ignore
-in .rhythmguardrc.json, --ignore, generated directories such as node_modules
-and dist, and vendored, test, minified and built stylesheets.
+by px, so --value 10px also rewrites 0.625rem. An em value depends on its
+element's font size, so it is rewritten only by a --value in em. Token
+definitions, values inside var()/theme()/token(), and non-spacing properties
+are never touched. Dry run by default. Files the audit skips are skipped too:
+.rhythmguardignore, audit.ignore in .rhythmguardrc.json, --ignore, generated
+directories such as node_modules and dist, and vendored, test, minified and
+built stylesheets.
 
 Options:
   --value <length>       The literal to replace, for example 10px or 0.625rem
@@ -89,6 +91,12 @@ function lengthToPx(value, baseFontSize) {
   return px;
 }
 
+/** The number of a value written in em, which `fix` matches against em literals only; null for any other unit. */
+function emOf(value) {
+  const parsed = parseLengthToken(value.trim());
+  return parsed && followsElementFontSize(parsed.unit) ? Math.abs(parsed.number) : null;
+}
+
 /**
  * What to skip, loaded exactly as the audit loads it: .rhythmguardrc.json's
  * audit.ignore, audit.ignorePath and audit.includeNonAuthored, the ignore file,
@@ -111,7 +119,7 @@ function plannedReplacements(parsed) {
     const decisions = loadRcDecisions(process.cwd(), { baseFontSize: parsed.baseFontSize });
     const snaps = decisions.filter((decision) => decision.decision === 'snap');
     return {
-      replacements: snaps.filter((decision) => decision.to).map((decision) => ({ label: decision.value, px: decision.px, replacement: decision.to })),
+      replacements: snaps.filter((decision) => decision.to).map((decision) => ({ em: emOf(decision.value), label: decision.value, px: decision.px, replacement: decision.to })),
       skippedSnaps: snaps.filter((decision) => !decision.to).map((decision) => decision.value),
     };
   }
@@ -121,7 +129,7 @@ function plannedReplacements(parsed) {
   if (!parsed.replacement) {
     throw new Error('--to <replacement> is required with --value.');
   }
-  return { replacements: [{ label: parsed.value, px: lengthToPx(parsed.value, parsed.baseFontSize), replacement: parsed.replacement }], skippedSnaps: [] };
+  return { replacements: [{ em: emOf(parsed.value), label: parsed.value, px: lengthToPx(parsed.value, parsed.baseFontSize), replacement: parsed.replacement }], skippedSnaps: [] };
 }
 
 function run() {

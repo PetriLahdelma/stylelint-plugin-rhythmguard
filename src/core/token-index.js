@@ -1,7 +1,7 @@
 'use strict';
 
 const { propertyKindOf } = require('./css-vocabulary');
-const { fixedLengthValue, numbersEqual, toPx } = require('./length');
+const { fixedLengthValue, followsElementFontSize, numbersEqual, toPx } = require('./length');
 const { conditionsOfNode, createTokenKindMatcher, parseTokenValueLength } = require('./token-sources');
 
 // Dedicated kinds first: a name like --radius-space-1 is a radius token.
@@ -178,8 +178,12 @@ function negateReplacement(replacement) {
  * fallback is what renders when tokens are missing, so no token is written
  * into one, the literal is (fix-02; issue #240). `at` is the declaration being
  * fixed: a token not defined there is never written (see tokenDefinedAt).
+ * An em value snapped through the root font size gets no replacement.
  */
 function replacementFor(parsedLength, nearest, options, prop = null, avoidTokens = [], at = null) {
+  if (options.unitStrategy !== 'exact' && followsElementFontSize(parsedLength.unit)) {
+    return null;
+  }
   if (options.fixWith === 'token' && options.tokenIndex && avoidTokens.length === 0) {
     const unit = parsedLength.unit || 'px';
     const nearestPx = options.unitStrategy === 'exact' ? toPx(Math.abs(nearest), unit, options.baseFontSize) : Math.abs(nearest);
