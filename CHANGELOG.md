@@ -6,6 +6,10 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- The README, the three npm descriptions and keywords, the docs for agents and the playground now lead with what Rhythmguard does for AI coding agents. The README opens with a recorded agent run ([`docs/agent-demo`](docs/agent-demo/README.md)); the rules and the Stylelint, ESLint, Oxlint and CI setup are unchanged and linked from the first screen. No rule, option, message or default changed.
+
 ## [3.24.0] - 2026-12-25
 
 ### Added

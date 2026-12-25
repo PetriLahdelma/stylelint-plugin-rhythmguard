@@ -1,7 +1,7 @@
 {
   "name": "eslint-plugin-rhythmguard",
   "version": "3.24.0",
-  "description": "Nobody chose 13px; Rhythmguard reads the spacing scale from your design tokens, reports off-scale spacing in CSS, SCSS and Tailwind class strings with the two nearest steps, and fails CI only on new drift. This package holds the Tailwind v4 class-string rules for ESLint and Oxlint; the Stylelint rules and the audit, which read DTCG, Style Dictionary, Tailwind @theme and Sass tokens, are in stylelint-plugin-rhythmguard.",
+  "description": "Rhythmguard stops AI coding agents from drifting off your design system's spacing: it reads the scale from your design tokens, catches values like 13px in CSS, SCSS and Tailwind class strings, names the two nearest steps, and fails CI only on new drift. This package holds the Tailwind v4 class-string rules for ESLint and Oxlint; the Stylelint rules and the audit, which read DTCG, Style Dictionary, Tailwind @theme and Sass tokens, are in stylelint-plugin-rhythmguard.",
   "license": "MIT",
   "author": "Petri Lahdelma",
   "main": "index.js",
@@ -37,7 +37,12 @@
     "spacing-lint",
     "design-token-lint",
     "dtcg",
-    "style-dictionary"
+    "style-dictionary",
+    "ai-agents",
+    "coding-agents",
+    "claude-code",
+    "cursor",
+    "design-system-drift"
   ],
   "peerDependencies": {
     "eslint": ">=8.0.0"

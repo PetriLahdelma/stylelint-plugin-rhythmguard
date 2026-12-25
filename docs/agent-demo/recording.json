@@ -1,0 +1,45 @@
+{
+  "recorded": "2026-12-25",
+  "agent": "claude-sonnet-5-6 in Claude Code 2.1.358, started with claude -p in the sample project; no MCP servers, no user instructions or plugins",
+  "versions": {
+    "stylelint-plugin-rhythmguard": "3.24.0",
+    "stylelint": "18.3.0"
+  },
+  "prompt": "Add a .notice component: a bordered box with 13px of padding, a 7px gap between its icon and text, and 18px of space below it.",
+  "project": {
+    "src/base.css": "@import \"./tokens.css\";\n\n.stack > * + * {\n  margin-top: var(--space-3);\n}\n\n.card {\n  padding: var(--space-4);\n  border-radius: 8px;\n}\n",
+    "src/tokens.css": ":root {\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-6: 24px;\n  --space-8: 32px;\n  --space-12: 48px;\n}\n",
+    ".stylelintrc.json": "{\n  \"extends\": [\n    \"stylelint-plugin-rhythmguard/configs/recommended\"\n  ],\n  \"rules\": {\n    \"rhythmguard/use-scale\": [\n      true,\n      {\n        \"scale\": \"auto\",\n        \"scaleSources\": [\n          \"./src/tokens.css\"\n        ]\n      }\n    ]\n  }\n}\n",
+    "AGENTS.md": "# Acme UI\n\n- New styles go in `src/<component>.css`.\n- Before you finish, run `npm run lint:css`. Fix what it reports with the nearest token in `src/tokens.css`.\n",
+    "CLAUDE.md": "# Acme UI\n\n- New styles go in `src/<component>.css`.\n- Before you finish, run `npm run lint:css`. Fix what it reports with the nearest token in `src/tokens.css`.\n"
+  },
+  "events": [
+    {
+      "seconds": 12.3,
+      "type": "write",
+      "file": "src/notice.css",
+      "text": ".notice {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  margin-bottom: 18px;\n  padding: 13px;\n  border: 1px solid;\n  border-radius: 8px;\n}\n"
+    },
+    {
+      "seconds": 12.8,
+      "type": "lint",
+      "command": "npm run lint:css",
+      "exit": 2,
+      "output": "> lint:css\n> stylelint \"src/**/*.css\"\n\n\nsrc/notice.css\n  4:8   ✖  Unexpected off-scale value \"7px\". Use scale values (nearest: 4px or 8px).     rhythmguard/use-scale\n  5:18  ✖  Unexpected off-scale value \"18px\". Use scale values (nearest: 16px or 24px).  rhythmguard/use-scale\n  6:12  ✖  Unexpected off-scale value \"13px\". Use scale values (nearest: 12px or 16px).  rhythmguard/use-scale\n\n✖ 3 problems (3 errors, 0 warnings)\n  3 errors potentially fixable with the \"--fix\" option.\n"
+    },
+    {
+      "seconds": 17.0,
+      "type": "write",
+      "file": "src/notice.css",
+      "text": ".notice {\n  display: flex;\n  align-items: center;\n  gap: var(--space-2);\n  margin-bottom: var(--space-4);\n  padding: var(--space-3);\n  border: 1px solid;\n  border-radius: 8px;\n}\n"
+    },
+    {
+      "seconds": 18.1,
+      "type": "lint",
+      "command": "npm run lint:css",
+      "exit": 0,
+      "output": "> lint:css\n> stylelint \"src/**/*.css\"\n"
+    }
+  ],
+  "secondsFrom": "the launch of the run"
+}

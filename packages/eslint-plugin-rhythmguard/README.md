@@ -4,7 +4,7 @@
 
 # eslint-plugin-rhythmguard
 
-Nobody chose 13px; Rhythmguard reads the spacing scale from your design tokens, reports off-scale spacing in CSS, SCSS and Tailwind class strings with the two nearest steps, and fails CI only on new drift.
+Rhythmguard stops AI coding agents from drifting off your design system's spacing: it reads the scale from your design tokens, catches values like 13px in CSS, SCSS and Tailwind class strings, names the two nearest steps, and fails CI only on new drift.
 
 This package is the class-string half, for ESLint and Oxlint. It catches off-scale Tailwind arbitrary spacing in class strings, and points at each class with the utility classes for the two nearest steps on your scale, offered as one-click suggestions in your editor; `--fix` writes a class only when it renders the same value. It reads your scale from the same token files as [stylelint-plugin-rhythmguard](https://www.npmjs.com/package/stylelint-plugin-rhythmguard) and its audit (DTCG, Style Dictionary, Tailwind `@theme`, Sass), or checks the `scale` you set, or Tailwind's default ladder.
 

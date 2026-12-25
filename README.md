@@ -1,48 +1,70 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/petrilahdelma/stylelint-plugin-rhythmguard/main/assets/rhythmguard-banner.svg?v=14" width="100%" alt="Rhythmguard: a spacing scale linter for CSS, SCSS and Tailwind that reads your design tokens" />
+  <img src="https://raw.githubusercontent.com/petrilahdelma/stylelint-plugin-rhythmguard/main/assets/rhythmguard-banner.svg?v=14" width="440" alt="Rhythmguard: stable local evidence for design system drift" />
 </p>
 
 # stylelint-plugin-rhythmguard
 
-Nobody chose 13px; Rhythmguard reads the spacing scale from your design tokens, reports off-scale spacing in CSS, SCSS and Tailwind class strings with the two nearest steps, and fails CI only on new drift.
+Rhythmguard stops AI coding agents from drifting off your design system's spacing: it reads the scale from your design tokens, catches values like 13px in CSS, SCSS and Tailwind class strings, names the two nearest steps, and fails CI only on new drift.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/petrilahdelma/stylelint-plugin-rhythmguard/ci.yml?branch=main&label=ci)](https://github.com/petrilahdelma/stylelint-plugin-rhythmguard/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/stylelint-plugin-rhythmguard?label=npm&color=1f6feb&r=3240)](https://www.npmjs.com/package/stylelint-plugin-rhythmguard)
 [![npm downloads](https://img.shields.io/npm/dm/stylelint-plugin-rhythmguard.svg)](https://www.npmjs.com/package/stylelint-plugin-rhythmguard)
 [![License: MIT](https://img.shields.io/badge/license-MIT-white.svg)](./LICENSE)
 
-Checked against: the spacing tokens of 16 design-token packages, read directly (Bootstrap, Carbon, Primer, PatternFly, GOV.UK Frontend, NHS.UK Frontend, Mozilla Protocol, WordPress, Wikimedia Codex, Radix Themes, Mantine, Polaris, Spectrum, mittwald Flow and Tailwind), and 57 public repositories, design systems and the apps built on them, pinned by commit and measured again whenever the rules or the scale inference change ([quiet benchmark](docs/QUIET_BENCHMARK.md)).
+<p align="center">
+  <img src="https://raw.githubusercontent.com/petrilahdelma/stylelint-plugin-rhythmguard/main/assets/agent-demo.gif?v=1" width="100%" alt="A recorded agent run. Asked in the prompt for a notice with 13px padding, a 7px gap and 18px below, the agent writes those pixels. Rhythmguard reports all three as off the scale in src/tokens.css and names the nearest steps. The agent replaces them with var(--space-3), var(--space-2) and var(--space-4), and lint passes." />
+</p>
 
-## Rules
+A real run of Claude Sonnet in Claude Code, replayed from its log. The 13px came from the request, as it would from a mockup; asked without pixel values, Claude used the tokens by itself ([the log and all four runs](docs/agent-demo/README.md)).
 
-| Rule | Reports | Example | Enabled by | Fix |
-| --- | --- | --- | --- | --- |
-| [`rhythmguard/use-scale`](docs/rules/use-scale.md) | Spacing lengths off your scale | `padding: 13px` → `12px` | `recommended`, `strict`, `tailwind` | 🔧 Nearest step |
-| [`rhythmguard/prefer-token`](docs/rules/prefer-token.md) | Raw values where a design token exists | `gap: 16px` → `var(--space-4)` | `strict`, `tailwind` | 🔧 Token from your map |
-| [`rhythmguard/no-offscale-transform`](docs/rules/no-offscale-transform.md) | Off-scale `translate*` offsets | `translateY(13px)` → `12px` | `strict`, `tailwind` | 🔧 Nearest step |
-| [`rhythmguard/use-motion-scale`](docs/rules/use-motion-scale.md) | Off-scale durations and raw easing curves (experimental) | `transition: opacity 130ms` → `150ms` | `motion` | 🔧 Nearest duration |
-| [`rhythmguard-tailwind/tailwind-class-use-scale`](docs/rules/tailwind-class-use-scale.md) | Off-scale arbitrary spacing in Tailwind class strings (ESLint, Oxlint) | `p-[13px]` → `p-[12px]` | Opt-in | 💡 Suggestions; `--fix` with `fixOffScale: "nearest"` |
-| [`rhythmguard-tailwind/tailwind-class-use-motion-scale`](docs/rules/tailwind-class-use-motion-scale.md) | Off-scale `duration-[...]`, `delay-[...]` and raw `ease-[...]` (ESLint, Oxlint) | `duration-[130ms]` → `duration-[150ms]` | Opt-in | 🔧 Nearest duration |
-
-Every rule validates its options up front. Unknown option names and wrong shapes are reported, never ignored. Configs are described under [Configs](#configs).
-
-## Start here
+## Try it
 
 ```bash
 npx rhythmguard
 ```
 
-No install, no config, and it writes no file. It detects your stack and token files, infers your spacing scale from your own tokens, audits the current directory, and prints the exact config to paste, with the `.rhythmguardrc.json` that makes a bare `npx rhythmguard audit .` use the same scale. This is the whole run on Bootstrap's `v6-dev` branch, unedited:
+That audits the project you are in against your own tokens. No install, no config, and it writes no file. To put it between your agents and your codebase, give your agent this prompt:
+
+> Read https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/docs/SETUP.md and set up Rhythmguard in this project.
+
+It works with any agent that can run a command, Claude Code, Cursor, Codex and Copilot included, because the check is an ordinary linter: a Stylelint plugin for stylesheets, an ESLint and Oxlint plugin for Tailwind classes, and a CLI for CI. It holds code that people write to the same scale, and calls no model.
+
+**Go to:** [Coding agents](#for-coding-agents) · [Stylelint](#stylesheets-stylelint) · [Tailwind classes in ESLint or Oxlint](#class-strings-eslint-or-oxlint) · [Rules](#rules) · [CI](#in-ci) · [Editor](#in-your-editor) · [What it does not do](#what-it-does-not-do)
+
+## For coding agents
+
+An agent copies the pixels it is given, from a request or a mockup, and [now and then picks its own](docs/agent-evals/2026-10-10.md). Rhythmguard gives it an answer it can act on: the value, its file and line, and the two nearest steps on your scale.
+
+The recorded project has a `lint:css` script that runs Stylelint, and the first of these lines in its `AGENTS.md`. The second closes the easy way out:
+
+```md
+- Before you finish, run `npm run lint:css`. Fix what it reports with the nearest token in `src/tokens.css`.
+- Never silence a finding with a disable comment. If a value has to stay off the scale, say so and ask.
+```
+
+Or let Rhythmguard write the instructions. The `AGENTS.md` block also lists your scale and the token for each step:
+
+| To get | Run |
+| --- | --- |
+| The rules in `AGENTS.md` | `npx rhythmguard init --agents agents` |
+| Files for Claude Code, Cursor and Copilot | `npx rhythmguard init --agents all` |
+| The agent skill (Claude Code, Codex, Cursor, Copilot, Gemini CLI) | `npx skills add PetriLahdelma/stylelint-plugin-rhythmguard --skill rhythmguard` |
+| The Claude Code plugin | `/plugin marketplace add PetriLahdelma/stylelint-plugin-rhythmguard`, then `/plugin install rhythmguard@rhythmguard` |
+| Findings as JSON | `npx rhythmguard audit . --scale auto --format json` |
+
+An instruction can be ignored, so [gate CI](#in-ci) as well: the build then fails on new off-scale values whoever wrote them. [docs/FOR_AGENTS.md](docs/FOR_AGENTS.md) explains each file and finding, and the [agent evals](docs/AGENT_EVALS.md) measure whether findings help, including where they made no difference.
+
+## Set it up yourself
+
+`npx rhythmguard` detects your stack and token files, infers your spacing scale from your own tokens, audits the current directory, and prints the exact config to paste, with the `.rhythmguardrc.json` that makes a bare `npx rhythmguard audit .` use the same scale. This is the whole run on Bootstrap's `v6-dev` branch, unedited:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/petrilahdelma/stylelint-plugin-rhythmguard/main/assets/quickstart.gif?v=1" width="100%" alt="Terminal recording: npx stylelint-plugin-rhythmguard on Bootstrap v6-dev detects the stack, infers the 13-step spacing scale from scss/_config.scss, reports 20 off-scale values in CSS and prints a .stylelintrc.json to paste" />
 </p>
 
-Then pick the door that describes you.
-
 ### Your scale lives in a token file
 
-Rhythmguard reads the scale from the file your design system already ships: DTCG JSON (including 2025.10 dimension objects and `$root` tokens), Style Dictionary JSON, Tokens Studio exports, flat JSON, CSS custom properties, Tailwind v4 `@theme`, and Sass variables and maps. It also reads the 16 token packages above when they are installed. Spacing written as multiples of a unit with no fixed length (`--gap: calc(1rlh - 1rex)` with `calc(var(--gap) * 2)`) is checked as a ladder of multipliers with `unitLadder` on `use-scale` and `rhythmguard audit --unit-ladder` ([unit ladders](docs/rules/use-scale.md#unit-ladders)). Figma variables exports are not read. Name the file once in `.rhythmguardrc.json`; `scale: "auto"` in the Stylelint rules and `npx rhythmguard audit` then use the same scale:
+Rhythmguard reads the scale from the file your design system already ships: DTCG JSON (including 2025.10 dimension objects and `$root` tokens), Style Dictionary JSON, Tokens Studio exports, flat JSON, CSS custom properties, Tailwind v4 `@theme`, and Sass variables and maps. It also reads the 16 token packages [listed under the rules](#rules) when they are installed. Spacing written as multiples of a unit with no fixed length (`--gap: calc(1rlh - 1rex)` with `calc(var(--gap) * 2)`) is checked as a ladder of multipliers with `unitLadder` on `use-scale` and `rhythmguard audit --unit-ladder` ([unit ladders](docs/rules/use-scale.md#unit-ladders)). Figma variables exports are not read. Name the file once in `.rhythmguardrc.json`; `scale: "auto"` in the Stylelint rules and `npx rhythmguard audit` then use the same scale:
 
 ```json
 {
@@ -114,13 +136,20 @@ export default [
 
 The same rules run under Oxlint as a JS plugin ([config](packages/eslint-plugin-rhythmguard#oxlint)). Oxlint's JS plugins are alpha, and in Vue, Svelte and Astro files Oxlint lints only the `<script>` blocks, so class strings in templates are not checked there; keep ESLint for those files. CI tests the rules on Oxlint 1.99.0.
 
-### An agent writes your CSS
+## Rules
 
-Give your coding agent this prompt: "Read https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/docs/SETUP.md and set up Rhythmguard in this project."
+| Rule | Reports | Example | Enabled by | Fix |
+| --- | --- | --- | --- | --- |
+| [`rhythmguard/use-scale`](docs/rules/use-scale.md) | Spacing lengths off your scale | `padding: 13px` → `12px` | `recommended`, `strict`, `tailwind` | 🔧 Nearest step |
+| [`rhythmguard/prefer-token`](docs/rules/prefer-token.md) | Raw values where a design token exists | `gap: 16px` → `var(--space-4)` | `strict`, `tailwind` | 🔧 Token from your map |
+| [`rhythmguard/no-offscale-transform`](docs/rules/no-offscale-transform.md) | Off-scale `translate*` offsets | `translateY(13px)` → `12px` | `strict`, `tailwind` | 🔧 Nearest step |
+| [`rhythmguard/use-motion-scale`](docs/rules/use-motion-scale.md) | Off-scale durations and raw easing curves (experimental) | `transition: opacity 130ms` → `150ms` | `motion` | 🔧 Nearest duration |
+| [`rhythmguard-tailwind/tailwind-class-use-scale`](docs/rules/tailwind-class-use-scale.md) | Off-scale arbitrary spacing in Tailwind class strings (ESLint, Oxlint) | `p-[13px]` → `p-[12px]` | Opt-in | 💡 Suggestions; `--fix` with `fixOffScale: "nearest"` |
+| [`rhythmguard-tailwind/tailwind-class-use-motion-scale`](docs/rules/tailwind-class-use-motion-scale.md) | Off-scale `duration-[...]`, `delay-[...]` and raw `ease-[...]` (ESLint, Oxlint) | `duration-[130ms]` → `duration-[150ms]` | Opt-in | 🔧 Nearest duration |
 
-Install the agent skill: `npx skills add PetriLahdelma/stylelint-plugin-rhythmguard --skill rhythmguard`, or in Claude Code `/plugin marketplace add PetriLahdelma/stylelint-plugin-rhythmguard` then `/plugin install rhythmguard@rhythmguard`.
+Every rule validates its options up front. Unknown option names and wrong shapes are reported, never ignored. Configs are described under [Configs](#configs).
 
-[docs/SETUP.md](docs/SETUP.md) is the setup written for the agent to execute; [docs/FOR_AGENTS.md](docs/FOR_AGENTS.md) has the block to paste into `AGENTS.md`, and `npx rhythmguard init --agents all` installs the instruction packs. The agent reads findings from `npx rhythmguard audit . --scale auto --format json`; each one names the value, its file and line, and the two nearest steps.
+Checked against: the spacing tokens of 16 design-token packages, read directly (Bootstrap, Carbon, Primer, PatternFly, GOV.UK Frontend, NHS.UK Frontend, Mozilla Protocol, WordPress, Wikimedia Codex, Radix Themes, Mantine, Polaris, Spectrum, mittwald Flow and Tailwind), and 57 public repositories, design systems and the apps built on them, pinned by commit and measured again whenever the rules or the scale inference change ([quiet benchmark](docs/QUIET_BENCHMARK.md)).
 
 ## In CI
 
@@ -179,6 +208,7 @@ It reads source files, not the rendered page; to compare what a browser draws, u
 - [For coding agents](docs/FOR_AGENTS.md): a paste-ready `AGENTS.md` block, installable with `npx rhythmguard init --agents all` for Claude Code, Cursor and Copilot
 - [Quiet benchmark](docs/QUIET_BENCHMARK.md): findings on public design systems, checked against pinned commits
 - [State of Spacing](docs/STATE_OF_SPACING.md): dated editions of the same data, ranked by drift density, with the values and properties that drifted
+- [The agent run in this README](docs/agent-demo/README.md): the full log, the setup, and the three runs with nothing to catch
 - [Agent evals](docs/AGENT_EVALS.md): does a finding get a coding agent to zero drift, in how many rounds, at what cost, against a rules-only control. First edition (2026-10-10): every model fixed every finding in one round with or without the findings; fixing from findings cost Sonnet 5 less than half as much
 - [Before/after excerpts](docs/ADOPTION_DIFFS.md) from the author's own sites
 - Browser playground: [petrilahdelma.github.io/stylelint-plugin-rhythmguard](https://petrilahdelma.github.io/stylelint-plugin-rhythmguard/) runs the real rules, bundled for the browser, on CSS or SCSS you paste; `scale: "auto"`, tokens and fixes included, and a test proves it reports what Stylelint reports

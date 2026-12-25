@@ -1,7 +1,7 @@
 {
   "name": "stylelint-plugin-rhythmguard",
   "version": "3.24.0",
-  "description": "Stylelint rules that keep CSS and SCSS spacing on your design-token scale (DTCG, Style Dictionary, Tailwind v4 @theme, Sass), with autofix.",
+  "description": "Stylelint plugin that keeps AI coding agents, and people, on your design-token spacing scale (DTCG, Style Dictionary, Tailwind v4 @theme, Sass), with autofix.",
   "bin": {
     "rhythmguard": "src/cli/index.js"
   },
@@ -35,7 +35,12 @@
     "spacing-tokens",
     "8-point-grid",
     "design-system-lint",
-    "stylelint-rule"
+    "stylelint-rule",
+    "ai-agents",
+    "coding-agents",
+    "claude-code",
+    "cursor",
+    "design-system-drift"
   ],
   "type": "commonjs",
   "main": "src/index.js",

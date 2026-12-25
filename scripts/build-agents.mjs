@@ -148,7 +148,7 @@ export function buildLlmsTxt() {
   return [
     '# Rhythmguard',
     '',
-    "> Catches off-scale spacing in CSS and Tailwind class strings and snaps it to the project's scale or tokens: Stylelint rules (`stylelint-plugin-rhythmguard`), an ESLint plugin for class strings (`eslint-plugin-rhythmguard`, no Stylelint needed) and an audit CLI (`npx rhythmguard`). Deterministic, no network, no telemetry.",
+    "> Stops AI coding agents from drifting off a design system's spacing: catches off-scale values in CSS and Tailwind class strings and names the nearest steps on the project's own scale. Ships as Stylelint rules (`stylelint-plugin-rhythmguard`), an ESLint plugin for class strings (`eslint-plugin-rhythmguard`, no Stylelint needed) and an audit CLI (`npx rhythmguard`). Deterministic, no network, no telemetry.",
     '',
     'An agent setting Rhythmguard up in a project follows SETUP.md. An agent working in a project that has it reads FOR_AGENTS.md and runs `npx rhythmguard audit . --scale auto --format json`.',
     '',
