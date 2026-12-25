@@ -1,7 +1,7 @@
 'use strict';
 
 const { loadRcDecisions } = require('../core/decisions');
-const { followsElementFontSize, parseLengthToken, toPx } = require('../core/length');
+const { emNumber, parseLengthToken, toPx } = require('../core/length');
 const { OPTIONS: AUDIT_OPTIONS, parseBaseFontSize } = require('../audit/args');
 const { runCodemod } = require('../audit/codemod');
 const { resolveIgnorePatterns } = require('../audit/config');
@@ -91,12 +91,6 @@ function lengthToPx(value, baseFontSize) {
   return px;
 }
 
-/** The number of a value written in em, which `fix` matches against em literals only; null for any other unit. */
-function emOf(value) {
-  const parsed = parseLengthToken(value.trim());
-  return parsed && followsElementFontSize(parsed.unit) ? Math.abs(parsed.number) : null;
-}
-
 /**
  * What to skip, loaded exactly as the audit loads it: .rhythmguardrc.json's
  * audit.ignore, audit.ignorePath and audit.includeNonAuthored, the ignore file,
@@ -119,7 +113,7 @@ function plannedReplacements(parsed) {
     const decisions = loadRcDecisions(process.cwd(), { baseFontSize: parsed.baseFontSize });
     const snaps = decisions.filter((decision) => decision.decision === 'snap');
     return {
-      replacements: snaps.filter((decision) => decision.to).map((decision) => ({ em: emOf(decision.value), label: decision.value, px: decision.px, replacement: decision.to })),
+      replacements: snaps.filter((decision) => decision.to).map((decision) => ({ em: emNumber(decision.value), label: decision.value, px: decision.px, replacement: decision.to })),
       skippedSnaps: snaps.filter((decision) => !decision.to).map((decision) => decision.value),
     };
   }
@@ -129,7 +123,7 @@ function plannedReplacements(parsed) {
   if (!parsed.replacement) {
     throw new Error('--to <replacement> is required with --value.');
   }
-  return { replacements: [{ em: emOf(parsed.value), label: parsed.value, px: lengthToPx(parsed.value, parsed.baseFontSize), replacement: parsed.replacement }], skippedSnaps: [] };
+  return { replacements: [{ em: emNumber(parsed.value), label: parsed.value, px: lengthToPx(parsed.value, parsed.baseFontSize), replacement: parsed.replacement }], skippedSnaps: [] };
 }
 
 function run() {

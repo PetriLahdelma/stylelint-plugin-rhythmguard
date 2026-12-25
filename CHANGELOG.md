@@ -6,6 +6,15 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- `prefer-token` no longer writes a token defined in `em` for a `px` or `rem` value. With `--space-inset: 0.25em`, `padding: 4px` became `var(--space-inset)`, which is 8px at `font-size: 32px`. The token is still named in the message, and it is still written for `0.25em` and for a `4px` key you map to it yourself. When an earlier token source holds the value in `px` or `rem`, that token is now written instead of the `em` one.
+- `audit --plan` lists `10px` and `0.625em` as two entries, as `rhythmguard fix` rewrites them, so the counts match. A `snap` for `10px` leaves `0.625em` in the plan as `undecided`; an `adopt` or `allow` still covers both. When `decisions` holds the same length in `px` or `rem` and in `em`, each value now takes the decision in its own unit instead of the first one listed.
+
+### Changed
+
+- The audit report suggests `rhythmguard fix --value <length>` instead of `--value <px>`, since an `em` value has to be passed in `em`.
+
 ## [3.23.0] - 2026-12-24
 
 ### Fixed

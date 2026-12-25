@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { cachedByFiles } = require('./fs-cache');
 const { readJsonFile } = require('./json');
-const { numbersEqual, parseLengthToken, toPx } = require('./length');
+const { emNumber, followsElementFontSize, numbersEqual, parseLengthToken, toPx } = require('./length');
 
 /**
  * The `decisions` section of .rhythmguardrc.json records what a team decided
@@ -19,8 +19,11 @@ const { numbersEqual, parseLengthToken, toPx } = require('./length');
  *   undecided  recorded, still a finding, counted so the team sees it
  *
  * Decisions are matched by px value, so `10px` and `0.625rem` are one
- * decision. The Stylelint rules and the audit read the same file, so a
- * decision made once holds in the editor, in CI and in the report.
+ * decision. An em value follows its element's font size, so a decision written
+ * in em comes first for em values and one in px or rem first for the rest;
+ * when only one of them is there, it covers both. The Stylelint rules and the
+ * audit read the same file, so a decision made once holds in the editor, in CI
+ * and in the report.
  */
 const RC_FILE = '.rhythmguardrc.json';
 const DECISIONS = new Set(['adopt', 'allow', 'snap', 'undecided']);
@@ -78,12 +81,21 @@ function propertyMatchesPattern(prop, pattern) {
   return prop === pattern;
 }
 
-/** The decision that applies to a value (in px) on a property, or null. */
-function decisionFor(px, prop, decisions) {
+/** Whether a decision is written in the kind of unit a value has: em, or not em. */
+function decisionInUnitOf(decision, unit) {
+  return (emNumber(decision.value) !== null) === followsElementFontSize(unit);
+}
+
+/**
+ * The decision that applies to a value (in px) on a property, or null: the
+ * first one written in the value's kind of unit, else the first one.
+ */
+function decisionFor(px, prop, decisions, unit = 'px') {
   if (!decisions || decisions.length === 0) {
     return null;
   }
   const normalizedProp = String(prop || '').toLowerCase();
+  let fallback = null;
   for (const decision of decisions) {
     if (!numbersEqual(decision.px, Math.abs(px))) {
       continue;
@@ -91,9 +103,12 @@ function decisionFor(px, prop, decisions) {
     if (decision.properties && !decision.properties.some((pattern) => propertyMatchesPattern(normalizedProp, pattern))) {
       continue;
     }
-    return decision;
+    if (decisionInUnitOf(decision, unit)) {
+      return decision;
+    }
+    fallback = fallback || decision;
   }
-  return null;
+  return fallback;
 }
 
 /** Decisions from the .rhythmguardrc.json in cwd, cached and revalidated by mtime. Invalid entries throw. */
@@ -129,6 +144,7 @@ function loadRcDecisionWarnings(cwd = process.cwd(), { baseFontSize = 16 } = {})
 module.exports = {
   DECISIONS,
   decisionFor,
+  decisionInUnitOf,
   loadRcDecisionWarnings,
   loadRcDecisions,
   normalizeDecisions,
