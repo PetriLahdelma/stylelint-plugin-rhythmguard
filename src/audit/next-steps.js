@@ -50,8 +50,8 @@ function lintGlob(cwd, cssFiles) {
   return top && SAFE_DIRECTORY.test(top) ? `${top}/**/${pattern}` : `**/${pattern}`;
 }
 
-/** `npx rhythmguard audit <dir>` with the scale flags of the run it describes. */
-function auditCommand({ dir = '.', scale = null, tailwindConfig = null, tokenSources = [] } = {}) {
+/** `npx rhythmguard audit <dir>` with the scale flags of the run it describes, and --ignore-disables. */
+function auditCommand({ dir = '.', ignoreDisables = false, scale = null, tailwindConfig = null, tokenSources = [] } = {}) {
   const scaleArg = Array.isArray(scale) ? scale.join(',') : scale;
   return [
     'npx rhythmguard audit',
@@ -59,6 +59,7 @@ function auditCommand({ dir = '.', scale = null, tailwindConfig = null, tokenSou
     ...(scaleArg ? [`--scale ${shellQuote(String(scaleArg))}`] : []),
     ...tokenSources.map((file) => `--token-source ${shellQuote(file)}`),
     ...(tailwindConfig ? [`--tailwind-config ${shellQuote(tailwindConfig)}`] : []),
+    ...(ignoreDisables ? ['--ignore-disables'] : []),
   ].join(' ');
 }
 
@@ -70,6 +71,7 @@ function auditCommandFromArgs(parsed) {
   const passed = parsed.cliOptions || new Set();
   return auditCommand({
     dir: parsed.dir || '.',
+    ignoreDisables: passed.has('ignoreDisables') && parsed.ignoreDisables,
     scale: passed.has('scale') ? parsed.scale : null,
     tailwindConfig: passed.has('tailwindConfigPath') ? parsed.tailwindConfigPath : null,
     tokenSources: passed.has('tokenSources') ? parsed.tokenSources.map((entry) => (typeof entry === 'string' ? entry : entry.path)) : [],
