@@ -70,13 +70,13 @@ const normaliseColour = (text) => {
 };
 
 /** `var(--name, fallback)` as [name, fallbackNodes]. */
-function readVar(node) {
+export function readVar(node) {
   const comma = node.nodes.findIndex((n) => n.type === 'div' && n.value === ',');
   return [node.nodes.find((n) => n.type === 'word').value, comma < 0 ? null : node.nodes.slice(comma + 1)];
 }
 
 /** The px result of a math expression, or null when it holds anything else (percentages, viewport units, unknown names). */
-function evaluate(nodes, lookup) {
+export function evaluate(nodes, lookup) {
   const items = [];
   for (const node of nodes) {
     if (node.type === 'space' || node.type === 'comment') continue;
