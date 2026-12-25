@@ -257,7 +257,7 @@ A git-scoped run judges only the files it scanned. With `--staged` or `--since`,
 
 A `stylelint-disable` comment hides its findings from the audit too, so by default a commented line with new drift passes the gate. The reports say how many findings are hidden (`summary.disabledFindings` in JSON), counting each rule that would have reported.
 
-With `"ignoreDisables": true` under `audit` in `.rhythmguardrc.json` (`--ignore-disables`, or `ignoreDisables: true` in the API), those findings are ordinary ones: they count in totals, cleanliness, baselines and every gate. Then the way to accept a value is a [decision](#decisions) with a reason, or the baseline. Stylelint itself still honours the comments.
+With `"ignoreDisables": true` under `audit` in `.rhythmguardrc.json` (`--ignore-disables`, or `ignoreDisables: true` in the API), those findings are ordinary ones: they count in totals, cleanliness and baselines, and in the gates as any other finding does: off-scale values under `--fail-on-new-drift`, `prefer-token` findings under `--fail-on-new-token-debt`. Then the way to accept a value is a [decision](#decisions) with a reason, or the baseline. Stylelint itself still honours the comments.
 
 Turn it on before you write the baseline. In a project that already has one, run `--write-baseline` again after turning it on, or the values already under comments count as new. Set it in the config file rather than on one command, so the baseline and the gate always agree. It is off by default in 3.x, so existing gates do not change; 4.0 turns it on.
 

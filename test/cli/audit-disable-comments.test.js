@@ -95,3 +95,10 @@ test('--staged honours --ignore-disables', () => {
   assert.equal(summary().disabledFindings, 2);
   assert.equal(summary('--ignore-disables').cssWarnings, 2);
 });
+
+test('the commands a report suggests keep --ignore-disables when the run was given it', () => {
+  const dir = project();
+  assert.match(audit(dir, '--ignore-disables').stdout, /npx rhythmguard audit \. --ignore-disables --plan/);
+  assert.match(audit(dir, '--ignore-disables', '--format', 'markdown').stdout, /npx rhythmguard audit \. --ignore-disables --plan/);
+  assert.doesNotMatch(audit(dir).stdout, /--ignore-disables/);
+});
