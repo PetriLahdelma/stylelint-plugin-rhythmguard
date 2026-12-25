@@ -61,6 +61,8 @@ const OPTIONS = [
     apply: (p) => { p.checkMathBounds = true; setFrom(p, 'checkMathBounds'); } },
   { flag: '--report-missing-tokens', kind: 'flag', help: ['Report each var() of a token nothing defines as a missing-token', 'finding (counted in totals, baselines and --fail-on-new-drift)'],
     apply: (p) => { p.reportMissingTokens = true; setFrom(p, 'reportMissingTokens'); } },
+  { flag: '--ignore-disables', kind: 'flag', help: ['Count findings under stylelint-disable comments, so a comment', 'cannot hide new drift from a baseline or a gate'],
+    apply: (p) => { p.ignoreDisables = true; setFrom(p, 'ignoreDisables'); } },
   { flag: '--include-motion', kind: 'flag', help: 'Include opt-in motion duration/easing drift',
     apply: (p) => { p.includeMotion = true; setFrom(p, 'includeMotion'); } },
   { flag: '--include-non-authored', kind: 'flag', help: ['Audit vendored, test, generated, minified and built stylesheets', '(skipped by default: vendor/, tests/, generated/, *.min.css, one-line CSS over 5 KB)'],

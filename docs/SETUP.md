@@ -115,7 +115,7 @@ This adds a marked block to `AGENTS.md` (Codex, Cursor, Copilot, Gemini CLI, Zed
 
 Existing drift is recorded, not fixed, so the gate fails only on new drift.
 
-Stylelint path:
+Stylelint path. First set `"ignoreDisables": true` under `audit` in `.rhythmguardrc.json`, keeping what is there (create the file with `{ "audit": { "ignoreDisables": true } }` if there is none). Without it, a `stylelint-disable` comment hides new drift from the gate. It needs a version after 3.23.0; earlier ones ignore the key.
 
 ```bash setup=stylelint
 npx rhythmguard audit . --scale auto --write-baseline

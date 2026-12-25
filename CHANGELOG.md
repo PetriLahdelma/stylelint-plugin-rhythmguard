@@ -6,6 +6,11 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- `rhythmguard audit --ignore-disables` (`"ignoreDisables": true` under `audit` in `.rhythmguardrc.json`, `ignoreDisables` in the API) counts findings under `stylelint-disable` comments, so a comment can no longer carry new drift past `--fail-on-new-drift`. Turn it on before writing the baseline, or write the baseline again. Off by default in 3.x, so no existing gate changes; 4.0 turns it on.
+- The audit says how many findings `stylelint-disable` comments hide, in the text, Markdown, HTML and GitHub outputs when there are any, and as `summary.disabledFindings` in JSON. The number is in no other count.
+
 ### Fixed
 
 - `prefer-token` no longer writes a token defined in `em` for a `px` or `rem` value. With `--space-inset: 0.25em`, `padding: 4px` became `var(--space-inset)`, which is 8px at `font-size: 32px`. The token is still named in the message, and it is still written for `0.25em` and for a `4px` key you map to it yourself. When an earlier token source holds the value in `px` or `rem`, that token is now written instead of the `em` one.

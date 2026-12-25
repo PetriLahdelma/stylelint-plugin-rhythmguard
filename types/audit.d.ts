@@ -49,6 +49,11 @@ export interface AuditOptions {
   ignorePatterns?: string[];
   /** Check clamp() bounds and min()/max() arguments against the scale (equivalent to `--check-math-bounds`). */
   checkMathBounds?: boolean;
+  /**
+   * Count findings under `stylelint-disable` comments (equivalent to `--ignore-disables`),
+   * so a comment cannot hide new drift. Off by default in 3.x.
+   */
+  ignoreDisables?: boolean;
   includeMotion?: boolean;
   /**
    * Audit vendored, test, generated, minified and built stylesheets too (equivalent to `--include-non-authored`).
@@ -94,6 +99,8 @@ export interface AuditOptions {
 export interface AuditSummary {
   /** Off-scale and token findings in stylesheets. */
   cssWarnings: number;
+  /** Stylesheet findings hidden by `stylelint-disable` comments, in no other count. 0 with `ignoreDisables`. */
+  disabledFindings?: number;
   /** Audited files with at least one finding. */
   filesWithIssues: number;
   missingTokens: number;

@@ -22,12 +22,14 @@ function renderGithub(report) {
   const findings = getAllFindings(report);
   const parseErrors = (report.findings && report.findings.parseErrors) || [];
   const baseline = report.baseline || null;
+  const hidden = (report.summary && report.summary.disabledFindings) || 0;
   const findingWord = findings.length === 1 ? 'finding' : 'findings';
   const fileWord = report.filesWithIssues === 1 ? 'file' : 'files';
   const lines = [
     `::notice title=Rhythmguard audit::${escapeGithubData([
       ...(baseline ? [`Since baseline: ${baseline.resolvedFindingsCount} resolved, ${newFindingsPhrase(baseline)}.`] : []),
       `${findings.length} ${findingWord} across ${report.filesWithIssues} ${fileWord}, ${report.scaleCleanliness}% scale cleanliness`,
+      ...(hidden > 0 ? [`(${hidden} more hidden by stylelint-disable comments; --ignore-disables counts them)`] : []),
     ].join(' '))}`,
   ];
 

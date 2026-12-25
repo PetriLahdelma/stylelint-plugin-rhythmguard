@@ -311,6 +311,7 @@ function buildReport({
   cssFiles,
   cssFindings,
   dir,
+  disabledFindings = 0,
   externalTokenDefinitions,
   includeMotion,
   knownTokens = new Set(),
@@ -438,6 +439,8 @@ function buildReport({
     },
     summary: {
       cssWarnings: cssFindings.length,
+      // Hidden by stylelint-disable comments, so in no other count; 0 with --ignore-disables.
+      disabledFindings,
       filesWithIssues,
       motionFindings: motionFindings.length,
       parseErrors: parseErrorFindings.length,
