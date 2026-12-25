@@ -84,7 +84,7 @@ export function changePatch(base, dir) {
 
 export function applyPatch(base, dir, patch) {
   copyBase(base, dir);
-  if (patch) run('git', ['apply', '--whitespace=nowarn'], { cwd: dir, env: { ...process.env, GIT_CEILING_DIRECTORIES: path.dirname(dir) }, input: patch });
+  if (patch) run('git', ['apply', '--whitespace=nowarn', `--include=${STYLES}/*`], { cwd: dir, env: { ...process.env, GIT_CEILING_DIRECTORIES: path.dirname(dir) }, input: patch });
 }
 
 export function readTokens(base) {
@@ -221,7 +221,15 @@ export function readStream(stdout) {
   const commands = events.filter((e) => e.type === 'assistant').flatMap((e) => e.message.content)
     .filter((block) => block.type === 'tool_use' && block.name === 'Bash')
     .map((block) => ({ command: block.input.command, refused: refused.has(block.id) }));
-  return { commands, result };
+  const reads = events.filter((e) => e.type === 'assistant').flatMap((e) => e.message.content)
+    .filter((block) => block.type === 'tool_use' && ['Glob', 'Grep', 'Read'].includes(block.name))
+    .map((block) => block.input.file_path || block.input.path).filter(Boolean);
+  return { commands, reads, result };
+}
+
+/** Files directly under /tmp that a run's own commands name, so the next run does not find them. */
+export function tmpFilesNamed(commands) {
+  return [...new Set(commands.flatMap((c) => [...c.command.matchAll(/(?<![\w./-])\/tmp\/([\w.-]+)/g)].map((m) => m[1])))].filter((name) => !/^\.+$/.test(name));
 }
 
 /** Audits that were allowed to run: a command that calls the CLI, not one that only names a file. */
