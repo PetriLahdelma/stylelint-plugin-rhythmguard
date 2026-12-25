@@ -42,6 +42,22 @@ export function keepRun(editionDir, project, record) {
   fs.writeFileSync(path.join(target, 'run.json'), `${JSON.stringify(record, null, 2)}\n`);
 }
 
+/**
+ * What the tool printed. Claude Code's JSON names the exact model and the
+ * tokens; any other output is kept as text. The temporary path is removed.
+ */
+export function readReply(stdout, project) {
+  const clean = (text) => String(text).replaceAll(fs.realpathSync(project), '<project>').replaceAll(project, '<project>');
+  let parsed;
+  try {
+    parsed = JSON.parse(stdout);
+  } catch {
+    return { failed: false, text: clean(stdout) };
+  }
+  if (!parsed || !parsed.modelUsage) return { failed: false, text: clean(stdout) };
+  return { failed: Boolean(parsed.is_error), modelId: Object.keys(parsed.modelUsage).sort().join(', '), text: clean(parsed.result), tokens: parsed.modelUsage };
+}
+
 function exec(editionDir, { model, repeats, tool, toolsFile }) {
   const tools = JSON.parse(fs.readFileSync(toolsFile, 'utf8'));
   if (!tools[tool]) throw new Error(`No tool "${tool}" in ${toolsFile}`);
@@ -55,20 +71,16 @@ function exec(editionDir, { model, repeats, tool, toolsFile }) {
     const argv = command.map((part) => part.replace('{model}', () => model).replace('{prompt}', () => prompt));
     const startedAt = new Date().toISOString();
     const result = spawnSync(argv[0], argv.slice(1), { cwd: project, encoding: 'utf8', input: '', maxBuffer: 1 << 28, timeout: 20 * 60 * 1000 });
+    const reply = readReply(result.stdout || '', project);
     const status = result.error ? String(result.error.message) : result.status;
-    if (status !== 0) {
-      console.error(`${cell.id}: failed (${status})\n${(result.stdout + result.stderr).slice(0, 500)}`);
+    if (status !== 0 || reply.failed) {
+      // Stop at the first failure: a missing sign-in or a spent quota would fail every cell.
+      console.error(`${cell.id}: failed (${status})\n${`${result.stdout}${result.stderr}`.slice(0, 500)}`);
+      fs.rmSync(project, { force: true, recursive: true });
       process.exitCode = 1;
       return;
     }
-    let reply = result.stdout;
-    try {
-      const parsed = JSON.parse(result.stdout);
-      reply = { cost: parsed.total_cost_usd, models: parsed.modelUsage, text: parsed.result };
-    } catch {
-      // Not every tool prints JSON; the plain reply is kept instead.
-    }
-    keepRun(editionDir, project, { ...cell, prompt, reply, startedAt, toolVersion });
+    keepRun(editionDir, project, { ...cell, modelId: reply.modelId, prompt, reply: reply.text, startedAt, tokens: reply.tokens, toolVersion });
     fs.rmSync(project, { force: true, recursive: true });
     console.log(`${cell.id}: done`);
   }

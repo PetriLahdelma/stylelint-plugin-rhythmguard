@@ -18,6 +18,8 @@ The method below was committed before the first run. Later changes are listed in
 
 **No linter and no second attempt.** The first finished answer is scored.
 
+**A clean context.** The tool starts in the project directory with the user's own instructions, memory, plugins and MCP servers switched off, so it sees the project and the prompt and nothing about this study. A run that cannot be isolated is not counted.
+
 ## What is counted
 
 Every spacing (`margin`, `padding`, `gap`), `border-radius`, font-size and colour value in the CSS, `<style>` blocks and `style` attributes the tool added. The scorer is [`lib.mjs`](../../scripts/bench/agent-drift/lib.mjs) and does not use Rhythmguard's rules.
@@ -44,3 +46,12 @@ node scripts/bench/agent-drift/run.mjs score --edition my-run
 ```
 
 `exec` uses the tool's own sign-in and spends its quota: 8 runs per model and repeat. Another tool needs one entry in [`tools.json`](../../scripts/bench/agent-drift/tools.json) with the command that starts it without a person. `score` costs nothing and rebuilds the numbers from the kept files.
+
+## Status
+
+No counted runs yet.
+
+## Change log
+
+- 2026-12-25, before any counted run: one trial run was discarded because it was not isolated. It was started as a subagent of a session that knew about this project, and it had access to that session's instructions and tools. Its output was used only to check the scorer by hand.
+- 2026-12-25, before any counted run: the billing brief asked for a card-brand badge. The trial used Visa's own blue there, which is correct for a brand mark but would count as drift, so the brief now asks for a badge that marks the default card.

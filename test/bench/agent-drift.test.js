@@ -97,6 +97,15 @@ test('a finished project is scored on what was added to it', async () => {
   }
 });
 
+test('a reply keeps the exact model id and drops the temporary path', async () => {
+  const { readReply } = await load('run.mjs');
+  const project = os.tmpdir();
+  const json = JSON.stringify({ is_error: false, modelUsage: { 'model-x': { inputTokens: 1 } }, result: `Wrote ${project}/a.css` });
+  assert.deepEqual(readReply(json, project), { failed: false, modelId: 'model-x', text: 'Wrote <project>/a.css', tokens: { 'model-x': { inputTokens: 1 } } });
+  assert.equal(readReply(JSON.stringify({ is_error: true, modelUsage: {}, result: 'Not signed in' }), project).failed, true);
+  assert.equal(readReply('plain text', project).text, 'plain text');
+});
+
 test('exec runs a tool once per cell, keeps its files and resumes', async () => {
   const { cells } = await load('run.mjs');
   assert.equal(cells({ model: 'm', repeats: 1, tool: 't' }).length, 8);
