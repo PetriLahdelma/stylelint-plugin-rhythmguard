@@ -1,0 +1,7 @@
+{
+  "$comment": "How to start each coding tool without a person at the keyboard, in the project directory. {prompt} and {model} are replaced. The user's own settings, memory and MCP servers are kept out, so a run sees only the project.",
+  "claude-code": {
+    "command": ["claude", "-p", "{prompt}", "--model", "{model}", "--safe-mode", "--strict-mcp-config", "--tools", "Read,Write,Edit,Glob,Grep", "--permission-mode", "acceptEdits", "--no-session-persistence", "--output-format", "json"],
+    "version": ["claude", "--version"]
+  }
+}
