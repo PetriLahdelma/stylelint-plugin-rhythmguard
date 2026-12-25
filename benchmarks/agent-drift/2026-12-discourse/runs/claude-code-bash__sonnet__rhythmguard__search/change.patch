@@ -1,0 +1,142 @@
+diff --git a/app/assets/stylesheets/common/base/search.scss b/app/assets/stylesheets/common/base/search.scss
+index 0f95f1d..9c1ca15 100644
+--- a/app/assets/stylesheets/common/base/search.scss
++++ b/app/assets/stylesheets/common/base/search.scss
+@@ -335,6 +335,137 @@
+   margin-top: 1em;
+ }
+ 
++.saved-searches {
++  margin: var(--space-4) 10% 0;
++
++  @include viewport.until(lg) {
++    margin-inline: 0;
++  }
++
++  &__header {
++    display: flex;
++    justify-content: space-between;
++    align-items: center;
++    gap: var(--space-2);
++    margin-block-end: var(--space-2);
++  }
++
++  &__title {
++    margin: 0;
++    font-size: var(--font-0);
++    font-weight: var(--token-font-weight-semibold);
++  }
++
++  &__clear {
++    flex-shrink: 0;
++  }
++
++  &__chips {
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-2);
++    margin: 0 0 var(--space-3);
++    padding: 0;
++    list-style: none;
++  }
++
++  &__chip {
++    display: inline-flex;
++    align-items: center;
++    gap: var(--space-1);
++    min-width: 0;
++    max-width: 100%;
++    padding-block: var(--space-half);
++    padding-inline: var(--space-3) var(--space-1);
++    border: 1px solid var(--content-border-color);
++    border-radius: var(--d-border-radius-pill);
++    font-size: var(--font-down-1);
++  }
++
++  &__chip-label {
++    color: var(--primary);
++
++    @include ellipsis;
++  }
++
++  &__list {
++    margin: 0;
++    padding: 0;
++    list-style: none;
++  }
++
++  &__item {
++    display: grid;
++    grid-template-columns: auto minmax(0, 1fr) auto auto;
++    align-items: center;
++    gap: var(--space-2);
++    padding-block: var(--space-1);
++    border-block-end: 1px solid var(--content-border-color);
++  }
++
++  &__icon {
++    color: var(--primary-medium);
++  }
++
++  &__query {
++    color: var(--primary);
++
++    @include ellipsis;
++  }
++
++  &__count {
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++    font-variant-numeric: tabular-nums;
++    white-space: nowrap;
++  }
++
++  &__chip-remove,
++  &__delete {
++    display: inline-flex;
++    flex-shrink: 0;
++    justify-content: center;
++    align-items: center;
++    min-width: var(--space-6);
++    min-height: var(--space-6);
++    padding: 0;
++    border: 0;
++    border-radius: var(--d-border-radius);
++    background: transparent;
++    color: var(--primary-medium);
++    cursor: pointer;
++
++    .d-icon {
++      color: inherit;
++    }
++
++    .discourse-no-touch & {
++      &:hover {
++        background: var(--d-hover);
++        color: var(--primary);
++      }
++    }
++
++    &:focus-visible {
++      outline: 2px solid var(--tertiary);
++    }
++
++    .discourse-touch & {
++      min-width: var(--space-11);
++      min-height: var(--space-11);
++    }
++  }
++
++  &__empty {
++    margin: 0;
++    padding: var(--space-6) var(--space-4);
++    border: 1px dashed var(--content-border-color);
++    border-radius: var(--d-border-radius);
++    color: var(--primary-medium);
++    text-align: center;
++  }
++}
++
+ .search-category {
+   .badge-category__wrapper,
+   .discourse-tags {
