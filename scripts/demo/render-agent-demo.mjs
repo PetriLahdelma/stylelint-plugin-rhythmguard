@@ -42,15 +42,15 @@ function cssLine(line, mark) {
 
 const lintLine = (line) => escape(line)
   .replace(/"(\d+px)"/g, '"<b class="bad">$1</b>"')
-  .replace(/×/g, '<b class="bad">×</b>')
+  .replace(/✖/g, '<b class="bad">✖</b>')
   .replace(/nearest: (.+?)\)/, 'nearest: <b class="good">$1</b>)');
 
 const tokens = escape(recording.project['src/tokens.css'].trim());
-const caughtLines = lines(caught.output).filter((line) => line.trim() && !line.includes('--fix'));
+const caughtLines = lines(caught.output).filter((line) => line.trim() && !line.startsWith('>') && !line.includes('--fix'));
 
 const CAPTIONS = [
-  'You ask for a component',
-  'The agent writes the pixels literally',
+  'You ask for a component, in pixels',
+  'The agent writes the pixels it was given',
   'Rhythmguard checks them against your tokens',
   'The agent switches to your tokens',
   'Back on the design system',
@@ -88,13 +88,13 @@ frames.push(frame({ step: 4, css: done, lint: [`<b class="good">✓ exit ${clean
 
 const page = (body) => `<!doctype html><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; }
-  body { width: 860px; height: 540px; padding: 24px; background: #0c1117; color: #d7dce2; font: 14px/1.5 "JetBrains Mono", Menlo, monospace; }
+  body { width: 860px; height: 556px; padding: 24px; background: #0c1117; color: #d7dce2; font: 14px/1.5 "JetBrains Mono", Menlo, monospace; }
   header { display: flex; gap: 12px; margin-bottom: 16px; color: #fff; font-size: 18px; font-weight: 700; }
   .n { color: #7d8794; font-weight: 400; }
   section { border-top: 1px solid #2f343b; padding: 12px 0; }
   .prompt { display: flex; gap: 12px; height: 76px; }
   .prompt i { color: #6ba4ff; font-style: normal; }
-  .file { float: left; width: 50%; height: 226px; }
+  .file { float: left; width: 50%; height: 246px; }
   .tokens { color: #7d8794; }
   .lint { clear: both; }
   h2 { color: #7d8794; font-size: 12px; font-weight: 400; margin-bottom: 4px; }
@@ -107,7 +107,7 @@ const page = (body) => `<!doctype html><meta charset="utf-8"><style>
 
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-demo-'));
 const browser = await chromium.launch();
-const tab = await browser.newPage({ viewport: { width: 860, height: 540 }, deviceScaleFactor: 2 });
+const tab = await browser.newPage({ viewport: { width: 860, height: 556 }, deviceScaleFactor: 2 });
 const list = [];
 for (const [i, { html, seconds }] of frames.entries()) {
   const file = path.join(work, `${String(i).padStart(3, '0')}.png`);

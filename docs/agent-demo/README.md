@@ -1,34 +1,39 @@
 # The agent run in the README
 
-The animation at the top of the [README](../../README.md) replays one real run, recorded on 2026-12-25. [`recording.json`](./recording.json) is its log: the prompt, the project files, every version of the stylesheet the agent wrote and the full output of each lint run, with times. [`scripts/demo/render-agent-demo.mjs`](../../scripts/demo/render-agent-demo.mjs) draws the animation from that file.
+The animation at the top of the [README](../../README.md) replays one real run, recorded on 2026-12-25. [`recording.json`](./recording.json) holds the prompt, the project files, both versions of the stylesheet the agent wrote and the output of both lint runs, with times, copied from the Claude Code log. [`scripts/demo/render-agent-demo.mjs`](../../scripts/demo/render-agent-demo.mjs) draws the animation from that file.
 
 ## Setup
 
 - **Project:** the plain CSS fixture of the [agent evals](../AGENT_EVALS.md), with Stylelint 18.3.0 and Rhythmguard 3.24.0 from npm. `npx rhythmguard init --yes` wrote the config, which reads the scale from `src/tokens.css`.
-- **Agent:** Claude Sonnet, started as a fresh subagent in Claude Code.
-- **Prompt:** the eval task `t-notice-13px`, which asks for 13px, 7px and 18px. The agent did not come up with those numbers; it copied them from the request, as it would copy them from a mockup.
-- **Instructions:** an `AGENTS.md` with two lines, where new styles go and "Before you finish, run `npm run lint:css`. Fix what it reports with the nearest token in `src/tokens.css`."
+- **Agent:** `claude-sonnet-5-6` in Claude Code 2.1.358, started with `claude -p` in a fresh copy of the project. It had the file tools and a shell limited to `npm run lint:css`, and no MCP servers, user instructions, user plugins or saved memory.
+- **Instructions:** an `AGENTS.md`, with the same text in `CLAUDE.md`, of two lines: where new styles go, and "Before you finish, run `npm run lint:css`. Fix what it reports with the nearest token in `src/tokens.css`."
+
+## Where the 13px came from
+
+The prompt. It is the eval task `t-notice-13px`, which asks for 13px, 7px and 18px, and the agent copied them, as it would copy them from a mockup. It did not come up with them.
 
 ## What happened
 
 | Time | Step |
 | ---: | --- |
-| 0.0 s | The agent writes `src/notice.css` with `gap: 7px`, `margin-bottom: 18px` and `padding: 13px` |
-| 0.1 s | `npm run lint:css` exits 2: three off-scale values, each with its two nearest steps |
-| 2.0 s | The agent rewrites them as `var(--space-2)`, `var(--space-4)` and `var(--space-3)` |
-| 2.0 s | `npm run lint:css` exits 0 |
+| 12.3 s | The agent writes `src/notice.css` with `gap: 7px`, `margin-bottom: 18px` and `padding: 13px` |
+| 12.8 s | `npm run lint:css` exits 2: three off-scale values, each with its two nearest steps |
+| 17.0 s | The agent writes them as `var(--space-2)`, `var(--space-4)` and `var(--space-3)` |
+| 18.1 s | `npm run lint:css` passes |
 
-Its report then told the user that all three values differ from the ones requested, and why. The animation is slower than the run so that it can be read, shortens the lint output by its `--fix` hint and blank lines, and adds the captions and the closing "exit 0" line.
+In between, it tried to write the file and run lint in one shell command, which its permissions refused. Its last message told the user that all three values differ from the ones requested, and why.
 
-## The other runs
+The animation changes the pace so that it can be read, leaves out the refused command, the blank lines, npm's header and Stylelint's `--fix` hint, and adds the captions and the closing "exit 0" line.
 
-Four runs were made for this demo. This is one example, not a measurement; the [agent evals](../AGENT_EVALS.md) are the measurement.
+## All four runs
 
-| Run | Result |
-| --- | --- |
-| Claude Haiku, asked for a notice "a little tighter than the card", no pixels named | Used the tokens at once. No drift, nothing to catch |
-| Claude Sonnet, this prompt, `AGENTS.md` saying only "fix what it reports" | Wrote the pixels, saw the three findings, then stopped and asked whether to snap them or allow an exception |
-| Claude Sonnet, this setup, not recorded | Finished with the same three tokens |
-| Claude Sonnet, this setup, recorded | The run shown |
+Four prompts, one attempt each, none repeated. This is an example, not a measurement; the [agent evals](../AGENT_EVALS.md) are the measurement.
 
-The second run is why the README's example instruction says how to fix a finding, not only to fix it. The agents were subagents of a session working on this repository, so their context was not sterile: some of them could see what the session was about.
+| Prompt | Model | Off-scale spacing written | Lint |
+| --- | --- | --- | --- |
+| Add styles for a .notice component: icon and text in a row, a little tighter than the card. | `claude-sonnet-5-5` | None | Not run by the agent, which did not open `AGENTS.md`; passed when run afterwards |
+| Add styles for a settings form: labelled fields stacked vertically, a section heading above each group, and a row of buttons at the bottom. | `claude-sonnet-5-6` | None | Passed first time |
+| Add styles for a compact pricing table with a highlighted plan and small badges. Make it feel polished. | `claude-sonnet-5-6` | None | Passed first time |
+| Add a .notice component: a bordered box with 13px of padding, a 7px gap between its icon and text, and 18px of space below it. | `claude-sonnet-5-6` | 7px, 18px and 13px, all named in the prompt | Failed with three errors, then passed |
+
+With a small token file in plain sight and no pixel values in the prompt, the agent used the tokens unaided and Rhythmguard had nothing to say. The first run is also why an instruction is not enough on its own: that agent never ran the check, and only a CI gate would have caught a mistake there.

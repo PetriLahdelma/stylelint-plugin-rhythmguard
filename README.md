@@ -12,10 +12,10 @@ Rhythmguard stops AI coding agents from drifting off your design system's spacin
 [![License: MIT](https://img.shields.io/badge/license-MIT-white.svg)](./LICENSE)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/petrilahdelma/stylelint-plugin-rhythmguard/main/assets/agent-demo.gif?v=1" width="100%" alt="A recorded agent run. Asked for a notice with 13px padding, a 7px gap and 18px below, the agent writes those pixels. Rhythmguard reports all three as off the scale in src/tokens.css and names the nearest steps. The agent replaces them with var(--space-3), var(--space-2) and var(--space-4), and lint passes." />
+  <img src="https://raw.githubusercontent.com/petrilahdelma/stylelint-plugin-rhythmguard/main/assets/agent-demo.gif?v=1" width="100%" alt="A recorded agent run. Asked in the prompt for a notice with 13px padding, a 7px gap and 18px below, the agent writes those pixels. Rhythmguard reports all three as off the scale in src/tokens.css and names the nearest steps. The agent replaces them with var(--space-3), var(--space-2) and var(--space-4), and lint passes." />
 </p>
 
-A real run, replayed from its log: a Claude Sonnet agent, a seven-step token file and Rhythmguard 3.24.0 ([the log, the setup and the runs that went differently](docs/agent-demo/README.md)).
+A real run of Claude Sonnet in Claude Code, replayed from its log. The 13px came from the request, as it would from a mockup; asked without pixel values, Claude used the tokens by itself ([the log and all four runs](docs/agent-demo/README.md)).
 
 ## Try it
 
@@ -33,7 +33,7 @@ It works with any agent that can run a command, Claude Code, Cursor, Codex and C
 
 ## For coding agents
 
-An agent copies the pixels it is given, or picks some that look right. Rhythmguard gives it an answer it can act on: the value, its file and line, and the two nearest steps on your scale.
+An agent copies the pixels it is given, from a request or a mockup, and [now and then picks its own](docs/agent-evals/2026-10-10.md). Rhythmguard gives it an answer it can act on: the value, its file and line, and the two nearest steps on your scale.
 
 The recorded project has a `lint:css` script that runs Stylelint, and the first of these lines in its `AGENTS.md`. The second closes the easy way out:
 
@@ -208,7 +208,7 @@ It reads source files, not the rendered page; to compare what a browser draws, u
 - [For coding agents](docs/FOR_AGENTS.md): a paste-ready `AGENTS.md` block, installable with `npx rhythmguard init --agents all` for Claude Code, Cursor and Copilot
 - [Quiet benchmark](docs/QUIET_BENCHMARK.md): findings on public design systems, checked against pinned commits
 - [State of Spacing](docs/STATE_OF_SPACING.md): dated editions of the same data, ranked by drift density, with the values and properties that drifted
-- [The agent run in this README](docs/agent-demo/README.md): the full log, the setup, and what other runs did
+- [The agent run in this README](docs/agent-demo/README.md): the full log, the setup, and the three runs with nothing to catch
 - [Agent evals](docs/AGENT_EVALS.md): does a finding get a coding agent to zero drift, in how many rounds, at what cost, against a rules-only control. First edition (2026-10-10): every model fixed every finding in one round with or without the findings; fixing from findings cost Sonnet 5 less than half as much
 - [Before/after excerpts](docs/ADOPTION_DIFFS.md) from the author's own sites
 - Browser playground: [petrilahdelma.github.io/stylelint-plugin-rhythmguard](https://petrilahdelma.github.io/stylelint-plugin-rhythmguard/) runs the real rules, bundled for the browser, on CSS or SCSS you paste; `scale: "auto"`, tokens and fixes included, and a test proves it reports what Stylelint reports
