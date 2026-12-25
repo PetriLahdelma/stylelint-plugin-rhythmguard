@@ -227,9 +227,9 @@ export function readStream(stdout) {
   return { commands, reads, result };
 }
 
-/** Files directly under /tmp that a run's own commands name, so the next run does not find them. */
+/** Files directly under /tmp that a run's own commands name, so the next run does not find them. On macOS /private/tmp is the same folder. */
 export function tmpFilesNamed(commands) {
-  return [...new Set(commands.flatMap((c) => [...c.command.matchAll(/(?<![\w./-])\/tmp\/([\w.-]+)/g)].map((m) => m[1])))].filter((name) => !/^\.+$/.test(name));
+  return [...new Set(commands.flatMap((c) => [...c.command.matchAll(/(?<![\w./-])(?:\/private)?\/tmp\/([\w.-]+)/g)].map((m) => m[1])))].filter((name) => !/^\.+$/.test(name));
 }
 
 /** Audits that were allowed to run: a command that calls the CLI, not one that only names a file. */

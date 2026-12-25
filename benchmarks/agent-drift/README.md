@@ -4,6 +4,8 @@ How much of what an AI coding tool writes stays on the design system the project
 
 This is a separate study from two others in this repository. [State of Spacing](../../docs/STATE_OF_SPACING.md) measures code that people have already published. The [agent evals](../../docs/AGENT_EVALS.md) ask whether a linter finding gets an agent back to zero, and most of their tasks ask for an off-scale value on purpose. Here nobody asks for one, so every off-system value is the tool's own choice.
 
+A second study asks the same in a [large, half-migrated codebase](./HALF_MIGRATED.md). Drift was low there too.
+
 The method below was committed before the first run. Later changes are listed in the change log at the end.
 
 ## Method

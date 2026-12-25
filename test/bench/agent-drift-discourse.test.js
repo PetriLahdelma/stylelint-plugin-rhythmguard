@@ -84,7 +84,7 @@ test('the stream gives the result and the shell commands, and only audits that r
 test('only files a run names directly under /tmp are cleaned up', async () => {
   const { tmpFilesNamed } = await load('lib.mjs');
   const command = (text) => ({ command: text, refused: false });
-  assert.deepEqual(tmpFilesNamed([command('x > /tmp/a.json; cat /tmp/a.json /var/tmp/b'), command('ls /tmp /tmp/.. "/tmp/c/d"')]), ['a.json', 'c']);
+  assert.deepEqual(tmpFilesNamed([command('x > /tmp/a.json; cat /tmp/a.json /var/tmp/b'), command('ls /tmp /tmp/.. "/tmp/c/d"'), command('ls /private/tmp/e/f')]), ['a.json', 'c', 'e']);
 });
 
 test('published text holds no home folder or account name', async () => {
