@@ -61,7 +61,7 @@ export function readReply(stdout, project) {
 function exec(editionDir, { model, repeats, tool, toolsFile }) {
   const tools = JSON.parse(fs.readFileSync(toolsFile, 'utf8'));
   if (!tools[tool]) throw new Error(`No tool "${tool}" in ${toolsFile}`);
-  const { command, version } = tools[tool];
+  const { command, env = {}, version } = tools[tool];
   const toolVersion = version ? spawnSync(version[0], version.slice(1), { encoding: 'utf8' }).stdout.trim() : null;
   for (const cell of cells({ model, repeats, tool })) {
     if (fs.existsSync(path.join(editionDir, 'runs', cell.id))) continue;
@@ -70,7 +70,7 @@ function exec(editionDir, { model, repeats, tool, toolsFile }) {
     const prompt = promptFor(cell);
     const argv = command.map((part) => part.replace('{model}', () => model).replace('{prompt}', () => prompt));
     const startedAt = new Date().toISOString();
-    const result = spawnSync(argv[0], argv.slice(1), { cwd: project, encoding: 'utf8', input: '', maxBuffer: 1 << 28, timeout: 20 * 60 * 1000 });
+    const result = spawnSync(argv[0], argv.slice(1), { cwd: project, encoding: 'utf8', env: { ...process.env, ...env }, input: '', maxBuffer: 1 << 28, timeout: 20 * 60 * 1000 });
     const reply = readReply(result.stdout || '', project);
     const status = result.error ? String(result.error.message) : result.status;
     if (status !== 0 || reply.failed) {

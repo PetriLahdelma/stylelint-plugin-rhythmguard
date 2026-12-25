@@ -112,8 +112,8 @@ test('exec runs a tool once per cell, keeps its files and resumes', async () => 
   const edition = `test-${process.pid}`;
   const editionDir = path.join(__dirname, '..', '..', 'benchmarks', 'agent-drift', edition);
   const toolsFile = path.join(os.tmpdir(), `agent-drift-tools-${process.pid}.json`);
-  const script = 'require("fs").writeFileSync("src/x.css", ".x { gap: 13px; }"); console.log(process.argv[1])';
-  fs.writeFileSync(toolsFile, JSON.stringify({ fake: { command: [process.execPath, '-e', script, '{model}'] } }));
+  const script = 'require("fs").writeFileSync("src/x.css", `.x { gap: ${process.env.DRIFT_TEST_GAP}; }`); console.log(process.argv[1])';
+  fs.writeFileSync(toolsFile, JSON.stringify({ fake: { command: [process.execPath, '-e', script, '{model}'], env: { DRIFT_TEST_GAP: '13px' } } }));
   const run = (...args) => spawnSync(process.execPath, [path.join(dir, 'run.mjs'), ...args, '--edition', edition], { encoding: 'utf8' });
   try {
     const first = run('exec', '--tool', 'fake', '--model', 'm', '--tools-file', toolsFile);
