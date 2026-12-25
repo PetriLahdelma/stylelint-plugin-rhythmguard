@@ -1,0 +1,118 @@
+diff --git a/app/assets/stylesheets/common/base/reviewables.scss b/app/assets/stylesheets/common/base/reviewables.scss
+index c877367..f07f463 100644
+--- a/app/assets/stylesheets/common/base/reviewables.scss
++++ b/app/assets/stylesheets/common/base/reviewables.scss
+@@ -517,6 +517,113 @@
+       white-space: nowrap;
+     }
+   }
++
++  .reviewable-notes {
++    margin-block: var(--space-4);
++    padding: var(--space-3);
++    background: var(--secondary);
++    border: 1px solid var(--content-border-color);
++    border-radius: var(--d-border-radius);
++
++    &__header {
++      display: flex;
++      align-items: center;
++      gap: var(--space-2);
++    }
++
++    &__title {
++      margin: 0;
++      font-size: var(--font-0);
++    }
++
++    &__count {
++      padding: var(--space-half) var(--space-2);
++      font-size: var(--font-down-2);
++      font-weight: bold;
++      color: var(--primary-high);
++      background: var(--primary-low);
++      border-radius: var(--d-border-radius-pill);
++    }
++
++    &__add {
++      margin-left: auto;
++    }
++
++    &__list {
++      margin: var(--space-2) 0 0;
++      list-style: none;
++    }
++
++    &__note {
++      display: grid;
++      grid-template-columns: auto minmax(0, 1fr);
++      align-items: start;
++      column-gap: var(--space-2);
++      padding-block: var(--space-2);
++      border-top: 1px solid var(--content-border-color);
++    }
++
++    &__avatar {
++      grid-row: span 2;
++
++      // the class may sit on the image or on a wrapping link
++      &.avatar,
++      .avatar {
++        display: block;
++        width: var(--space-6);
++        height: var(--space-6);
++      }
++    }
++
++    &__meta {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: baseline;
++      gap: 0 var(--space-2);
++      font-size: var(--font-down-1);
++    }
++
++    &__author {
++      min-width: 0;
++      font-weight: bold;
++      overflow-wrap: anywhere;
++    }
++
++    &__timestamp {
++      color: var(--primary-med-or-secondary-med);
++    }
++
++    &__text {
++      margin: 0;
++      white-space: pre-line;
++      overflow-wrap: anywhere;
++    }
++
++    &__form {
++      margin-top: var(--space-2);
++    }
++
++    &__textarea {
++      box-sizing: border-box;
++      width: 100%;
++      min-height: 5em;
++      margin: 0 0 var(--space-2);
++      resize: vertical;
++    }
++
++    &__actions {
++      display: flex;
++      flex-wrap: wrap;
++      justify-content: flex-end;
++      gap: var(--space-2);
++
++      @include viewport.until(sm) {
++        .btn {
++          flex: 1 1 auto;
++        }
++      }
++    }
++  }
+ }
+ 
+ .reviewable-stale {

@@ -1,0 +1,154 @@
+diff --git a/app/assets/stylesheets/admin/admin_config_area.scss b/app/assets/stylesheets/admin/admin_config_area.scss
+index adbade0..840c707 100644
+--- a/app/assets/stylesheets/admin/admin_config_area.scss
++++ b/app/assets/stylesheets/admin/admin_config_area.scss
+@@ -167,6 +167,149 @@
+   }
+ }
+ 
++.admin-config-history {
++  padding: var(--space-4);
++  border: 1px solid var(--content-border-color);
++  border-radius: var(--d-border-radius);
++  background-color: var(--secondary);
++  min-width: 0;
++
++  &__header {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++    padding-bottom: var(--space-3);
++  }
++
++  &__title {
++    min-width: 0;
++    margin-bottom: 0;
++    overflow-wrap: anywhere;
++  }
++
++  &__filter {
++    flex-shrink: 0;
++  }
++
++  &__list {
++    margin: 0;
++    list-style: none;
++  }
++
++  &__item {
++    display: grid;
++    grid-template-areas:
++      "avatar setting timestamp revert"
++      "avatar values timestamp revert";
++    grid-template-columns: auto minmax(0, 1fr) auto auto;
++    gap: var(--space-1) var(--space-3);
++    align-items: center;
++    padding: var(--space-2) 0;
++    border-top: 1px solid var(--content-border-color);
++
++    @media (max-width: $mobile-breakpoint) {
++      grid-template-areas:
++        "avatar setting revert"
++        "avatar values revert"
++        "avatar timestamp revert";
++      grid-template-columns: auto minmax(0, 1fr) auto;
++    }
++  }
++
++  &__avatar {
++    grid-area: avatar;
++    align-self: start;
++    width: 1.5rem;
++    height: 1.5rem;
++    border-radius: 50%;
++  }
++
++  &__setting {
++    grid-area: setting;
++    font-weight: bold;
++    line-height: var(--line-height-large);
++    overflow-wrap: anywhere;
++  }
++
++  &__values {
++    grid-area: values;
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-1);
++    min-width: 0;
++  }
++
++  &__value {
++    @include line-clamp(3);
++    max-width: 100%;
++    box-sizing: border-box;
++    padding: var(--space-half) var(--space-2);
++    border-radius: var(--d-border-radius);
++    font-size: var(--font-down-1);
++    line-height: var(--line-height-medium);
++    overflow-wrap: anywhere;
++
++    &.--old {
++      background-color: var(--primary-low);
++      color: var(--primary-high);
++      text-decoration: line-through;
++    }
++
++    &.--new {
++      background-color: var(--tertiary-low);
++      color: var(--primary);
++    }
++  }
++
++  &__timestamp {
++    grid-area: timestamp;
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++    white-space: nowrap;
++  }
++
++  &__revert {
++    grid-area: revert;
++  }
++
++  &__footer {
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++    padding-top: var(--space-3);
++    border-top: 1px solid var(--content-border-color);
++  }
++
++  &__page-info {
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++  }
++
++  &__pagination {
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-1);
++    margin-inline-start: auto;
++
++    .btn.is-current {
++      color: var(--tertiary);
++      font-weight: bold;
++    }
++  }
++
++  &__filter,
++  &__revert,
++  &__pagination .btn {
++    .discourse-touch & {
++      min-width: 2.75rem;
++      min-height: 2.75rem;
++    }
++  }
++}
++
+ .admin-logo-form {
+   .form-kit__section {
+     .form-kit__container {

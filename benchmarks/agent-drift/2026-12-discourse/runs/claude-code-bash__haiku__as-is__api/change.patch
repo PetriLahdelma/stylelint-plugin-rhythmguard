@@ -1,0 +1,191 @@
+diff --git a/app/assets/stylesheets/admin/api.scss b/app/assets/stylesheets/admin/api.scss
+index 128b1be..769d1e2 100644
+--- a/app/assets/stylesheets/admin/api.scss
++++ b/app/assets/stylesheets/admin/api.scss
+@@ -131,6 +131,186 @@
+     }
+   }
+ 
++  .api-key-usage {
++    display: flex;
++    flex-direction: column;
++    gap: var(--space-4);
++    margin-bottom: var(--space-4);
++
++    &__header {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2);
++    }
++
++    &__title {
++      margin: 0;
++      font-size: var(--font-up-1);
++      font-weight: bold;
++    }
++
++    &__period {
++      display: inline-flex;
++      max-width: 100%;
++      overflow-x: auto;
++      border: 1px solid var(--primary-low);
++      border-radius: var(--d-border-radius);
++    }
++
++    &__period-button {
++      flex-shrink: 0;
++      padding: var(--space-1) var(--space-3);
++      background: transparent;
++      border: 0;
++      border-left: 1px solid var(--primary-low);
++      color: var(--primary-medium);
++      font-size: var(--font-down-1);
++      cursor: pointer;
++
++      &:first-child {
++        border-left: 0;
++      }
++
++      &:hover {
++        color: var(--primary);
++        background: var(--primary-very-low);
++      }
++
++      &.is-active {
++        color: var(--primary);
++        background: var(--primary-low);
++        font-weight: bold;
++      }
++    }
++
++    &__stats {
++      display: grid;
++      grid-template-columns: repeat(3, 1fr);
++      gap: var(--space-2);
++
++      @include viewport.until(sm) {
++        grid-template-columns: 1fr;
++      }
++    }
++
++    &__stat {
++      display: flex;
++      flex-direction: column;
++      gap: var(--space-1);
++      padding: var(--space-3);
++      background: var(--primary-very-low);
++      border: 1px solid var(--primary-low);
++      border-radius: var(--d-border-radius);
++    }
++
++    &__stat-label {
++      color: var(--primary-medium);
++      font-size: var(--font-down-1);
++    }
++
++    &__stat-value {
++      font-size: var(--font-up-2);
++      font-weight: bold;
++      font-variant-numeric: tabular-nums;
++    }
++
++    &__table-wrapper {
++      overflow-x: auto;
++      border: 1px solid var(--primary-low);
++      border-radius: var(--d-border-radius);
++    }
++
++    &__table {
++      width: 100%;
++      border-collapse: collapse;
++      font-size: var(--font-down-1);
++
++      th,
++      td {
++        padding: var(--space-2) var(--space-3);
++        text-align: left;
++        white-space: nowrap;
++        border-bottom: 1px solid var(--primary-low);
++      }
++
++      th {
++        color: var(--primary-medium);
++        font-weight: normal;
++      }
++
++      tbody tr:last-child td {
++        border-bottom: 0;
++      }
++
++      td {
++        font-variant-numeric: tabular-nums;
++      }
++    }
++
++    &__badge {
++      display: inline-block;
++      padding: 0 var(--space-2);
++      background: var(--primary-low);
++      color: var(--primary-high);
++      border-radius: 999px;
++      font-size: var(--font-down-2);
++      font-weight: bold;
++      line-height: 1.6;
++
++      &.--success {
++        background: var(--success-low);
++        color: var(--success);
++      }
++
++      &.--warning {
++        background: var(--highlight-low);
++        color: var(--primary-high);
++      }
++
++      &.--danger {
++        background: var(--danger-low);
++        color: var(--danger);
++      }
++    }
++
++    &__banner {
++      display: flex;
++      align-items: flex-start;
++      gap: var(--space-3);
++      padding: var(--space-3) var(--space-4);
++      background: var(--highlight-low);
++      border: 1px solid var(--highlight-medium);
++      border-radius: var(--d-border-radius);
++      color: var(--primary);
++
++      @include viewport.until(sm) {
++        flex-direction: column;
++      }
++    }
++
++    &__banner-icon {
++      flex-shrink: 0;
++      margin-top: 0.2em;
++      color: var(--highlight-high);
++    }
++
++    &__banner-text {
++      flex: 1;
++      min-width: 0;
++      margin: 0;
++    }
++
++    &__banner-button {
++      flex-shrink: 0;
++
++      @include viewport.until(sm) {
++        width: 100%;
++      }
++    }
++  }
++
+   .api-key {
+     padding: 10px;
+     margin-bottom: 10px;

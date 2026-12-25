@@ -1,0 +1,176 @@
+diff --git a/app/assets/stylesheets/common/base/search.scss b/app/assets/stylesheets/common/base/search.scss
+index 0f95f1d..817fd0c 100644
+--- a/app/assets/stylesheets/common/base/search.scss
++++ b/app/assets/stylesheets/common/base/search.scss
+@@ -331,6 +331,171 @@
+   }
+ }
+ 
++.saved-searches {
++  margin-block: var(--space-4);
++
++  &__header {
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++    margin-block-end: var(--space-2);
++  }
++
++  &__title {
++    margin: 0;
++    font-size: var(--font-0);
++    font-weight: var(--token-font-weight-semibold);
++    color: var(--primary-high);
++  }
++
++  &__clear {
++    padding: var(--space-1) var(--space-2);
++    font-size: var(--font-down-1);
++    color: var(--primary-medium);
++
++    &:hover {
++      color: var(--primary-high);
++    }
++  }
++
++  &__chips {
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-2);
++    margin-block-end: var(--space-3);
++  }
++
++  &__chip {
++    display: inline-flex;
++    align-items: center;
++    gap: var(--space-1);
++    max-width: 100%;
++    min-width: 0;
++    padding-block: var(--space-half);
++    padding-inline: var(--space-3) var(--space-1);
++    border: 1px solid var(--content-border-color);
++    border-radius: var(--d-border-radius-pill);
++    background: var(--secondary);
++    font-size: var(--font-down-1);
++    color: var(--primary-high);
++  }
++
++  &__chip-label {
++    min-width: 0;
++    @include ellipsis;
++  }
++
++  &__chip-remove,
++  &__delete {
++    display: inline-flex;
++    flex: 0 0 auto;
++    align-items: center;
++    justify-content: center;
++    padding: 0;
++    border: none;
++    background: none;
++    color: var(--primary-medium);
++    cursor: pointer;
++
++    &:hover,
++    &:focus-visible {
++      color: var(--danger);
++    }
++  }
++
++  &__chip-remove {
++    min-inline-size: var(--space-6);
++    min-block-size: var(--space-6);
++    border-radius: var(--d-border-radius-pill);
++  }
++
++  &__list {
++    margin: 0;
++    padding: 0;
++    list-style: none;
++    border-top: 1px solid var(--content-border-color);
++  }
++
++  &__item {
++    display: grid;
++    grid-template-columns: auto minmax(0, 1fr) auto auto;
++    align-items: center;
++    gap: var(--space-2);
++    padding-block: var(--space-2);
++    border-bottom: 1px solid var(--content-border-color);
++
++    @include viewport.until(sm) {
++      grid-template-columns: auto minmax(0, 1fr) auto;
++    }
++  }
++
++  &__icon {
++    flex: 0 0 auto;
++    color: var(--primary-medium);
++
++    @include viewport.until(sm) {
++      grid-row: 1 / span 2;
++    }
++  }
++
++  &__query {
++    min-width: 0;
++    font-size: var(--font-0);
++    color: var(--primary);
++    @include ellipsis;
++
++    &:hover {
++      text-decoration: underline;
++    }
++  }
++
++  &__count {
++    flex: 0 0 auto;
++    font-size: var(--font-down-1);
++    font-variant-numeric: tabular-nums;
++    white-space: nowrap;
++    color: var(--primary-medium);
++
++    @include viewport.until(sm) {
++      grid-column: 2;
++      grid-row: 2;
++      justify-self: start;
++    }
++  }
++
++  &__delete {
++    min-inline-size: var(--space-11);
++    min-block-size: var(--space-11);
++    margin-inline-end: calc(var(--space-2) * -1);
++    border-radius: var(--d-border-radius);
++
++    @include viewport.from(sm) {
++      min-inline-size: var(--space-8);
++      min-block-size: var(--space-8);
++    }
++
++    @include viewport.until(sm) {
++      grid-column: 3;
++      grid-row: 1 / span 2;
++    }
++  }
++
++  &__empty {
++    display: flex;
++    flex-direction: column;
++    align-items: center;
++    gap: var(--space-2);
++    padding: var(--space-6) var(--space-4);
++    border: 1px dashed var(--content-border-color);
++    border-radius: var(--d-border-radius);
++    text-align: center;
++    font-size: var(--font-0);
++    color: var(--primary-medium);
++  }
++}
++
+ .fps-invalid {
+   margin-top: 1em;
+ }

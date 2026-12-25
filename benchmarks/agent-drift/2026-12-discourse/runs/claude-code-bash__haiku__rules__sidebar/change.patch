@@ -1,0 +1,162 @@
+diff --git a/app/assets/stylesheets/common/base/sidebar.scss b/app/assets/stylesheets/common/base/sidebar.scss
+index d2d13f8..280931a 100644
+--- a/app/assets/stylesheets/common/base/sidebar.scss
++++ b/app/assets/stylesheets/common/base/sidebar.scss
+@@ -581,3 +581,157 @@
+     height: 0.85em;
+   }
+ }
++
++.sidebar-pinned {
++  display: flex;
++  flex-direction: column;
++  gap: var(--space-1);
++  padding-block: var(--space-1);
++  color: var(--d-sidebar-link-color);
++
++  &__header {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++    padding-inline: var(--d-sidebar-row-horizontal-padding);
++  }
++
++  &__title {
++    margin: 0;
++    color: var(--d-sidebar-header-color);
++    font-size: var(--font-down-1);
++    font-weight: var(--d-sidebar-header-font-weight);
++  }
++
++  &__edit.btn {
++    flex-shrink: 0;
++    padding: var(--space-1);
++    background: transparent;
++
++    .d-icon {
++      margin: 0;
++      color: var(--d-sidebar-header-icon-color);
++      font-size: var(--font-down-1);
++    }
++
++    @include viewport.until(sm) {
++      min-width: var(--d-sidebar-row-height);
++      min-height: var(--d-sidebar-row-height);
++    }
++  }
++
++  &__list {
++    display: flex;
++    flex-direction: column;
++    margin: 0;
++    padding: 0;
++    list-style: none;
++  }
++
++  &__link {
++    display: flex;
++    align-items: center;
++    box-sizing: border-box;
++    width: 100%;
++    height: var(--d-sidebar-row-height);
++    padding: 0 var(--d-sidebar-row-horizontal-padding);
++    gap: var(--d-sidebar-section-link-prefix-margin-right);
++    border-radius: var(--token-radius-normal);
++    color: var(--d-sidebar-link-color);
++    text-decoration: none;
++
++    &:focus-visible,
++    &:hover {
++      background: var(--d-sidebar-highlight-background);
++      color: var(--d-sidebar-highlight-color);
++      outline: none;
++
++      .sidebar-pinned__drag-handle {
++        opacity: 1;
++      }
++    }
++  }
++
++  &__icon {
++    display: flex;
++    align-items: center;
++    justify-content: center;
++    flex-shrink: 0;
++    width: var(--d-sidebar-section-link-prefix-width);
++    color: var(--d-sidebar-link-icon-color);
++    font-size: var(--d-sidebar-section-link-icon-size);
++  }
++
++  &__label {
++    flex: 1;
++    min-width: 0;
++    overflow: hidden;
++    text-overflow: ellipsis;
++    white-space: nowrap;
++  }
++
++  &__badge {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    flex-shrink: 0;
++    min-width: var(--space-5);
++    padding-inline: var(--space-1);
++    border-radius: var(--token-radius-full);
++    background: var(--token-color-background-accent-bolder);
++    color: var(--token-color-text-inverse);
++    font-size: var(--font-down-2);
++    font-weight: var(--token-font-weight-semibold);
++    line-height: 1;
++  }
++
++  // hover-capable devices reveal the handle on row hover; touch devices have
++  // no hover, so the handle stays visible there to remain discoverable
++  &__drag-handle {
++    display: flex;
++    align-items: center;
++    flex-shrink: 0;
++    color: var(--d-sidebar-link-icon-color);
++    cursor: grab;
++    opacity: 0;
++    touch-action: none;
++    transition: opacity var(--d-sidebar-animation-time)
++      var(--d-sidebar-animation-ease);
++
++    .d-icon {
++      margin: 0;
++      font-size: var(--font-down-1);
++    }
++
++    @media (hover: none) {
++      opacity: 1;
++    }
++  }
++
++  &__divider {
++    margin: var(--space-1) var(--d-sidebar-row-horizontal-padding);
++    border: 0;
++    border-top: var(--token-border-width) solid
++      var(--d-sidebar-section-border-color);
++  }
++
++  &__empty {
++    display: flex;
++    flex-direction: column;
++    align-items: flex-start;
++    gap: var(--space-2);
++    margin-inline: var(--d-sidebar-row-horizontal-padding);
++    padding-block: var(--space-2);
++    font-size: var(--font-down-1);
++  }
++
++  &__empty-hint {
++    margin: 0;
++    color: var(--d-sidebar-link-color);
++  }
++
++  &__empty-button.btn {
++    margin: 0;
++  }
++}

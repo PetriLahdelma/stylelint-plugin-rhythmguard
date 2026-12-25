@@ -1,0 +1,174 @@
+diff --git a/app/assets/stylesheets/common/rich-editor/rich-editor.scss b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+index 80a3257..eadf6c8 100644
+--- a/app/assets/stylesheets/common/rich-editor/rich-editor.scss
++++ b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+@@ -400,6 +400,169 @@
+     }
+   }
+ 
++  .composer-poll-node {
++    white-space: normal;
++    border: 1px solid var(--content-border-color);
++    border-radius: var(--d-border-radius);
++    margin-block: var(--space-4);
++    padding: var(--space-3);
++    user-select: none;
++
++    &.ProseMirror-selectednode {
++      outline-offset: -2px;
++      border-radius: calc(var(--d-border-radius) + 2px);
++    }
++
++    &__header,
++    &__footer {
++      display: flex;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2);
++    }
++
++    &__title {
++      min-width: 0;
++      overflow-wrap: anywhere;
++      font-weight: bold;
++      line-height: var(--line-height-medium);
++    }
++
++    &__settings,
++    &__close {
++      display: inline-flex;
++      flex-shrink: 0;
++      align-items: center;
++      justify-content: center;
++      gap: var(--space-1);
++      border: 1px solid transparent;
++      border-radius: var(--d-border-radius);
++      background: transparent;
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++      cursor: pointer;
++
++      .d-icon {
++        color: currentcolor;
++      }
++
++      &:hover {
++        color: var(--primary);
++        background: var(--primary-low);
++      }
++
++      &:focus-visible {
++        @include default-focus;
++      }
++    }
++
++    &__settings {
++      min-width: var(--space-7);
++      min-height: var(--space-7);
++      padding: var(--space-1);
++    }
++
++    &__close {
++      border-color: var(--primary-low);
++      padding: var(--space-1) var(--space-2);
++    }
++
++    // resets the editor's list indentation
++    &__options {
++      list-style: none;
++      margin: var(--space-2) 0;
++      padding: 0;
++    }
++
++    &__option {
++      display: grid;
++      grid-template-columns: auto minmax(0, 1fr) auto;
++      align-items: center;
++      column-gap: var(--space-2);
++      row-gap: var(--space-1);
++      padding-block: var(--space-1);
++    }
++
++    &__radio {
++      box-sizing: border-box;
++      width: 0.875rem;
++      height: 0.875rem;
++      border: 1px solid var(--primary-medium);
++      border-radius: 50%;
++    }
++
++    &__label {
++      overflow-wrap: anywhere;
++      line-height: var(--line-height-medium);
++    }
++
++    &__percentage {
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++      font-variant-numeric: tabular-nums;
++      text-align: right;
++    }
++
++    // the markup sets --composer-poll-percentage, e.g. "40%"
++    &__bar {
++      grid-column: 2 / -1;
++      height: var(--space-1);
++      overflow: hidden;
++      border-radius: var(--d-border-radius);
++      background: var(--primary-low);
++
++      &::before {
++        content: "";
++        display: block;
++        width: var(--composer-poll-percentage, 0%);
++        height: 100%;
++        background: var(--tertiary);
++      }
++    }
++
++    &__add-option {
++      margin-bottom: var(--space-3);
++    }
++
++    // the editable field needs its own selection behaviour back
++    &__input {
++      box-sizing: border-box;
++      width: 100%;
++      margin: 0;
++      user-select: text;
++    }
++
++    &__footer {
++      border-top: 1px solid var(--primary-low);
++      padding-top: var(--space-2);
++    }
++
++    &__votes {
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++    }
++
++    @include viewport.until(sm) {
++      padding: var(--space-2);
++
++      &__settings {
++        min-width: var(--space-10);
++        min-height: var(--space-10);
++      }
++
++      &__close {
++        min-height: var(--space-10);
++        padding-inline: var(--space-4);
++      }
++
++      // 16px stops iOS zooming the page on focus
++      &__input {
++        min-height: var(--space-10);
++        font-size: 16px;
++      }
++    }
++  }
++
+   .onebox-loading {
+     border-radius: var(--d-border-radius);
+     padding: 0 0.125rem;

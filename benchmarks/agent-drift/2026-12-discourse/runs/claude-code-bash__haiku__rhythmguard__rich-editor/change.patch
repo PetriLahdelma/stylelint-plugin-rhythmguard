@@ -1,0 +1,206 @@
+diff --git a/app/assets/stylesheets/common/rich-editor/rich-editor.scss b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+index 80a3257..127c842 100644
+--- a/app/assets/stylesheets/common/rich-editor/rich-editor.scss
++++ b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+@@ -400,6 +400,201 @@
+     }
+   }
+ 
++  // poll block: header, option rows with result bars, and a footer. Rows use a
++  // grid so the bar sits under the label and wraps cleanly on narrow screens.
++  .composer-poll-node {
++    position: relative;
++    display: flex;
++    flex-direction: column;
++    gap: var(--space-3);
++    white-space: normal;
++    padding: var(--space-3) var(--space-4);
++    border: 1px solid var(--primary-low);
++    border-radius: var(--d-border-radius);
++    margin-block: var(--space-4);
++
++    @include viewport.until(sm) {
++      padding: var(--space-3) var(--space-2);
++    }
++
++    &.ProseMirror-selectednode {
++      outline: 2px solid var(--tertiary);
++      outline-offset: 2px;
++    }
++
++    &__header {
++      display: flex;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2);
++    }
++
++    &__title {
++      min-width: 0;
++      margin: 0;
++      font-weight: bold;
++      overflow-wrap: anywhere;
++    }
++
++    &__settings {
++      flex: none;
++      display: inline-flex;
++      align-items: center;
++      justify-content: center;
++      padding: var(--space-1);
++      color: var(--primary-medium);
++      background: none;
++      border: none;
++      border-radius: var(--d-border-radius);
++      cursor: pointer;
++
++      @include viewport.until(sm) {
++        min-width: 44px;
++        min-height: 44px;
++      }
++
++      .d-icon {
++        fill: currentcolor;
++      }
++
++      &:hover {
++        color: var(--primary);
++        background: var(--primary-low);
++      }
++
++      &:focus-visible {
++        @include default-focus;
++      }
++    }
++
++    &__options {
++      display: flex;
++      flex-direction: column;
++      gap: var(--space-2);
++      margin: 0;
++      padding: 0;
++      list-style: none;
++    }
++
++    &__option {
++      display: grid;
++      grid-template-columns: auto minmax(0, 1fr) auto;
++      align-items: center;
++      column-gap: var(--space-2);
++      row-gap: var(--space-1);
++
++      // the selected radio is named in full, since `&` cannot be suffixed twice
++      &.--selected .composer-poll-node__radio {
++        border: 4px solid var(--tertiary);
++      }
++    }
++
++    &__radio {
++      grid-column: 1;
++      box-sizing: border-box;
++      width: 1em;
++      height: 1em;
++      border: 1px solid var(--primary-medium);
++      border-radius: 50%;
++    }
++
++    &__label {
++      grid-column: 2;
++      min-width: 0;
++      overflow-wrap: anywhere;
++    }
++
++    &__percent {
++      grid-column: 3;
++      font-size: var(--font-down-1-rem);
++      font-variant-numeric: tabular-nums;
++      color: var(--primary-medium);
++    }
++
++    &__bar {
++      grid-column: 2 / -1;
++      height: var(--space-1);
++      overflow: hidden;
++      background: var(--primary-very-low);
++      border-radius: var(--space-half);
++    }
++
++    &__fill {
++      display: block;
++      height: 100%;
++      width: var(--poll-percent, 0%);
++      background: var(--tertiary-medium);
++      border-radius: var(--space-half);
++    }
++
++    &__add {
++      display: flex;
++      align-items: center;
++      gap: var(--space-2);
++    }
++
++    &__input {
++      flex: 1;
++      min-width: 0;
++      margin: 0;
++      padding: var(--space-1) var(--space-2);
++      font-size: var(--font-down-1-rem);
++      color: var(--primary);
++      background: var(--secondary);
++      border: 1px solid var(--primary-low-mid);
++      border-radius: var(--d-border-radius);
++
++      @include viewport.until(sm) {
++        font-size: 16px;
++        min-height: 44px;
++      }
++
++      &::placeholder {
++        color: var(--primary-medium);
++      }
++
++      &:focus {
++        @include default-focus;
++      }
++    }
++
++    &__footer {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2);
++      padding-top: var(--space-2);
++      border-top: 1px solid var(--primary-low);
++      font-size: var(--font-down-1-rem);
++      color: var(--primary-medium);
++    }
++
++    &__close {
++      padding: var(--space-1) var(--space-2);
++      color: var(--primary-medium);
++      background: var(--secondary);
++      border: 1px solid var(--primary-low);
++      border-radius: var(--d-border-radius);
++      font-size: var(--font-down-1-rem);
++      cursor: pointer;
++
++      @include viewport.until(sm) {
++        min-height: 44px;
++        padding: var(--space-2) var(--space-4);
++      }
++
++      &:hover {
++        color: var(--primary);
++        background: var(--primary-low);
++      }
++
++      &:focus-visible {
++        @include default-focus;
++      }
++    }
++  }
++
+   .onebox-loading {
+     border-radius: var(--d-border-radius);
+     padding: 0 0.125rem;

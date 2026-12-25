@@ -1,0 +1,174 @@
+diff --git a/app/assets/stylesheets/admin/api.scss b/app/assets/stylesheets/admin/api.scss
+index 128b1be..b6be100 100644
+--- a/app/assets/stylesheets/admin/api.scss
++++ b/app/assets/stylesheets/admin/api.scss
+@@ -199,6 +199,169 @@
+       display: inline;
+     }
+   }
++
++  .api-key-usage {
++    display: flex;
++    flex-direction: column;
++    gap: var(--space-4);
++    min-width: 0;
++    padding: var(--space-4);
++    background: var(--secondary);
++    border: 1px solid var(--content-border-color);
++    border-radius: var(--d-border-radius);
++
++    &__header {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2) var(--space-4);
++    }
++
++    &__title {
++      margin: 0;
++      font-size: var(--font-up-1);
++    }
++
++    .d-segmented-control {
++      @include viewport.until(sm) {
++        display: flex;
++        width: 100%;
++      }
++
++      &__label {
++        @include viewport.until(sm) {
++          flex: 1;
++          padding-inline: var(--space-2);
++        }
++      }
++    }
++
++    .d-stat-tiles {
++      grid-template-columns: repeat(3, minmax(0, 1fr));
++      gap: var(--space-2);
++      margin-bottom: 0;
++    }
++
++    .d-stat-tile {
++      padding: var(--space-2) var(--space-3);
++      border-radius: var(--d-border-radius);
++
++      @include viewport.until(sm) {
++        padding: var(--space-2);
++      }
++
++      &__label {
++        margin-bottom: var(--space-1);
++        font-size: var(--font-down-1);
++        color: var(--primary-high);
++      }
++
++      &__value {
++        // keeps numbers aligned when a neighbouring label wraps
++        margin-top: auto;
++        font-size: var(--font-up-2);
++        font-variant-numeric: tabular-nums;
++        overflow-wrap: anywhere;
++
++        @include viewport.until(sm) {
++          font-size: var(--font-up-1);
++        }
++      }
++    }
++
++    .d-table {
++      margin-bottom: 0;
++      font-size: var(--font-down-1);
++
++      th,
++      td {
++        padding: var(--space-1) var(--space-2);
++      }
++
++      .status-label {
++        align-items: center;
++        white-space: nowrap;
++      }
++
++      .status-label-indicator {
++        margin-top: 0;
++      }
++
++      .status-label-text {
++        font-size: inherit;
++      }
++
++      .status-label.--warning {
++        background-color: var(--highlight-bg);
++
++        .status-label-indicator {
++          background-color: var(--highlight-high);
++        }
++
++        .status-label-text {
++          color: var(--primary);
++        }
++      }
++    }
++
++    .d-table__cell.--detail {
++      @include viewport.until(md) {
++        align-items: baseline;
++        gap: var(--space-3);
++      }
++    }
++
++    &__request-path {
++      min-width: 0;
++      font-family: var(--d-font-family--monospace);
++      overflow-wrap: anywhere;
++    }
++
++    &__request-time {
++      color: var(--primary-high);
++      white-space: nowrap;
++    }
++
++    &__warning {
++      display: flex;
++      align-items: center;
++      gap: var(--space-2) var(--space-3);
++      padding: var(--space-3) var(--space-4);
++      color: var(--primary);
++      background: var(--highlight-bg);
++      border-radius: var(--d-border-radius);
++
++      @include viewport.until(sm) {
++        flex-wrap: wrap;
++        align-items: flex-start;
++        padding: var(--space-3);
++      }
++
++      > .d-icon {
++        flex-shrink: 0;
++
++        @include viewport.until(sm) {
++          margin-top: var(--space-1);
++        }
++      }
++
++      .btn {
++        flex-shrink: 0;
++
++        @include viewport.until(sm) {
++          width: 100%;
++        }
++      }
++    }
++
++    &__warning-text {
++      flex: 1;
++      min-width: 0;
++      margin: 0;
++      overflow-wrap: anywhere;
++    }
++  }
+ }
+ 
+ // Webhook

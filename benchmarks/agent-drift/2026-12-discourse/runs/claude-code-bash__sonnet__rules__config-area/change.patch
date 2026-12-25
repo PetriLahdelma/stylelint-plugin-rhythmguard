@@ -1,0 +1,140 @@
+diff --git a/app/assets/stylesheets/admin/admin_config_area.scss b/app/assets/stylesheets/admin/admin_config_area.scss
+index adbade0..27c7886 100644
+--- a/app/assets/stylesheets/admin/admin_config_area.scss
++++ b/app/assets/stylesheets/admin/admin_config_area.scss
+@@ -1,3 +1,5 @@
++@use "lib/viewport";
++
+ .admin-config-area-card {
+   padding: var(--space-4);
+   border: 1px solid var(--content-border-color);
+@@ -102,6 +104,129 @@
+   }
+ }
+ 
++.admin-config-history {
++  min-width: 0;
++  border: 1px solid var(--content-border-color);
++  border-radius: var(--d-border-radius);
++  background-color: var(--secondary);
++
++  &__header,
++  &__footer {
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    gap: var(--space-2);
++    padding: var(--space-3) var(--space-4);
++  }
++
++  &__header {
++    justify-content: space-between;
++    border-bottom: 1px solid var(--content-border-color);
++  }
++
++  &__title {
++    margin: 0;
++    font-size: var(--font-up-1);
++  }
++
++  &__list {
++    margin: 0;
++    padding: 0;
++    list-style: none;
++  }
++
++  &__item {
++    display: grid;
++    grid-template-areas: "avatar setting values timestamp revert";
++    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.5fr) 10em auto;
++    align-items: center;
++    gap: var(--space-1) var(--space-3);
++    padding: var(--space-2) var(--space-4);
++
++    & + & {
++      border-top: 1px solid var(--content-border-color);
++    }
++
++    @include viewport.until(md) {
++      grid-template-areas:
++        "avatar setting revert"
++        ". values values"
++        ". timestamp timestamp";
++      grid-template-columns: auto minmax(0, 1fr) auto;
++    }
++  }
++
++  &__avatar {
++    grid-area: avatar;
++    display: flex;
++  }
++
++  &__setting {
++    grid-area: setting;
++    font-weight: bold;
++    overflow-wrap: anywhere;
++  }
++
++  &__values {
++    grid-area: values;
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    gap: var(--space-1);
++    min-width: 0;
++  }
++
++  &__value {
++    max-width: 100%;
++    padding: var(--space-half) var(--space-2);
++    border-radius: var(--d-border-radius);
++    font-size: var(--font-down-1);
++    overflow-wrap: anywhere;
++
++    &.--old {
++      background-color: var(--primary-low);
++      color: var(--primary-high);
++      text-decoration: line-through;
++    }
++
++    &.--new {
++      background-color: var(--success-low);
++      color: var(--primary);
++    }
++  }
++
++  &__timestamp {
++    grid-area: timestamp;
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++  }
++
++  &__revert {
++    grid-area: revert;
++    justify-self: end;
++  }
++
++  &__footer {
++    justify-content: flex-end;
++    border-top: 1px solid var(--content-border-color);
++
++    @include viewport.until(sm) {
++      justify-content: center;
++    }
++  }
++
++  &__pagination {
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    gap: var(--space-1);
++
++    .is-current {
++      color: var(--tertiary);
++    }
++  }
++}
++
+ .admin-config-area-about {
+   &__locale-form {
+     margin: 0;

@@ -1,0 +1,249 @@
+diff --git a/app/assets/stylesheets/common/base/sidebar.scss b/app/assets/stylesheets/common/base/sidebar.scss
+index d2d13f8..7565bff 100644
+--- a/app/assets/stylesheets/common/base/sidebar.scss
++++ b/app/assets/stylesheets/common/base/sidebar.scss
+@@ -562,6 +562,244 @@
+   }
+ }
+ 
++.sidebar-pinned {
++  --sidebar-pinned-handle-width: var(--space-6);
++
++  @media (hover: none) {
++    --sidebar-pinned-handle-width: var(--space-10);
++  }
++
++  &__header {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++    box-sizing: border-box;
++    height: var(--d-sidebar-row-height);
++    padding-inline: var(--d-sidebar-row-horizontal-padding);
++  }
++
++  &__title {
++    min-width: 0;
++    margin: 0;
++    color: var(--d-sidebar-header-color);
++    font-size: var(--font-down-2-rem);
++    font-weight: var(--d-sidebar-header-font-weight);
++    letter-spacing: 0.05em;
++    line-height: normal;
++    text-transform: uppercase;
++
++    @include ellipsis;
++  }
++
++  &__edit.btn {
++    flex-shrink: 0;
++    padding: var(--space-1);
++    background: transparent;
++    border: 0;
++
++    .d-icon {
++      margin: 0;
++      color: var(--d-sidebar-header-icon-color);
++      font-size: var(--font-down-1);
++    }
++
++    &:focus-visible,
++    .discourse-no-touch &:hover {
++      background: var(--d-sidebar-highlight-background);
++      border: 0;
++
++      .d-icon {
++        color: var(--d-sidebar-highlight-color);
++      }
++    }
++
++    &:focus-visible {
++      background: var(--token-color-surface-focused);
++    }
++
++    @media (hover: none) {
++      justify-content: center;
++      width: var(--sidebar-pinned-handle-width);
++      height: 100%;
++      margin-inline-end: calc(-1 * var(--d-sidebar-row-horizontal-padding));
++    }
++  }
++
++  &__list {
++    display: flex;
++    flex-direction: column;
++    gap: var(--d-sidebar-vertical-gap);
++    margin: 0;
++    padding: 0;
++    list-style: none;
++  }
++
++  &__item {
++    position: relative;
++    display: flex;
++    align-items: center;
++  }
++
++  &__link {
++    display: flex;
++    flex: 1;
++    align-items: center;
++    gap: var(--d-sidebar-section-link-prefix-margin-right);
++    box-sizing: border-box;
++    min-width: 0;
++    height: var(--d-sidebar-row-height);
++    padding-inline: var(--d-sidebar-row-horizontal-padding)
++      var(--sidebar-pinned-handle-width);
++    border-radius: var(--token-radius-normal);
++
++    // outranks the global a:hover and a:visited colors
++    .sidebar-pinned__item & {
++      color: var(--d-sidebar-link-color);
++    }
++
++    &:focus-visible,
++    .discourse-no-touch .sidebar-pinned__item:hover & {
++      background: var(--d-sidebar-highlight-background);
++      color: var(--d-sidebar-highlight-color);
++      outline: none;
++    }
++
++    &.active,
++    .discourse-no-touch .sidebar-pinned__item:hover &.active {
++      background: var(--d-sidebar-active-background);
++      color: var(--d-sidebar-active-color);
++      font-weight: var(--d-sidebar-active-font-weight);
++    }
++
++    &.active:focus-visible {
++      background: var(--token-color-surface-focused);
++    }
++  }
++
++  &__icon {
++    display: flex;
++    flex-shrink: 0;
++    align-items: center;
++    justify-content: center;
++    width: var(--d-sidebar-section-link-prefix-width);
++    color: var(--d-sidebar-link-icon-color);
++    font-size: var(--d-sidebar-section-link-icon-size);
++
++    .sidebar-pinned__link.active & {
++      color: var(--d-sidebar-active-color);
++    }
++  }
++
++  &__label {
++    flex: 0 1 auto;
++    min-width: 0;
++
++    @include ellipsis;
++  }
++
++  &__badge {
++    flex-shrink: 0;
++    box-sizing: border-box;
++    min-width: var(--font-down-1);
++    max-width: 15ch;
++    margin-inline-start: auto;
++    padding-inline: var(--space-1);
++    color: var(--d-sidebar-link-badge-color);
++    font-size: var(--font-down-2);
++    font-weight: var(--token-font-weight-regular);
++    text-align: center;
++
++    @include ellipsis;
++
++    .sidebar-pinned__link.active & {
++      color: var(--d-sidebar-active-color);
++    }
++  }
++
++  // sibling of the link, overlaying the space reserved by its end padding
++  &__handle {
++    position: absolute;
++    inset-block: 0;
++    inset-inline-end: 0;
++    display: flex;
++    align-items: center;
++    justify-content: center;
++    box-sizing: border-box;
++    width: var(--sidebar-pinned-handle-width);
++    padding: 0;
++    color: var(--d-sidebar-link-icon-color);
++    background: transparent;
++    border: 0;
++    border-radius: var(--token-radius-normal);
++    cursor: grab;
++    opacity: 0;
++
++    // otherwise a touch drag scrolls the sidebar instead
++    touch-action: none;
++
++    .d-icon {
++      margin: 0;
++      font-size: var(--font-down-1);
++    }
++
++    .sidebar-pinned__item:hover &,
++    .sidebar-pinned__item:has(:focus-visible) &,
++    &:focus-visible {
++      opacity: 1;
++    }
++
++    &:hover {
++      color: var(--d-sidebar-highlight-color);
++    }
++
++    &:focus-visible {
++      color: var(--d-sidebar-highlight-color);
++      background: var(--d-sidebar-highlight-hover-background);
++      outline: none;
++    }
++
++    &:active {
++      cursor: grabbing;
++    }
++
++    // devices without hover can't reveal the handle, so it stays visible
++    @media (hover: none) {
++      opacity: 1;
++    }
++  }
++
++  &__divider {
++    height: 0;
++    margin: var(--space-2) var(--d-sidebar-row-horizontal-padding);
++    border: 0;
++    border-block-start: 1px solid var(--d-sidebar-section-border-color);
++  }
++
++  &__empty {
++    display: flex;
++    flex-direction: column;
++    align-items: flex-start;
++    gap: var(--space-2);
++    padding: var(--space-1) var(--d-sidebar-row-horizontal-padding)
++      var(--space-2);
++  }
++
++  &__hint {
++    margin: 0;
++    color: var(--d-sidebar-link-color);
++    font-size: var(--font-down-1);
++    line-height: var(--line-height-medium);
++    overflow-wrap: anywhere;
++  }
++
++  // buttons don't wrap by default, and translated labels can outgrow the sidebar
++  &__empty-action.btn {
++    max-width: 100%;
++    white-space: normal;
++  }
++}
++
+ .sidebar-panel-header__row {
+   display: flex;
+   justify-content: space-between;

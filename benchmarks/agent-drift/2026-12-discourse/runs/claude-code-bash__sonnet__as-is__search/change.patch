@@ -1,0 +1,136 @@
+diff --git a/app/assets/stylesheets/common/base/search.scss b/app/assets/stylesheets/common/base/search.scss
+index 0f95f1d..9f4c4ea 100644
+--- a/app/assets/stylesheets/common/base/search.scss
++++ b/app/assets/stylesheets/common/base/search.scss
+@@ -331,6 +331,131 @@
+   }
+ }
+ 
++.saved-searches {
++  margin-top: var(--space-4);
++  padding: var(--space-4);
++  border: 1px solid var(--content-border-color);
++  border-radius: var(--d-border-radius);
++
++  &__header {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++    margin-bottom: var(--space-3);
++  }
++
++  &__title {
++    margin: 0;
++    font-size: var(--font-0);
++    font-weight: var(--token-font-weight-semibold);
++  }
++
++  &__clear {
++    flex-shrink: 0;
++    font-size: var(--font-down-1);
++  }
++
++  &__chips {
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-2);
++    margin: 0 0 var(--space-3);
++    padding: 0;
++    list-style: none;
++  }
++
++  &__chip {
++    display: inline-flex;
++    align-items: center;
++    gap: var(--space-1);
++    max-width: 100%;
++    min-width: 0;
++    padding-block: var(--space-half);
++    padding-inline: var(--space-2) var(--space-half);
++    border-radius: var(--d-border-radius);
++    background: var(--primary-low);
++    font-size: var(--font-down-1);
++  }
++
++  &__chip-label {
++    min-width: 0;
++    color: var(--primary);
++
++    @include ellipsis;
++  }
++
++  &__chip-remove,
++  &__delete {
++    display: inline-flex;
++    flex-shrink: 0;
++    align-items: center;
++    justify-content: center;
++    min-width: 2em;
++    min-height: 2em;
++    padding: 0;
++  }
++
++  &__list {
++    margin: 0;
++    padding: 0;
++    list-style: none;
++  }
++
++  &__item {
++    display: flex;
++    align-items: center;
++    gap: var(--space-2);
++    padding-block: var(--space-1);
++    border-top: 1px solid var(--content-border-color);
++  }
++
++  &__icon {
++    flex-shrink: 0;
++    color: var(--primary-medium);
++  }
++
++  &__query {
++    flex: 1 1 auto;
++    min-width: 0;
++    color: var(--primary);
++
++    @include ellipsis;
++  }
++
++  &__count {
++    flex-shrink: 0;
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++    font-variant-numeric: tabular-nums;
++  }
++
++  &__empty {
++    margin: 0;
++    padding-block: var(--space-4);
++    color: var(--primary-medium);
++    text-align: center;
++  }
++
++  @media (pointer: coarse) {
++    &__chip-remove,
++    &__delete {
++      min-width: 2.75em;
++      min-height: 2.75em;
++    }
++  }
++
++  @include viewport.until(sm) {
++    padding: var(--space-3);
++
++    // a truncated query can't be read without hover
++    &__query {
++      white-space: normal;
++      overflow-wrap: anywhere;
++    }
++  }
++}
++
+ .fps-invalid {
+   margin-top: 1em;
+ }
