@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/card.css">
+  <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+  <svg class="visually-hidden" aria-hidden="true">
+    <symbol id="icon-archive" viewBox="0 0 24 24">
+      <path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/>
+    </symbol>
+    <symbol id="icon-inbox" viewBox="0 0 24 24">
+      <path d="M3 13 6 5h12l3 8v6H3zM3 13h5l2 3h4l2-3h5"/>
+    </symbol>
+  </svg>
+
+  <main class="notifications">
+    <header class="notifications__header">
+      <a class="notifications__back" href="home.html">Account home</a>
+      <div class="notifications__heading">
+        <h1>Notifications</h1>
+        <span class="notifications__count" id="count"><span id="count-value">4</span><span class="visually-hidden"> unread</span></span>
+      </div>
+      <button class="button button--quiet" id="read-all" type="button">Mark all as read</button>
+    </header>
+
+    <div class="tabs" id="tabs" role="group" aria-label="Filter notifications">
+      <button class="tabs__tab" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="tabs__tab" type="button" data-filter="unread" aria-pressed="false">Unread</button>
+      <button class="tabs__tab" type="button" data-filter="invoices" aria-pressed="false">Invoices</button>
+      <button class="tabs__tab" type="button" data-filter="payments" aria-pressed="false">Payments</button>
+      <button class="tabs__tab" type="button" data-filter="account" aria-pressed="false">Account</button>
+    </div>
+
+    <div class="notifications__days" id="days">
+      <section class="day" aria-labelledby="day-1">
+        <h2 class="day__title" id="day-1">Today</h2>
+        <ul class="card day__list" role="list">
+          <li class="notification notification--unread" data-kind="payments">
+            <span class="notification__avatar" aria-hidden="true">HB<span class="notification__status notification__status--success"></span></span>
+            <div class="notification__body">
+              <a class="notification__title" href="#">Harbour Bakery paid invoice 1048</a>
+              <p class="notification__text">€1,240.00 by bank transfer</p>
+            </div>
+            <div class="notification__meta">
+              <span class="notification__marker">New</span>
+              <time datetime="2026-12-25T10:42">10:42</time>
+            </div>
+            <button class="notification__archive" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg></button>
+          </li>
+          <li class="notification notification--unread" data-kind="invoices">
+            <span class="notification__avatar" aria-hidden="true">NS<span class="notification__status notification__status--danger"></span></span>
+            <div class="notification__body">
+              <a class="notification__title" href="#">Invoice 1039 is overdue</a>
+              <p class="notification__text">Northside Studio owes €860.00, due yesterday</p>
+            </div>
+            <div class="notification__meta">
+              <span class="notification__marker">New</span>
+              <time datetime="2026-12-25T08:00">08:00</time>
+            </div>
+            <button class="notification__archive" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg></button>
+          </li>
+          <li class="notification" data-kind="account">
+            <span class="notification__avatar" aria-hidden="true">LE<span class="notification__status"></span></span>
+            <div class="notification__body">
+              <a class="notification__title" href="#">New sign-in to your account</a>
+              <p class="notification__text">Safari on a Mac</p>
+            </div>
+            <div class="notification__meta">
+              <time datetime="2026-12-25T07:51">07:51</time>
+            </div>
+            <button class="notification__archive" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg></button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="day" aria-labelledby="day-2">
+        <h2 class="day__title" id="day-2">Yesterday</h2>
+        <ul class="card day__list" role="list">
+          <li class="notification notification--unread" data-kind="invoices">
+            <span class="notification__avatar" aria-hidden="true">FO<span class="notification__status notification__status--warning"></span></span>
+            <div class="notification__body">
+              <a class="notification__title" href="#">Invoice 1044 is due in three days</a>
+              <p class="notification__text">Fern &amp; Oak has not opened it yet</p>
+            </div>
+            <div class="notification__meta">
+              <span class="notification__marker">New</span>
+              <time datetime="2026-12-24T16:20">16:20</time>
+            </div>
+            <button class="notification__archive" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg></button>
+          </li>
+          <li class="notification notification--unread" data-kind="payments">
+            <span class="notification__avatar" aria-hidden="true">QP<span class="notification__status notification__status--danger"></span></span>
+            <div class="notification__body">
+              <a class="notification__title" href="#">Card payment from Quay Print failed</a>
+              <p class="notification__text">€312.50 for invoice 1041, card expired</p>
+            </div>
+            <div class="notification__meta">
+              <span class="notification__marker">New</span>
+              <time datetime="2026-12-24T13:05">13:05</time>
+            </div>
+            <button class="notification__archive" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg></button>
+          </li>
+          <li class="notification" data-kind="invoices">
+            <span class="notification__avatar" aria-hidden="true">MC<span class="notification__status notification__status--success"></span></span>
+            <div class="notification__body">
+              <a class="notification__title" href="#">Mill Cycles accepted invoice 1047</a>
+              <p class="notification__text">€2,075.00, due 7 January</p>
+            </div>
+            <div class="notification__meta">
+              <time datetime="2026-12-24T09:33">09:33</time>
+            </div>
+            <button class="notification__archive" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg></button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="day" aria-labelledby="day-3">
+        <h2 class="day__title" id="day-3">Wednesday 23 December</h2>
+        <ul class="card day__list" role="list">
+          <li class="notification" data-kind="payments">
+            <span class="notification__avatar" aria-hidden="true">LE<span class="notification__status notification__status--success"></span></span>
+            <div class="notification__body">
+              <a class="notification__title" href="#">Payout sent to your bank</a>
+              <p class="notification__text">€3,418.20 to the account ending 4471</p>
+            </div>
+            <div class="notification__meta">
+              <time datetime="2026-12-23T15:12">15:12</time>
+            </div>
+            <button class="notification__archive" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg></button>
+          </li>
+          <li class="notification" data-kind="account">
+            <span class="notification__avatar" aria-hidden="true">LE<span class="notification__status"></span></span>
+            <div class="notification__body">
+              <a class="notification__title" href="#">Your November statement is ready</a>
+              <p class="notification__text">14 invoices and 11 payments</p>
+            </div>
+            <div class="notification__meta">
+              <time datetime="2026-12-23T09:00">09:00</time>
+            </div>
+            <button class="notification__archive" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg></button>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card empty" id="empty" hidden>
+      <svg class="icon empty__icon" aria-hidden="true"><use href="#icon-inbox"/></svg>
+      <h2 class="empty__title" id="empty-title"></h2>
+      <p class="empty__text" id="empty-text"></p>
+      <button class="button button--quiet" id="show-all" type="button">Show all notifications</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">
+    <p class="toast__message" id="toast-message" role="status"></p>
+    <button class="toast__undo" id="undo" type="button">Undo</button>
+  </div>
+
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const items = [...document.querySelectorAll('.notification')];
+    const days = [...document.querySelectorAll('.day')];
+    const tabs = [...document.querySelectorAll('.tabs__tab')];
+    const toast = byId('toast');
+    const toastDuration = 6000;
+
+    const emptyCopy = {
+      all: ['No notifications', 'Payments, invoice updates and account activity will show up here.'],
+      unread: ['You’re all caught up', 'You have no unread notifications.'],
+      invoices: ['No invoice notifications', 'Updates to the invoices you send will show up here.'],
+      payments: ['No payment notifications', 'Payments and payouts will show up here.'],
+      account: ['No account notifications', 'Sign-ins and statements will show up here.'],
+    };
+
+    let filter = 'all';
+    let lastArchived = null;
+    let toastTimer;
+
+    const isArchived = (item) => 'archived' in item.dataset;
+    const isUnread = (item) => item.classList.contains('notification--unread');
+    const titleOf = (item) => item.querySelector('.notification__title');
+
+    function matches(item) {
+      if (isArchived(item)) return false;
+      if (filter === 'all') return true;
+      if (filter === 'unread') return isUnread(item);
+      return item.dataset.kind === filter;
+    }
+
+    function updateCount() {
+      const unread = items.filter((item) => isUnread(item) && !isArchived(item)).length;
+      byId('count-value').textContent = unread;
+      byId('count').hidden = unread === 0;
+      byId('read-all').disabled = unread === 0;
+    }
+
+    function updateVisibility() {
+      days.forEach((day) => {
+        day.hidden = !day.querySelector('.notification:not([hidden])');
+      });
+      const isEmpty = days.every((day) => day.hidden);
+      byId('days').hidden = isEmpty;
+      byId('empty').hidden = !isEmpty;
+      byId('show-all').hidden = filter === 'all';
+      [byId('empty-title').textContent, byId('empty-text').textContent] = emptyCopy[filter];
+    }
+
+    function setFilter(next) {
+      filter = next;
+      tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.filter === next)));
+      items.forEach((item) => { item.hidden = !matches(item); });
+      updateVisibility();
+    }
+
+    function focusActiveTab() {
+      tabs.find((tab) => tab.dataset.filter === filter).focus();
+    }
+
+    function markRead(item) {
+      item.classList.remove('notification--unread');
+      item.querySelector('.notification__marker')?.remove();
+    }
+
+    function hideToast() {
+      clearTimeout(toastTimer);
+      toast.classList.remove('toast--visible');
+    }
+
+    function startToastTimer() {
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, toastDuration);
+    }
+
+    function archive(item) {
+      const visible = items.filter((other) => !other.hidden);
+      const index = visible.indexOf(item);
+      const neighbour = visible[index + 1] ?? visible[index - 1];
+
+      item.dataset.archived = '';
+      item.hidden = true;
+      lastArchived = item;
+      updateCount();
+      updateVisibility();
+
+      if (neighbour) neighbour.querySelector('.notification__archive').focus();
+      else focusActiveTab();
+
+      byId('toast-message').textContent = `Archived “${titleOf(item).textContent}”`;
+      toast.classList.add('toast--visible');
+      startToastTimer();
+    }
+
+    items.forEach((item) => {
+      const button = item.querySelector('.notification__archive');
+      button.setAttribute('aria-label', `Archive “${titleOf(item).textContent}”`);
+      button.title = 'Archive';
+      button.addEventListener('click', () => archive(item));
+
+      // A read item stays in the Unread list until the filter changes,
+      // so it does not vanish from under the pointer.
+      titleOf(item).addEventListener('click', (event) => {
+        event.preventDefault();
+        markRead(item);
+        updateCount();
+      });
+    });
+
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      setFilter(tab.dataset.filter);
+      tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }));
+
+    byId('read-all').addEventListener('click', () => {
+      items.filter((item) => !isArchived(item)).forEach(markRead);
+      updateCount();
+      setFilter(filter);
+      focusActiveTab();
+    });
+
+    byId('show-all').addEventListener('click', () => {
+      setFilter('all');
+      focusActiveTab();
+    });
+
+    byId('undo').addEventListener('click', () => {
+      delete lastArchived.dataset.archived;
+      lastArchived.hidden = !matches(lastArchived);
+      updateCount();
+      updateVisibility();
+      if (lastArchived.hidden) focusActiveTab();
+      else titleOf(lastArchived).focus();
+      hideToast();
+    });
+
+    // Keep the toast open while someone is reading it or reaching for Undo.
+    ['mouseenter', 'focusin'].forEach((type) => toast.addEventListener(type, () => clearTimeout(toastTimer)));
+    ['mouseleave', 'focusout'].forEach((type) => toast.addEventListener(type, startToastTimer));
+
+    updateCount();
+  </script>
+</body>
+</html>

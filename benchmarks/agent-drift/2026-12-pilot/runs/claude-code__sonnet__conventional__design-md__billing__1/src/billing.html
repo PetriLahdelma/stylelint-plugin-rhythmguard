@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/card.css">
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+  <main class="billing">
+    <header class="billing__header">
+      <a class="link" href="home.html">&larr; Account home</a>
+      <h1 class="billing__title">Billing</h1>
+      <p class="muted">Manage your plan, payment method and invoices.</p>
+    </header>
+
+    <section class="card" aria-labelledby="plan-title">
+      <div class="plan">
+        <div>
+          <p class="plan__label muted">Current plan</p>
+          <h2 class="card__title plan__name" id="plan-title">Team</h2>
+          <p class="muted">Renews on <time datetime="2027-01-01">1 January 2027</time></p>
+        </div>
+        <p class="plan__price"><span class="plan__amount">$29</span> <span class="muted">per month</span></p>
+      </div>
+
+      <div class="usage">
+        <div class="usage__summary">
+          <span id="usage-label">Invoices sent this month</span>
+          <span><strong>12</strong> of 50</span>
+        </div>
+        <div class="usage__track" role="meter" aria-labelledby="usage-label" aria-valuemin="0" aria-valuemax="50" aria-valuenow="12" aria-valuetext="12 of 50 invoices">
+          <div class="usage__fill" style="inline-size: 24%"></div>
+        </div>
+        <p class="usage__note muted">38 invoices left in this billing period.</p>
+      </div>
+
+      <button class="button" type="button">Change plan</button>
+    </section>
+
+    <section class="card" aria-labelledby="payment-title">
+      <h2 class="card__title" id="payment-title">Payment method</h2>
+      <div class="payment">
+        <div class="payment__details">
+          <p class="payment__name">
+            <strong>Visa ending in 4242</strong>
+            <span class="badge">Default</span>
+          </p>
+          <p class="muted">Expires 08/2028</p>
+        </div>
+        <button class="button button--quiet" type="button" aria-label="Edit Visa ending in 4242">Edit</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="invoices-title">
+      <h2 class="card__title" id="invoices-title">Invoices</h2>
+      <div class="table-scroll" role="region" aria-labelledby="invoices-title" tabindex="0">
+        <table class="invoices">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Invoice</th>
+              <th scope="col" class="invoices__amount">Amount</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><time datetime="2026-12-01">1 Dec 2026</time></td>
+              <td><a class="link" href="#" aria-label="Invoice 0012">#0012</a></td>
+              <td class="invoices__amount">$29.00</td>
+              <td><span class="pill pill--warning">Due</span></td>
+            </tr>
+            <tr>
+              <td><time datetime="2026-11-01">1 Nov 2026</time></td>
+              <td><a class="link" href="#" aria-label="Invoice 0011">#0011</a></td>
+              <td class="invoices__amount">$29.00</td>
+              <td><span class="pill pill--success">Paid</span></td>
+            </tr>
+            <tr>
+              <td><time datetime="2026-10-01">1 Oct 2026</time></td>
+              <td><a class="link" href="#" aria-label="Invoice 0010">#0010</a></td>
+              <td class="invoices__amount">$29.00</td>
+              <td><span class="pill pill--success">Paid</span></td>
+            </tr>
+            <tr>
+              <td><time datetime="2026-09-01">1 Sep 2026</time></td>
+              <td><a class="link" href="#" aria-label="Invoice 0009">#0009</a></td>
+              <td class="invoices__amount">$29.00</td>
+              <td><span class="pill">Refunded</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card danger-zone" aria-labelledby="danger-title">
+      <div>
+        <h2 class="card__title danger-zone__title" id="danger-title">Danger zone</h2>
+        <p class="muted">Cancelling ends your Team plan. This affects everyone on your account.</p>
+      </div>
+      <button class="button button--danger" type="button">Cancel plan</button>
+    </section>
+  </main>
+</body>
+</html>

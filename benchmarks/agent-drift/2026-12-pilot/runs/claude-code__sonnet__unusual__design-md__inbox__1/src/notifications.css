@@ -1,0 +1,336 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-3);
+  line-height: 1.5;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.notifications {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3) var(--space-7);
+}
+
+/* Header */
+.notifications__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.notifications__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.notifications__title {
+  margin: 0;
+  font-size: var(--text-6);
+  line-height: 1.2;
+}
+
+.badge {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-2);
+  font-weight: 600;
+}
+
+/* The shared quiet button turns dark on hover, which hides its dark text. */
+.button--quiet:hover {
+  background: var(--color-surface-muted);
+}
+
+.button:disabled {
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+/* Filter tabs */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filters__tab {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  font-weight: 600;
+}
+
+.filters__tab:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.filters__tab[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+/* Day groups */
+.day__title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  font-weight: 600;
+}
+
+.day__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Items */
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-left: var(--space-1) solid var(--color-border);
+  border-radius: var(--radius-2);
+}
+
+.item--unread {
+  border-left-color: var(--color-accent);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1);
+}
+
+.item:hover {
+  background: var(--color-surface-muted);
+}
+
+/* Muted text needs more contrast on the hover background. */
+.item:hover :is(.item__detail, .item__time) {
+  color: var(--color-text);
+}
+
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  font-size: var(--text-2);
+  font-weight: 600;
+}
+
+.item:hover .avatar {
+  background: var(--color-surface);
+}
+
+.avatar__status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--space-2);
+  height: var(--space-2);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--radius-full);
+}
+
+.avatar__status--success { background: var(--color-success); }
+.avatar__status--warning { background: var(--color-warning); }
+.avatar__status--danger { background: var(--color-danger); }
+
+.item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+}
+
+.item__title {
+  margin: 0;
+  font-size: var(--text-3);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.item--unread .item__title {
+  font-weight: 700;
+}
+
+.item--unread .item__title::before {
+  content: "";
+  display: inline-block;
+  width: var(--space-2);
+  height: var(--space-2);
+  margin-right: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.item__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+/* Makes the whole row open the notification. */
+.item__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-2);
+}
+
+.item__open:focus-visible {
+  outline: none;
+}
+
+.item__open:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+}
+
+.item__time {
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.item__detail {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.item__archive {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.item__archive:hover {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.item__icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+/* Empty state */
+.empty {
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-3);
+  text-align: center;
+}
+
+.empty__icon {
+  width: var(--space-6);
+  height: var(--space-6);
+  color: var(--color-accent);
+}
+
+.empty__title {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-4);
+}
+
+.empty__text {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--space-3));
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-radius: var(--radius-3);
+  background: var(--color-text);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-2);
+  font-size: var(--text-2);
+}

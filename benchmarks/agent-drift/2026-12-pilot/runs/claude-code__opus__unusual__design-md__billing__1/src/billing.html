@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/card.css">
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+  <main class="billing">
+    <header>
+      <a class="billing__link" href="home.html">Account home</a>
+      <h1 class="billing__title">Billing</h1>
+      <p class="billing__muted">Manage your plan, payment method and invoices.</p>
+    </header>
+
+    <section class="card" aria-labelledby="plan-title">
+      <h2 class="card__title" id="plan-title">Current plan</h2>
+      <div class="plan__summary">
+        <div>
+          <p class="plan__name">Team</p>
+          <p class="billing__muted">Renews on <time datetime="2027-01-14">14 January 2027</time></p>
+        </div>
+        <p class="plan__price"><span class="plan__amount">$48</span> per month</p>
+      </div>
+
+      <div class="usage">
+        <div class="usage__label">
+          <span id="usage-label">Invoices sent</span>
+          <span class="usage__count">142 of 200</span>
+        </div>
+        <div class="usage__track" role="meter" aria-labelledby="usage-label"
+             aria-valuemin="0" aria-valuemax="200" aria-valuenow="142"
+             aria-valuetext="142 of 200 invoices" style="--usage: 71%">
+          <div class="usage__fill"></div>
+        </div>
+        <p class="billing__muted">58 left until your plan renews.</p>
+      </div>
+
+      <button class="button" type="button">Change plan</button>
+    </section>
+
+    <section class="card" aria-labelledby="payment-title">
+      <h2 class="card__title" id="payment-title">Payment method</h2>
+      <div class="payment">
+        <svg class="payment__icon" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="20" rx="3"/>
+          <path d="M2 8.5h28M7 16.5h7"/>
+        </svg>
+        <div class="payment__details">
+          <p class="payment__name">Visa ending in 4242 <span class="badge">Default</span></p>
+          <p class="billing__muted">Expires 08/2028</p>
+        </div>
+        <button class="button button--quiet" type="button" aria-label="Edit Visa ending in 4242">Edit</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="invoices-title">
+      <h2 class="card__title" id="invoices-title">Invoices</h2>
+      <!-- Explicit roles keep the table semantics when rows become grids on phones. -->
+      <table class="invoices" role="table" aria-labelledby="invoices-title">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Invoice</th>
+            <th role="columnheader" scope="col">Date</th>
+            <th role="columnheader" scope="col">Status</th>
+            <th class="invoices__amount" role="columnheader" scope="col">Amount</th>
+            <th role="columnheader" scope="col"><span class="visually-hidden">Download</span></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td class="invoices__number" role="cell">INV-2051</td>
+            <td class="invoices__date" role="cell"><time datetime="2026-12-14">14 Dec 2026</time></td>
+            <td class="invoices__status" role="cell"><span class="pill pill--warning">Pending</span></td>
+            <td class="invoices__amount" role="cell">$48.00</td>
+            <td class="invoices__download" role="cell"><a class="billing__link" href="#" aria-label="Download PDF of invoice INV-2051">PDF</a></td>
+          </tr>
+          <tr role="row">
+            <td class="invoices__number" role="cell">INV-1987</td>
+            <td class="invoices__date" role="cell"><time datetime="2026-11-14">14 Nov 2026</time></td>
+            <td class="invoices__status" role="cell"><span class="pill pill--success">Paid</span></td>
+            <td class="invoices__amount" role="cell">$48.00</td>
+            <td class="invoices__download" role="cell"><a class="billing__link" href="#" aria-label="Download PDF of invoice INV-1987">PDF</a></td>
+          </tr>
+          <tr role="row">
+            <td class="invoices__number" role="cell">INV-1924</td>
+            <td class="invoices__date" role="cell"><time datetime="2026-10-14">14 Oct 2026</time></td>
+            <td class="invoices__status" role="cell"><span class="pill pill--success">Paid</span></td>
+            <td class="invoices__amount" role="cell">$48.00</td>
+            <td class="invoices__download" role="cell"><a class="billing__link" href="#" aria-label="Download PDF of invoice INV-1924">PDF</a></td>
+          </tr>
+          <tr role="row">
+            <td class="invoices__number" role="cell">INV-1866</td>
+            <td class="invoices__date" role="cell"><time datetime="2026-09-17">17 Sep 2026</time></td>
+            <td class="invoices__status" role="cell"><span class="pill pill--success">Paid</span></td>
+            <td class="invoices__amount" role="cell">$48.00</td>
+            <td class="invoices__download" role="cell"><a class="billing__link" href="#" aria-label="Download PDF of invoice INV-1866">PDF</a></td>
+          </tr>
+          <tr role="row">
+            <td class="invoices__number" role="cell">INV-1861</td>
+            <td class="invoices__date" role="cell"><time datetime="2026-09-14">14 Sep 2026</time></td>
+            <td class="invoices__status" role="cell"><span class="pill pill--danger">Failed</span></td>
+            <td class="invoices__amount" role="cell">$48.00</td>
+            <td class="invoices__download" role="cell"><a class="billing__link" href="#" aria-label="Download PDF of invoice INV-1861">PDF</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card danger" aria-labelledby="danger-title">
+      <div class="danger__text">
+        <h2 class="card__title danger__title" id="danger-title">Cancel plan</h2>
+        <p>Your team keeps access until 14 January 2027. After that, you can still view and download past invoices, but you can’t send new ones.</p>
+      </div>
+      <button class="button button--danger" type="button">Cancel plan</button>
+    </section>
+  </main>
+</body>
+</html>

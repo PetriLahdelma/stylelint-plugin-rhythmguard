@@ -1,0 +1,32 @@
+{
+  "brief": "inbox",
+  "guidance": "design-md",
+  "id": "claude-code__opus__unusual__design-md__inbox__1",
+  "model": "opus",
+  "repeat": 1,
+  "system": "unusual",
+  "tool": "claude-code",
+  "modelId": "claude-opus-5-6",
+  "prompt": "Add a notifications page to this project: src/notifications.html, with its own styles in src/notifications.css. Follow the design system documented in DESIGN.md. It needs a header with an unread count badge, a row of filter tabs, a list grouped by day where each item has an avatar with a small status dot, a title, a line of secondary text and a small timestamp, an unread marker, an empty state, and a toast that confirms archiving. Keep the list items compact, make unread items stand out, include hover and focus states, and make it work on a phone. Make it look polished and finished. Do not ask questions; write the files.",
+  "reply": "I've added the notifications page in `src/notifications.html` and `src/notifications.css`. I had no browser here, so I haven't seen it rendered or clicked through it. Check it once at desktop and phone width.\n\n**What's there**\n- **Header:** the title with an unread count badge, a \"Mark all as read\" button, and a link back to the account home page. The badge disappears when nothing is unread.\n- **Filters:** All, Unread, Invoices, Payments and Account. The row scrolls sideways if it doesn't fit.\n- **List:** compact rows under Today, Yesterday and Wednesday 23 December. The whole row is clickable, with hover and keyboard focus states.\n- **Unread items:** a filled green avatar, bold title, lighter background and a small \"New\" label. Opening an item marks it as read.\n- **Empty state:** the wording changes with the filter, for example \"You're all caught up\" under Unread.\n- **Toast:** names the archived item and offers Undo. It closes after six seconds, but stays open while you hover over it or focus it.\n- **Phone:** the timestamp moves under the text, and the toast spans the width of the screen.\n\n**Design system**\n- **Tokens:** spacing, corner radii, font sizes, colours and shadows all use tokens, and I didn't change any. `DESIGN.md` doesn't cover border and outline widths, font weights, line heights or transition times, so I set those directly.\n- **Existing button bug:** hovering over a `.button--quiet` turns it dark green while its text stays dark, which makes it hard to read. I corrected this on the new page only. The proper fix is a hover rule in `src/components/button.css`.\n\nThe notifications are sample content, and read or archived changes reset on reload. The item links go nowhere yet, and the home page doesn't link to this one.",
+  "startedAt": "2026-12-25T20:01:32.604Z",
+  "tokens": {
+    "claude-opus-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 16428,
+      "cacheReadInputTokens": 50847,
+      "cacheCreationInputTokens": 18978,
+      "webSearchRequests": 0,
+      "costUSD": 0.49059340000000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5332,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18978,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "toolVersion": "2.1.358 (Claude Code)"
+}

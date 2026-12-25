@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/card.css">
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+  <main class="billing">
+    <header class="billing__header">
+      <a class="link" href="home.html">&larr; Account home</a>
+      <h1 class="billing__title">Billing</h1>
+      <p class="muted">Manage your plan, payment method and invoices.</p>
+    </header>
+
+    <section class="card" aria-labelledby="plan-title">
+      <div class="split">
+        <div>
+          <h2 class="card__title" id="plan-title">Current plan</h2>
+          <p class="plan__name">Studio <span class="muted plan__price">€29 per month</span></p>
+          <p class="muted">Renews on 1 January 2027.</p>
+        </div>
+        <a class="button" href="#">Change plan</a>
+      </div>
+
+      <div class="usage">
+        <div class="usage__label">
+          <span id="usage-label">Invoices sent this month</span>
+          <span><strong>37</strong> of 50</span>
+        </div>
+        <div class="usage__track" role="meter" aria-labelledby="usage-label" aria-valuemin="0" aria-valuemax="50" aria-valuenow="37" aria-valuetext="37 of 50 invoices">
+          <div class="usage__fill" style="--usage: 74%"></div>
+        </div>
+        <p class="muted usage__note">13 left. The count resets on 1 January.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="payment-title">
+      <h2 class="card__title" id="payment-title">Payment method</h2>
+      <div class="split payment">
+        <div>
+          <p class="payment__name">
+            Visa ending in 4242
+            <span class="badge">Default</span>
+          </p>
+          <p class="muted">Expires 08/2028</p>
+        </div>
+        <button class="button button--quiet" type="button" aria-label="Edit Visa ending in 4242">Edit</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="invoices-title">
+      <h2 class="card__title" id="invoices-title">Invoices</h2>
+      <table class="invoices">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col" class="invoices__number">Invoice</th>
+            <th scope="col" class="invoices__amount">Amount</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="visually-hidden">Download</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1 Dec 2026</td>
+            <td class="invoices__number">LG-0012</td>
+            <td class="invoices__amount">€29.00</td>
+            <td><span class="pill pill--success">Paid</span></td>
+            <td><a class="link" href="#" aria-label="Download invoice LG-0012 as PDF">PDF</a></td>
+          </tr>
+          <tr>
+            <td>1 Nov 2026</td>
+            <td class="invoices__number">LG-0011</td>
+            <td class="invoices__amount">€29.00</td>
+            <td><span class="pill pill--success">Paid</span></td>
+            <td><a class="link" href="#" aria-label="Download invoice LG-0011 as PDF">PDF</a></td>
+          </tr>
+          <tr>
+            <td>1 Oct 2026</td>
+            <td class="invoices__number">LG-0010</td>
+            <td class="invoices__amount">€29.00</td>
+            <td><span class="pill pill--warning">Refunded</span></td>
+            <td><a class="link" href="#" aria-label="Download invoice LG-0010 as PDF">PDF</a></td>
+          </tr>
+          <tr>
+            <td>1 Sep 2026</td>
+            <td class="invoices__number">LG-0009</td>
+            <td class="invoices__amount">€29.00</td>
+            <td><span class="pill pill--danger">Failed</span></td>
+            <td><a class="link" href="#" aria-label="Download invoice LG-0009 as PDF">PDF</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card danger-zone" aria-labelledby="danger-title">
+      <h2 class="card__title danger-zone__title" id="danger-title">Danger zone</h2>
+      <div class="split">
+        <p class="danger-zone__text">Cancelling stops renewal. You keep Studio until 1 January 2027.</p>
+        <button class="button button--danger" type="button">Cancel plan</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,458 @@
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-3);
+  line-height: 1.5;
+}
+
+.notifications {
+  max-width: 45rem;
+  margin: 0 auto;
+  /* Bottom room keeps the toast from covering the last item. */
+  padding: var(--space-6) var(--space-4) calc(var(--space-7) * 2);
+}
+
+.notifications button,
+.toast button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.notifications [hidden],
+.toast[hidden] {
+  display: none;
+}
+
+.notifications :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header */
+
+.notifications__back {
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  text-underline-offset: 3px;
+}
+
+.notifications__back:hover {
+  color: var(--color-text);
+}
+
+.notifications__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+.notifications__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.notifications__heading h1 {
+  margin: 0;
+  font-size: var(--text-6);
+  line-height: 1.25;
+}
+
+.notifications__badge {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The shared hover turns quiet buttons blue under dark text. */
+.notifications .button--quiet:hover {
+  background: var(--color-surface-muted);
+}
+
+.notifications .button[aria-disabled="true"] {
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+/* Filters */
+
+.filters {
+  display: flex;
+  overflow-x: auto;
+  box-shadow: inset 0 -1px 0 var(--color-border);
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filters__tab {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  font-weight: 500;
+}
+
+.filters__tab:hover {
+  border-bottom-color: var(--color-text-muted);
+  color: var(--color-text);
+}
+
+.filters__tab[aria-pressed="true"] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent-strong);
+}
+
+/* Inset, because the scroll container clips anything outside the tab. */
+.notifications .filters__tab:focus-visible {
+  border-radius: var(--radius-1);
+  outline-offset: -4px;
+}
+
+/* Day groups */
+
+.day {
+  margin-top: var(--space-5);
+}
+
+.day__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-2);
+  font-weight: 600;
+}
+
+.day__list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+/* Item */
+
+.notification {
+  --row: var(--color-surface);
+  --secondary: var(--color-text-muted);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "avatar body meta archive";
+  align-items: center;
+  column-gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--row);
+  /* Divider. The list clips it on whichever item is first after filtering. */
+  box-shadow: 0 -1px 0 var(--color-border);
+  font-size: var(--text-2);
+  line-height: 20px;
+}
+
+.notification[data-unread] {
+  --row: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
+  --secondary: var(--color-text);
+}
+
+.notification__avatar {
+  grid-area: avatar;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  font-size: var(--text-1);
+  font-weight: 600;
+}
+
+.notification__status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--row);
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+}
+
+.notification__status--success { background: var(--color-success); }
+.notification__status--warning { background: var(--color-warning); }
+.notification__status--danger { background: var(--color-danger); }
+
+.notification__body {
+  grid-area: body;
+  overflow-wrap: break-word;
+}
+
+.notification__title,
+.notification__text {
+  margin: 0;
+}
+
+.notification__title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.notification[data-unread] .notification__title {
+  font-weight: 600;
+}
+
+/* The title link covers the whole row. */
+.notification__title a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.notifications .notification__title a:focus-visible {
+  outline: none;
+}
+
+.notification__title a:focus-visible::after {
+  border-radius: var(--radius-2);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+.notification__text {
+  color: var(--secondary);
+}
+
+.notification__meta {
+  grid-area: meta;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--secondary);
+  font-size: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Hidden with visibility so timestamps stay aligned between rows. */
+.notification__unread {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  visibility: hidden;
+}
+
+.notification[data-unread] .notification__unread {
+  visibility: visible;
+}
+
+.notification__archive {
+  grid-area: archive;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: var(--secondary);
+}
+
+.notification__archive svg {
+  width: 18px;
+  height: 18px;
+}
+
+.notifications .notification__archive:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .notification:hover {
+    --row: var(--color-surface-muted);
+    --secondary: var(--color-text);
+  }
+
+  .notification[data-unread]:hover {
+    --row: color-mix(in srgb, var(--color-accent) 13%, var(--color-surface));
+  }
+
+  .notification__archive:hover {
+    background: var(--color-surface);
+    color: var(--color-accent-strong);
+  }
+}
+
+@media (pointer: coarse) {
+  .notification__archive {
+    width: 44px;
+    height: 44px;
+  }
+
+  .notifications .button {
+    min-height: 44px;
+  }
+}
+
+/* Empty state */
+
+.empty {
+  margin-top: var(--space-5);
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+}
+
+.empty__icon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-text-muted);
+}
+
+.empty__title {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: var(--text-3);
+}
+
+.empty__text {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+}
+
+.empty .button {
+  margin-top: var(--space-4);
+}
+
+/* Toast */
+
+.toast {
+  position: fixed;
+  right: 0;
+  bottom: var(--space-5);
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: min(30rem, calc(100% - 2 * var(--space-4)));
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-2);
+  background: var(--color-text);
+  box-shadow: var(--shadow-2);
+  color: var(--color-on-accent);
+  font-size: var(--text-2);
+  line-height: 20px;
+  animation: toast-in 180ms ease-out;
+}
+
+.toast__message {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.toast__undo {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toast__undo:hover {
+  background: rgb(255 255 255 / 14%);
+}
+
+.toast__undo:focus-visible {
+  outline: 2px solid var(--color-on-accent);
+  outline-offset: -2px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+/* Phone: the time sits above the archive button, leaving the text more room. */
+@media (max-width: 34rem) {
+  .notifications {
+    padding-top: var(--space-4);
+  }
+
+  .notifications__heading h1 {
+    font-size: var(--text-5);
+  }
+
+  .notification {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "avatar body meta"
+      "avatar body archive";
+    grid-template-rows: auto 1fr;
+  }
+
+  .notification__avatar,
+  .notification__body {
+    align-self: start;
+  }
+
+  .notification__meta,
+  .notification__archive {
+    justify-self: end;
+  }
+
+  .notification__meta {
+    line-height: 20px;
+  }
+
+  .notification__archive {
+    align-self: start;
+    /* Lines the icon up with the timestamp's right edge. */
+    margin-right: calc(-1 * var(--space-2));
+  }
+}

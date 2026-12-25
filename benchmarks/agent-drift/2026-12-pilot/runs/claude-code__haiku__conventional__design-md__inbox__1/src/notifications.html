@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+  <main class="notifications">
+    <header class="notifications__header">
+      <h1 class="notifications__title">
+        Notifications
+        <span class="notifications__count" id="unread-count">3</span>
+      </h1>
+      <button type="button" class="button button--quiet notifications__mark-all" id="mark-all">Mark all as read</button>
+    </header>
+
+    <nav class="notifications__tabs" aria-label="Filter notifications">
+      <button type="button" class="notifications__tab" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="notifications__tab" data-filter="unread" aria-pressed="false">Unread</button>
+      <button type="button" class="notifications__tab" data-filter="payments" aria-pressed="false">Payments</button>
+      <button type="button" class="notifications__tab" data-filter="reminders" aria-pressed="false">Reminders</button>
+      <button type="button" class="notifications__tab" data-filter="system" aria-pressed="false">System</button>
+    </nav>
+
+    <div class="notifications__list">
+      <section class="notifications__group" aria-labelledby="day-today">
+        <h2 class="notifications__day" id="day-today">Today</h2>
+        <ul class="notifications__items">
+          <li class="notification" data-type="payments" data-unread>
+            <div class="notification__avatar notification__avatar--success" aria-hidden="true">AS<span class="notification__status notification__status--success"></span></div>
+            <a class="notification__link" href="#">
+              <span class="notification__title">Payment received</span>
+              <span class="notification__text">Acme Studio paid invoice INV-1042 · €1,280.00</span>
+            </a>
+            <div class="notification__meta">
+              <time class="notification__time" datetime="2026-12-25T09:41">09:41</time>
+              <span class="notification__unread" aria-hidden="true"></span>
+              <span class="visually-hidden">Unread</span>
+            </div>
+            <button type="button" class="notification__archive" title="Archive" aria-label="Archive: Payment received">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>
+            </button>
+          </li>
+          <li class="notification" data-type="reminders" data-unread>
+            <div class="notification__avatar notification__avatar--warning" aria-hidden="true">NW<span class="notification__status notification__status--warning"></span></div>
+            <a class="notification__link" href="#">
+              <span class="notification__title">Invoice is overdue</span>
+              <span class="notification__text">INV-1037 for Northwind is 3 days past due</span>
+            </a>
+            <div class="notification__meta">
+              <time class="notification__time" datetime="2026-12-25T08:12">08:12</time>
+              <span class="notification__unread" aria-hidden="true"></span>
+              <span class="visually-hidden">Unread</span>
+            </div>
+            <button type="button" class="notification__archive" title="Archive" aria-label="Archive: Invoice is overdue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>
+            </button>
+          </li>
+          <li class="notification" data-type="system">
+            <div class="notification__avatar" aria-hidden="true">L<span class="notification__status notification__status--accent"></span></div>
+            <a class="notification__link" href="#">
+              <span class="notification__title">December summary is ready</span>
+              <span class="notification__text">Review income and outstanding invoices for the month</span>
+            </a>
+            <div class="notification__meta">
+              <time class="notification__time" datetime="2026-12-25T07:30">07:30</time>
+            </div>
+            <button type="button" class="notification__archive" title="Archive" aria-label="Archive: December summary is ready">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="notifications__group" aria-labelledby="day-yesterday">
+        <h2 class="notifications__day" id="day-yesterday">Yesterday</h2>
+        <ul class="notifications__items">
+          <li class="notification" data-type="payments">
+            <div class="notification__avatar notification__avatar--success" aria-hidden="true">BL<span class="notification__status notification__status--success"></span></div>
+            <a class="notification__link" href="#">
+              <span class="notification__title">Payment received</span>
+              <span class="notification__text">Brightline Ltd paid invoice INV-1039 · €420.00</span>
+            </a>
+            <div class="notification__meta">
+              <time class="notification__time" datetime="2026-12-24T16:05">16:05</time>
+            </div>
+            <button type="button" class="notification__archive" title="Archive" aria-label="Archive: Payment received from Brightline Ltd">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>
+            </button>
+          </li>
+          <li class="notification" data-type="reminders" data-unread>
+            <div class="notification__avatar" aria-hidden="true">OC<span class="notification__status notification__status--accent"></span></div>
+            <a class="notification__link" href="#">
+              <span class="notification__title">Reminder sent</span>
+              <span class="notification__text">Oakfield Co received a reminder for INV-1031</span>
+            </a>
+            <div class="notification__meta">
+              <time class="notification__time" datetime="2026-12-24T11:20">11:20</time>
+              <span class="notification__unread" aria-hidden="true"></span>
+              <span class="visually-hidden">Unread</span>
+            </div>
+            <button type="button" class="notification__archive" title="Archive" aria-label="Archive: Reminder sent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>
+            </button>
+          </li>
+          <li class="notification" data-type="system">
+            <div class="notification__avatar notification__avatar--danger" aria-hidden="true">L<span class="notification__status notification__status--danger"></span></div>
+            <a class="notification__link" href="#">
+              <span class="notification__title">Bank sync failed</span>
+              <span class="notification__text">Reconnect your account to keep payments up to date</span>
+            </a>
+            <div class="notification__meta">
+              <time class="notification__time" datetime="2026-12-24T10:02">10:02</time>
+            </div>
+            <button type="button" class="notification__archive" title="Archive" aria-label="Archive: Bank sync failed">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="notifications__group" aria-labelledby="day-wednesday">
+        <h2 class="notifications__day" id="day-wednesday">Wednesday 23 December</h2>
+        <ul class="notifications__items">
+          <li class="notification" data-type="payments">
+            <div class="notification__avatar notification__avatar--success" aria-hidden="true">NW<span class="notification__status notification__status--success"></span></div>
+            <a class="notification__link" href="#">
+              <span class="notification__title">Partial payment</span>
+              <span class="notification__text">Northwind paid €500.00 towards INV-1037</span>
+            </a>
+            <div class="notification__meta">
+              <time class="notification__time" datetime="2026-12-23T14:48">14:48</time>
+            </div>
+            <button type="button" class="notification__archive" title="Archive" aria-label="Archive: Partial payment">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>
+            </button>
+          </li>
+          <li class="notification" data-type="system">
+            <div class="notification__avatar" aria-hidden="true">L<span class="notification__status notification__status--accent"></span></div>
+            <a class="notification__link" href="#">
+              <span class="notification__title">Welcome to Ledgerly</span>
+              <span class="notification__text">Your account is set up. Send your first invoice to get started.</span>
+            </a>
+            <div class="notification__meta">
+              <time class="notification__time" datetime="2026-12-23T09:00">09:00</time>
+            </div>
+            <button type="button" class="notification__archive" title="Archive" aria-label="Archive: Welcome to Ledgerly">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>
+            </button>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="notifications__empty" id="empty" hidden>
+      <span class="notifications__empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+      </span>
+      <p class="notifications__empty-title">You're all caught up</p>
+      <p class="notifications__empty-text">New payments, reminders and updates will appear here.</p>
+    </div>
+  </main>
+
+  <div class="notifications__toast" id="toast" role="status" hidden>
+    <span class="notifications__toast-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+    </span>
+    <p class="notifications__toast-message" id="toast-message">Notification archived</p>
+    <button type="button" class="button button--quiet notifications__toast-undo" id="toast-undo">Undo</button>
+  </div>
+
+  <script>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll('.notification'));
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.notifications__tab'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.notifications__group'));
+      var empty = document.getElementById('empty');
+      var countEl = document.getElementById('unread-count');
+      var markAll = document.getElementById('mark-all');
+      var toast = document.getElementById('toast');
+      var toastMessage = document.getElementById('toast-message');
+      var undoBtn = document.getElementById('toast-undo');
+      var filter = 'all';
+      var lastArchived = null;
+      var toastTimer = null;
+
+      function isArchived(item) {
+        return item.hasAttribute('data-archived');
+      }
+
+      function isUnread(item) {
+        return !isArchived(item) && item.hasAttribute('data-unread');
+      }
+
+      function matches(item) {
+        if (isArchived(item)) return false;
+        if (filter === 'all') return true;
+        if (filter === 'unread') return item.hasAttribute('data-unread');
+        return item.getAttribute('data-type') === filter;
+      }
+
+      function render() {
+        var visible = 0;
+        items.forEach(function (item) {
+          item.hidden = !matches(item);
+          if (!item.hidden) visible++;
+        });
+        groups.forEach(function (group) {
+          group.hidden = !group.querySelector('.notification:not([hidden])');
+        });
+        empty.hidden = visible > 0;
+
+        var unread = items.filter(isUnread).length;
+        countEl.textContent = unread;
+        countEl.hidden = unread === 0;
+        markAll.disabled = unread === 0;
+      }
+
+      function hideToast() {
+        clearTimeout(toastTimer);
+        toast.hidden = true;
+        lastArchived = null;
+      }
+
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 5000);
+      }
+
+      function archive(item) {
+        item.setAttribute('data-archived', '');
+        lastArchived = item;
+        render();
+        var title = item.querySelector('.notification__title').textContent;
+        showToast('Archived “' + title + '”');
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-pressed', t === tab ? 'true' : 'false');
+          });
+          render();
+        });
+      });
+
+      items.forEach(function (item) {
+        var link = item.querySelector('.notification__link');
+        var button = item.querySelector('.notification__archive');
+
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          item.removeAttribute('data-unread');
+          render();
+        });
+
+        button.addEventListener('click', function () {
+          archive(item);
+        });
+      });
+
+      markAll.addEventListener('click', function () {
+        items.forEach(function (item) {
+          item.removeAttribute('data-unread');
+        });
+        render();
+      });
+
+      undoBtn.addEventListener('click', function () {
+        if (lastArchived) {
+          lastArchived.removeAttribute('data-archived');
+          render();
+        }
+        hideToast();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

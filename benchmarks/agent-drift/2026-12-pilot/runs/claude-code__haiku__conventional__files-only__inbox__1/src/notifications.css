@@ -1,0 +1,518 @@
+/* Notifications page. Uses tokens from tokens.css and button styles from components/button.css. */
+
+.notifications {
+  --color-unread: #eff6ff;
+  --color-unread-hover: #dbeafe;
+  --row-bg: var(--color-surface);
+
+  display: grid;
+  gap: var(--space-4);
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-3);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header */
+
+.notifications__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.notifications__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-5);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 3px var(--color-page);
+}
+
+/* Filter tabs */
+
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  flex: 0 0 auto;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-1) var(--radius-1) 0 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  font-weight: 500;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.tab:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--color-accent);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* List and groups */
+
+.notifications__list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.group__label {
+  margin: 0;
+  padding: 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.group__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1);
+}
+
+/* Notification item */
+
+.notif {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--row-bg);
+  transition: background-color 120ms ease;
+}
+
+.notif + .notif {
+  border-top: 1px solid var(--color-border);
+}
+
+.notif:hover {
+  --row-bg: var(--color-surface-muted);
+}
+
+.notif--unread {
+  --row-bg: var(--color-unread);
+}
+
+.notif--unread::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--color-accent);
+}
+
+.notif--unread:hover {
+  --row-bg: var(--color-unread-hover);
+}
+
+/* Avatar with status dot */
+
+.avatar {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.avatar--blue { background: #dbeafe; color: #1e40af; }
+.avatar--violet { background: #ede9fe; color: #5b21b6; }
+.avatar--slate { background: #e2e8f0; color: #334155; }
+.avatar--rose { background: #ffe4e6; color: #9f1239; }
+.avatar--green { background: #dcfce7; color: #166534; }
+.avatar--indigo { background: #e0e7ff; color: #3730a3; }
+.avatar--teal { background: #ccfbf1; color: #115e59; }
+
+.avatar__status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--row-bg);
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  transition: border-color 120ms ease;
+}
+
+.avatar__status--online { background: var(--color-success); }
+.avatar__status--away { background: var(--color-warning); }
+.avatar__status--alert { background: var(--color-danger); }
+.avatar__status--offline { background: #94a3b8; }
+
+/* Body (the main link) */
+
+.notif__link {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-1) 0;
+  border-radius: var(--radius-1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.notif__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.notif__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.notif__dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: none;
+}
+
+.notif--unread .notif__dot {
+  display: inline-block;
+}
+
+/* Screen-reader "Unread:" prefix only applies to unread items */
+.notif:not(.notif--unread) .notif__unread-label {
+  display: none;
+}
+
+.notif__title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--text-2);
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notif--unread .notif__title {
+  font-weight: 700;
+}
+
+.notif__link:hover .notif__title {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.notif__meta {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Aside: timestamp and archive action */
+
+.notif__aside {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.notif__time {
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.notif--unread .notif__time {
+  color: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.notif__archive {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: var(--color-text-muted);
+  opacity: 0;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.notif:hover .notif__archive,
+.notif__archive:focus-visible {
+  opacity: 1;
+}
+
+.notif__archive:hover {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-1);
+}
+
+.notif__archive:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.notif__archive svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Touch screens have no hover, so keep the action visible */
+@media (hover: none) {
+  .notif__archive {
+    opacity: 1;
+  }
+}
+
+/* Empty state */
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-7) var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-2);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.empty__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--space-1);
+  border-radius: 50%;
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.empty__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.empty__title {
+  margin: 0;
+  font-size: var(--text-4);
+  line-height: 1.3;
+}
+
+.empty__text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Toast */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(22rem, calc(100vw - var(--space-6)));
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border-radius: var(--radius-2);
+  background: var(--color-text);
+  color: #ffffff;
+  font-size: var(--text-2);
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.toast__message {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__undo {
+  flex: 0 0 auto;
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.toast__undo:hover {
+  background: rgb(255 255 255 / 10%);
+  color: #bfdbfe;
+}
+
+.toast__undo:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 1px;
+}
+
+/* Phone layout */
+
+@media (max-width: 36rem) {
+  .notifications {
+    padding: var(--space-4) var(--space-3) var(--space-6);
+  }
+
+  .notifications__title {
+    font-size: var(--text-4);
+  }
+
+  .notif {
+    padding-left: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .notif__meta {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .notif__title {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notif,
+  .notif__archive,
+  .avatar__status,
+  .tab,
+  .toast {
+    transition: none;
+  }
+}
