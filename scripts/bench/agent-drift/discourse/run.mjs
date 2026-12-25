@@ -32,12 +32,14 @@ function exec(editionDir, { model, tasks, tool }) {
       const prompt = promptFor(task);
       const argv = command.map((part) => part.replace('{model}', () => model).replace('{prompt}', () => prompt));
       // Each run gets its own scratch folder, so it cannot see what an earlier run left behind.
-      const scratch = path.join(parent, 'scratch');
-      fs.mkdirSync(scratch);
+      // The path must be short: Claude Code silently uses a shared folder when it is too long for a socket.
+      const scratch = fs.mkdtempSync('/tmp/rgs-');
+      const roots = [parent, scratch].flatMap((folder) => [fs.realpathSync(folder), folder]);
       const tmpBefore = new Set(fs.readdirSync('/tmp'));
       const startedAt = new Date().toISOString();
       const result = spawnSync(argv[0], argv.slice(1), { cwd: project, encoding: 'utf8', env: { ...process.env, ...env, CLAUDE_CODE_TMPDIR: scratch }, input: '', maxBuffer: 1 << 28, timeout: 30 * 60 * 1000 });
       const stream = result.error ? {} : readStream(result.stdout);
+      fs.rmSync(scratch, { force: true, recursive: true });
       for (const name of tmpFilesNamed(stream.commands || [])) {
         if (!tmpBefore.has(name)) fs.rmSync(path.join('/tmp', name), { force: true, recursive: true });
       }
@@ -48,8 +50,7 @@ function exec(editionDir, { model, tasks, tool }) {
         process.exitCode = 1;
         return;
       }
-      const clean = (text) => scrub(text, { home: os.homedir(), tmp: [fs.realpathSync(parent), parent], user: os.userInfo().username });
-      const roots = [parent, fs.realpathSync(parent)];
+      const clean = (text) => scrub(text, { home: os.homedir(), tmp: roots, user: os.userInfo().username });
       const outsideReads = [...new Set(stream.reads)].filter((p) => path.isAbsolute(p) && !roots.some((root) => p.startsWith(root))).map(clean);
       const usage = stream.result.modelUsage;
       const record = {
