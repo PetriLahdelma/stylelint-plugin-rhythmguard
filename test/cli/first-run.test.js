@@ -190,6 +190,6 @@ test('the audit footer repeats the run\'s scale flags and proposes --plan, not s
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /npx rhythmguard audit \. --scale auto --token-source \.\/tokens\/tokens\.json --plan/);
   assert.match(run.stdout, /npx rhythmguard audit \. --scale auto --token-source \.\/tokens\/tokens\.json --format markdown/);
-  assert.match(run.stdout, /npx rhythmguard fix \. --value <px> --to <step or token>/);
+  assert.match(run.stdout, /npx rhythmguard fix \. --value <length> --to <step or token>/);
   assert.doesNotMatch(run.stdout, /stylelint --fix/);
 });

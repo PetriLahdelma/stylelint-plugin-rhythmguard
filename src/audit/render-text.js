@@ -111,7 +111,7 @@ function renderText(report, options = {}) {
     // path: one decision per value, then a rewrite of each decided value.
     const command = options.auditCommand || auditCommand({ dir: report.directory });
     lines.push(`  → Propose one decision per off-scale value: ${command} --plan`);
-    lines.push(`  → Then rewrite each value you decided on: npx rhythmguard fix ${shellQuote(report.directory)} --value <px> --to <step or token>`);
+    lines.push(`  → Then rewrite each value you decided on: npx rhythmguard fix ${shellQuote(report.directory)} --value <length> --to <step or token>`);
     lines.push(`  → PR or design review: ${command} --format markdown`);
   }
   lines.push('');

@@ -186,7 +186,7 @@ prints a proposed section with one entry per off-scale value: how often it occur
 | `snap` | A slip to fix; `to` names the replacement | Still a finding; `rhythmguard fix <dir> --decided` writes `to` wherever the value appears |
 | `undecided` | Nobody has looked yet | Still a finding; counted so the team sees it |
 
-Values match by px, so `10px` and `0.625rem` are one decision.
+Values match by px, so `10px` and `0.625rem` are one decision. An `em` value depends on its element's font size, so `--plan` lists `0.625em` as an entry of its own, and `rhythmguard fix --decided` rewrites it only for a snap written in `em`. When the section holds both `10px` and `0.625em`, each value takes the decision in its own unit, whatever the order. When it holds one of them, `adopt` and `allow` cover both.
 
 ### Executing a decision
 

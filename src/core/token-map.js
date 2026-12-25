@@ -6,6 +6,7 @@ const { conditionsOfNode, parseTokenValueLength, scopeOfNode } = require('./toke
 const fs = require('node:fs');
 const path = require('node:path');
 const {
+  followsElementFontSize,
   formatLength,
   parseLengthToken,
   toPx,
@@ -64,11 +65,14 @@ function createCollector() {
   return new Map();
 }
 
-function collect(collector, key, token, exact) {
+function collect(collector, key, token, exact, em = false) {
   if (!collector.has(key)) {
-    collector.set(key, { converted: new Set(), exact: new Set(), last: token });
+    collector.set(key, { converted: new Set(), em: new Set(), exact: new Set(), last: token });
   }
   const entry = collector.get(key);
+  if (em) {
+    entry.em.add(token);
+  }
   (exact ? entry.exact : entry.converted).add(token);
   entry.last = token;
 }
@@ -100,7 +104,7 @@ function addLengthValueMapping(collector, rawLength, tokenReference, baseFontSiz
   const px = toPx(parsed.number, parsed.unit, baseFontSize);
   if (px !== null) {
     const pxKey = `${px}px`;
-    collect(collector, pxKey, token, pxKey === normalizedRaw);
+    collect(collector, pxKey, token, pxKey === normalizedRaw, followsElementFontSize(parsed.unit));
   }
 }
 
@@ -120,12 +124,25 @@ function candidatesOf(entry) {
  * keeps a token under the key only so the set of keys (which scale inference
  * reads) is unchanged. A later source replaces an earlier one key by key.
  * `accept` may skip a key entirely, leaving earlier sources in charge of it.
+ *
+ * A token defined in em holds a px value only at the root font size, so under a
+ * px key it is recorded in `emTokens`: prefer-token names it and never writes
+ * it, and it never replaces what an earlier source holds for that key.
  */
-function applyCollector(map, ambiguous, collector, accept = () => true) {
+function applyCollector(map, ambiguous, emTokens, collector, accept = () => true) {
   for (const [key, entry] of collector) {
     const candidates = candidatesOf(entry);
     if (!accept(candidates)) {
       continue;
+    }
+    const em = entry.exact.size > 0 ? [] : candidates.filter((token) => entry.em.has(token));
+    if (em.length === candidates.length && Object.hasOwn(map, key) && !Object.hasOwn(emTokens, key)) {
+      continue;
+    }
+    if (em.length > 0) {
+      emTokens[key] = em;
+    } else {
+      delete emTokens[key];
     }
     if (candidates.length === 1) {
       map[key] = candidates[0];
@@ -137,7 +154,7 @@ function applyCollector(map, ambiguous, collector, accept = () => true) {
   }
 }
 
-function mergeExplicitTokenMap(target, source, ambiguous = {}) {
+function mergeExplicitTokenMap(target, source, ambiguous = {}, emTokens = {}) {
   if (!isPlainObject(source)) {
     return target;
   }
@@ -149,6 +166,7 @@ function mergeExplicitTokenMap(target, source, ambiguous = {}) {
 
     target[raw] = tokenReference;
     delete ambiguous[raw];
+    delete emTokens[raw];
   }
 
   return target;
@@ -183,6 +201,7 @@ function mergeTokenMapFromFile({
   ambiguous = {},
   baseFontSize,
   currentMap,
+  emTokens = {},
   origins = null,
   tokenMapFile,
   warnings = [],
@@ -258,7 +277,7 @@ function mergeTokenMapFromFile({
     }
   }
 
-  applyCollector(nextMap, ambiguous, collector);
+  applyCollector(nextMap, ambiguous, emTokens, collector);
   return nextMap;
 }
 
@@ -274,6 +293,7 @@ function declaredEverywhere(decl) {
 function mergeTokenMapFromCssCustomProperties({
   baseFontSize,
   currentMap,
+  emTokens = {},
   origins = null,
   root,
   tokenRegex,
@@ -327,7 +347,7 @@ function mergeTokenMapFromCssCustomProperties({
   // map. prefer-token's token index then names every candidate defined where
   // the value sits and writes one only when it is the only one (css-08,
   // fix-02).
-  applyCollector(nextMap, {}, collector, (candidates) => candidates.length === 1 && everywhere.has(candidates[0]));
+  applyCollector(nextMap, {}, emTokens, collector, (candidates) => candidates.length === 1 && everywhere.has(candidates[0]));
 
   return nextMap;
 }
@@ -394,6 +414,7 @@ function loadTailwindSpacing(resolvedPath) {
 function mergeTokenMapFromTailwindSpacing({
   ambiguous = {},
   currentMap,
+  emTokens = {},
   origins = null,
   tailwindConfigPath,
   warnings = [],
@@ -441,7 +462,7 @@ function mergeTokenMapFromTailwindSpacing({
     }
   }
 
-  applyCollector(nextMap, ambiguous, collector);
+  applyCollector(nextMap, ambiguous, emTokens, collector);
   return nextMap;
 }
 
@@ -451,10 +472,12 @@ function mergeTokenMapFromTailwindSpacing({
  * stylesheet, the Tailwind config), keyed by the reference; an explicit
  * `tokenMap` entry has no origin. Pass `ambiguous` to learn the keys several
  * tokens of one source hold, each with its candidates: those keys are never a
- * fix (fix-06).
+ * fix (fix-06). Pass `emTokens` to learn, by key, the tokens defined in em that
+ * reach a px key only through the root font size: also never a fix.
  */
 function buildEffectiveTokenMap({
   ambiguous = {},
+  emTokens = {},
   options,
   origins = null,
   root,
@@ -469,6 +492,7 @@ function buildEffectiveTokenMap({
       warnings,
       baseFontSize: options.baseFontSize,
       currentMap: tokenMap,
+      emTokens,
       origins,
       tokenMapFile: options.tokenMapFile,
     });
@@ -478,6 +502,7 @@ function buildEffectiveTokenMap({
     tokenMap = mergeTokenMapFromCssCustomProperties({
       baseFontSize: options.baseFontSize,
       currentMap: tokenMap,
+      emTokens,
       origins,
       root,
       tokenRegex,
@@ -489,13 +514,14 @@ function buildEffectiveTokenMap({
       ambiguous,
       warnings,
       currentMap: tokenMap,
+      emTokens,
       origins,
       tailwindConfigPath: options.tailwindConfigPath,
     });
   }
 
   // Explicit tokenMap applied last so it takes precedence over auto-derived tokens
-  tokenMap = mergeExplicitTokenMap(tokenMap, options.tokenMap, ambiguous);
+  tokenMap = mergeExplicitTokenMap(tokenMap, options.tokenMap, ambiguous, emTokens);
 
   return tokenMap;
 }

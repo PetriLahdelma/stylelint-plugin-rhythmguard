@@ -65,6 +65,22 @@ test('--plan takes nearest steps from the scale each value was checked against, 
   assert.equal(report.contracts.scale.source, 'explicit');
 });
 
+test('--plan lists px and em values apart, as rhythmguard fix rewrites them', () => {
+  const off = (value) => ({ property: 'margin', type: 'off-scale', value });
+  const planFor = (decisions, values = ['10px', '0.625rem', '0.625em']) => buildDecisionPlan({
+    baseFontSize: 16,
+    decisions: decisions.map((decision) => ({ px: 10, ...decision })),
+    offScaleFindings: values.map(off),
+    scale: [0, 4, 8, 12, 16],
+  }).map((entry) => [entry.value, entry.decision, entry.count]);
+
+  assert.deepEqual(planFor([]), [['10px', 'undecided', 2], ['0.625em', 'undecided', 1]]);
+  assert.deepEqual(planFor([{ decision: 'snap', value: '10px' }]), [['10px', 'snap', 2], ['0.625em', 'undecided', 1]], 'a snap in px leaves em values open');
+  assert.deepEqual(planFor([{ decision: 'snap', value: '0.625em' }]), [['10px', 'undecided', 2], ['0.625em', 'snap', 1]]);
+  assert.deepEqual(planFor([{ decision: 'adopt', value: '10px' }]), [['10px', 'adopt', 3]], 'an adopted value covers em too, as the rules apply it');
+  assert.deepEqual(planFor([{ decision: 'undecided', value: '0.625em' }, { decision: 'adopt', value: '10px' }]), [['10px', 'adopt', 2], ['0.625em', 'undecided', 1]]);
+});
+
 test('buildDecisionPlan leaves nearest empty for a group whose scale is "auto", and keeps decided values whole (#283)', () => {
   const findings = [
     { property: 'font-size', type: 'off-scale', value: '15px' },

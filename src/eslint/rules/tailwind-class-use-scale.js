@@ -113,7 +113,7 @@ function isDecided(analysis, analyzer) {
   }
   const { number, unit } = analysis.parsedLength;
   const px = toPx(Math.abs(number), unit, analyzer.options.baseFontSize);
-  const decision = px === null ? null : decisionFor(px, 'class-string', analyzer.decisions);
+  const decision = px === null ? null : decisionFor(px, 'class-string', analyzer.decisions, unit);
   return Boolean(decision && (decision.decision === 'adopt' || decision.decision === 'allow'));
 }
 

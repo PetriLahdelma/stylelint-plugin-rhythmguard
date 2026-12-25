@@ -143,7 +143,7 @@ function checkLengthValue({
   }
 
   const decidedPx = toPx(Math.abs(parsedLength.number), parsedLength.unit, options.baseFontSize);
-  const decision = decidedPx === null ? null : decisionFor(decidedPx, decl.prop, options.decisions);
+  const decision = decidedPx === null ? null : decisionFor(decidedPx, decl.prop, options.decisions, parsedLength.unit);
   if (decision && (decision.decision === 'adopt' || decision.decision === 'allow')) {
     return false;
   }

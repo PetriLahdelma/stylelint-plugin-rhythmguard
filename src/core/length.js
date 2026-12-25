@@ -49,6 +49,12 @@ function followsElementFontSize(unit) {
   return unit === 'em';
 }
 
+/** The number of a value written in em, without its sign; null for any other value. */
+function emNumber(value) {
+  const parsed = parseLengthToken(value);
+  return parsed && followsElementFontSize(parsed.unit) ? Math.abs(parsed.number) : null;
+}
+
 function toPx(number, unit, baseFontSize) {
   if (unit === '' || unit === 'px') {
     return number;
@@ -244,6 +250,7 @@ function pxAside(value, baseFontSize) {
 }
 
 module.exports = {
+  emNumber,
   nearestText,
   fixedLengthValue,
   followsElementFontSize,

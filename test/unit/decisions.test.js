@@ -36,6 +36,15 @@ test('normalizeDecisions refuses what it cannot act on, naming the entry', () =>
   assert.throws(() => normalizeDecisions({ value: '10px' }), /decisions must be an array/);
 });
 
+test('decisionFor takes the decision in the unit of the value first, whatever the order, and any other when there is none', () => {
+  const both = normalizeDecisions([{ value: '0.625em', decision: 'undecided' }, { value: '10px', decision: 'adopt' }]);
+  assert.equal(decisionFor(10, 'margin', both, 'px').decision, 'adopt');
+  assert.equal(decisionFor(10, 'margin', both, 'rem').decision, 'adopt');
+  assert.equal(decisionFor(10, 'margin', both, 'em').decision, 'undecided');
+  assert.equal(decisionFor(10, 'margin', both.slice(1), 'em').decision, 'adopt', 'one decision still covers both');
+  assert.equal(decisionFor(10, 'margin', both.slice(0, 1), 'px').decision, 'undecided');
+});
+
 test('decisionFor matches by px value and by property scope', () => {
   const decisions = normalizeDecisions([
     { value: '10px', decision: 'adopt' },

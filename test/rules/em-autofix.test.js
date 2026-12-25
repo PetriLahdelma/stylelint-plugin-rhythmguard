@@ -53,6 +53,48 @@ test('prefer-token still writes a token mapped to the em value itself', async ()
   assert.equal(fixed, '.a { padding: var(--inset); }');
 });
 
+test('prefer-token names a token defined in em for a px or rem value and never writes it', async () => {
+  const code = ':root { --space-inset: 0.25em; }\n.a { font-size: 32px; padding: 4px 0.25rem; margin: -4px; }';
+  const { fixed, messages } = await lintAndFix(code, { 'rhythmguard/prefer-token': [true, { tokenMapFromCssCustomProperties: true }] });
+  assert.equal(fixed, code);
+  assert.equal(messages.length, 3);
+  assert.match(messages[0], /^Unexpected raw scale value "4px"\. Use var\(--space-inset\)/);
+});
+
+test('prefer-token writes a token defined in em for the same em value', async () => {
+  const { fixed } = await lintAndFix(':root { --space-inset: 0.25em; }\n.a { padding: 0.25em; }', { 'rhythmguard/prefer-token': [true, { tokenMapFromCssCustomProperties: true }] });
+  assert.equal(fixed, ':root { --space-inset: 0.25em; }\n.a { padding: var(--space-inset); }');
+});
+
+function tokenFile(t, tokens) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rhythmguard-em-'));
+  t.after(() => fs.rmSync(dir, { force: true, recursive: true }));
+  const file = path.join(dir, 'tokens.json');
+  fs.writeFileSync(file, JSON.stringify(tokens));
+  return file;
+}
+
+test('prefer-token does not write an em token from a token map file for a px or rem value', async (t) => {
+  const code = '.a { padding: 4px 0.25rem; }';
+  for (const tokens of [{ '--space-inset': '0.25em' }, { '--radius-1': '0.25rem', '--space-inset': '0.25em' }]) {
+    const { fixed, messages } = await lintAndFix(code, { 'rhythmguard/prefer-token': [true, { tokenMapFile: tokenFile(t, tokens) }] });
+    assert.equal(messages.length, 2);
+    assert.ok(!fixed.includes('--space-inset'), fixed);
+  }
+});
+
+test('an em token never takes a px value away from a px token of an earlier source', async (t) => {
+  const code = ':root { --space-inset: 0.25em; }\n.a { padding: 4px; }';
+  const { fixed } = await lintAndFix(code, { 'rhythmguard/prefer-token': [true, { tokenMapFile: tokenFile(t, { '--space-1': '4px' }), tokenMapFromCssCustomProperties: true }] });
+  assert.equal(fixed, ':root { --space-inset: 0.25em; }\n.a { padding: var(--space-1); }');
+});
+
+test('an explicit px key mapped to an em token is still written', async (t) => {
+  const tokenMapFile = tokenFile(t, { '--space-inset': '0.25em' });
+  const { fixed } = await lintAndFix('.a { padding: 4px; }', { 'rhythmguard/prefer-token': [true, { tokenMap: { '4px': 'var(--space-inset)' }, tokenMapFile }] });
+  assert.equal(fixed, '.a { padding: var(--space-inset); }');
+});
+
 test('use-scale reports an off-scale em value without a fix and still fixes rem and px', async () => {
   const { fixed, messages } = await lintAndFix('.a { font-size: 20px; padding: 0.6em 0.7rem 13px; }', { 'rhythmguard/use-scale': [true, { scale: SCALE }] });
   assert.equal(fixed, '.a { font-size: 20px; padding: 0.6em 0.75rem 12px; }');
