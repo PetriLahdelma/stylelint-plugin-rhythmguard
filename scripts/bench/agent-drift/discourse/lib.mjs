@@ -213,11 +213,25 @@ export function writeBaseline(base, file) {
   run(process.execPath, [cli, 'audit', '.', '--scale', 'auto', '--ignore-disables', '--write-baseline', file], { cwd: base });
 }
 
-/** Claude Code's stream: the final result, and every shell command it asked for. */
+/** Claude Code's stream: the final result, and every shell command it asked for, with whether it was refused. */
 export function readStream(stdout) {
   const events = stdout.split('\n').filter((line) => line.startsWith('{')).map((line) => JSON.parse(line));
   const result = events.findLast((e) => e.type === 'result');
+  const refused = new Set((result?.permission_denials || []).map((d) => d.tool_use_id));
   const commands = events.filter((e) => e.type === 'assistant').flatMap((e) => e.message.content)
-    .filter((block) => block.type === 'tool_use' && block.name === 'Bash').map((block) => block.input.command);
+    .filter((block) => block.type === 'tool_use' && block.name === 'Bash')
+    .map((block) => ({ command: block.input.command, refused: refused.has(block.id) }));
   return { commands, result };
+}
+
+/** Audits that were allowed to run: a command that calls the CLI, not one that only names a file. */
+export const countAudits = (commands) => commands.filter((c) => !c.refused && /\brhythmguard\s+audit\b/.test(c.command)).length;
+
+/** Remove the temporary folder, the home folder and the account name from text that will be published. */
+export function scrub(text, { home, tmp, user }) {
+  let out = String(text);
+  for (const [value, name] of [...tmp.map((t) => [t, '<tmp>']), [home, '<home>'], [user, '<user>']]) {
+    if (value && value !== '/' && value !== 'root') out = out.replaceAll(value, name);
+  }
+  return out;
 }

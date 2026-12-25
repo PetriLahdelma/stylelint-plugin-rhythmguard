@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import { here as driftDir, repoRoot } from '../lib.mjs';
-import { applyPatch, changePatch, gateFindings, indexBase, prepareArm, prepareBase, promptFor, readStream, scoreChange, study, writeBaseline } from './lib.mjs';
+import { applyPatch, changePatch, countAudits, gateFindings, indexBase, prepareArm, prepareBase, promptFor, readStream, scoreChange, scrub, study, writeBaseline } from './lib.mjs';
 
 const cache = path.join(os.tmpdir(), `agent-drift-discourse-${study.commit.slice(0, 12)}`);
 const ARMS = Object.keys(study.arms);
@@ -41,10 +41,10 @@ function exec(editionDir, { model, tasks, tool }) {
         process.exitCode = 1;
         return;
       }
-      const clean = (text) => String(text).replaceAll(fs.realpathSync(parent), '<tmp>').replaceAll(parent, '<tmp>');
+      const clean = (text) => scrub(text, { home: os.homedir(), tmp: [fs.realpathSync(parent), parent], user: os.userInfo().username });
       const usage = stream.result.modelUsage;
       const record = {
-        arm, commands: stream.commands.map(clean), id, minutes: Number((stream.result.duration_ms / 60000).toFixed(1)), model, modelId: Object.keys(usage).sort().join(', '),
+        arm, commands: stream.commands.map((c) => ({ ...c, command: clean(c.command) })), id, minutes: Number((stream.result.duration_ms / 60000).toFixed(1)), model, modelId: Object.keys(usage).sort().join(', '),
         prompt, reply: clean(stream.result.result), startedAt, task, tokens: usage, tool, toolVersion, turns: stream.result.num_turns,
       };
       fs.mkdirSync(target, { recursive: true });
@@ -73,7 +73,7 @@ export function scoreEdition(editionDir) {
     fs.rmSync(parent, { force: true, recursive: true });
     return {
       arm: record.arm,
-      audits: record.commands.filter((c) => c.includes('rhythmguard')).length,
+      audits: countAudits(record.commands),
       cost: Object.values(record.tokens).reduce((n, u) => n + u.costUSD, 0),
       gate,
       id: record.id,

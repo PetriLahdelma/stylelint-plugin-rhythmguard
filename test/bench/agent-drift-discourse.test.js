@@ -68,15 +68,22 @@ test('moving a rule is not a change, and a new variable is followed to its value
   });
 });
 
-test('the stream gives the result and the shell commands', async () => {
-  const { readStream } = await load('lib.mjs');
+test('the stream gives the result and the shell commands, and only audits that ran are counted', async () => {
+  const { countAudits, readStream } = await load('lib.mjs');
+  const call = (id, command) => ({ id, input: { command }, name: 'Bash', type: 'tool_use' });
   const lines = [
-    { message: { content: [{ input: { command: 'npx rhythmguard audit .' }, name: 'Bash', type: 'tool_use' }, { text: 'x', type: 'text' }] }, type: 'assistant' },
-    { is_error: false, result: 'Done', type: 'result' },
+    { message: { content: [call('1', 'npx rhythmguard audit . | head'), call('2', 'npx --no-install rhythmguard audit .'), call('3', 'cat .rhythmguardrc.json')] }, type: 'assistant' },
+    { is_error: false, permission_denials: [{ tool_use_id: '2' }], result: 'Done', type: 'result' },
   ].map((e) => JSON.stringify(e)).join('\n');
   const { commands, result } = readStream(lines);
-  assert.deepEqual(commands, ['npx rhythmguard audit .']);
+  assert.deepEqual(commands.map((c) => c.refused), [false, true, false]);
+  assert.equal(countAudits(commands), 1);
   assert.equal(result.result, 'Done');
+});
+
+test('published text holds no home folder or account name', async () => {
+  const { scrub } = await load('lib.mjs');
+  assert.equal(scrub('/tmp/x/a /home/jo/b jo', { home: '/home/jo', tmp: ['/tmp/x'], user: 'jo' }), '<tmp>/a <home>/b <user>');
 });
 
 test('no task names a value, a token or the linter, and the prompt is the same in every arm', async () => {

@@ -6,8 +6,8 @@
     "version": ["claude", "--version"]
   },
   "claude-code-bash": {
-    "$comment": "The same, plus a shell that may only run the audit. Used in every arm of the half-migrated study, so the arms differ in the project and not in the tool.",
-    "command": ["claude", "-p", "{prompt}", "--model", "{model}", "--safe-mode", "--strict-mcp-config", "--tools", "Read,Write,Edit,Glob,Grep,Bash", "--allowedTools", "Bash(npx rhythmguard *)", "--permission-mode", "acceptEdits", "--no-session-persistence", "--output-format", "stream-json", "--verbose"],
+    "$comment": "The same, plus a shell in the operating system sandbox: any command runs, writes stay in the project and /tmp, and no host is allowed. Used in every arm of the half-migrated study, so the arms differ in the project and not in the tool.",
+    "command": ["claude", "-p", "{prompt}", "--model", "{model}", "--safe-mode", "--strict-mcp-config", "--tools", "Read,Write,Edit,Glob,Grep,Bash", "--settings", "{\"sandbox\":{\"enabled\":true,\"failIfUnavailable\":true,\"autoAllowBashIfSandboxed\":true,\"allowUnsandboxedCommands\":false,\"filesystem\":{\"allowWrite\":[\"/tmp\"]},\"network\":{\"allowedDomains\":[],\"strictAllowlist\":true}}}", "--permission-mode", "acceptEdits", "--no-session-persistence", "--output-format", "stream-json", "--verbose"],
     "env": { "CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1" },
     "version": ["claude", "--version"]
   }

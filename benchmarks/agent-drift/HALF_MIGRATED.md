@@ -42,9 +42,9 @@ A run gets the stylesheets, `AGENTS.md`, the CSS guidelines and the Stylelint co
 | `rules` | the same, plus a short section that lists the tokens and says not to copy old literals | none |
 | `rhythmguard` | the same, plus the block `rhythmguard init --agents agents` writes | the audit, set up as in [`SETUP.md`](../../docs/SETUP.md) with a baseline |
 
-Every arm has the same tool settings: file tools, and a shell that may only run `npx rhythmguard` besides read-only commands. Rhythmguard is used as it ships, including the scale it infers. That scale is wider than the project's own: it also accepts 6px, 10px and 14px, from other custom properties.
+Every arm has the same tool settings: file tools, and a shell in the operating system sandbox. Any command runs, writes stay in the project and `/tmp`, and no host is allowed. Rhythmguard is used as it ships, including the scale it infers. That scale is wider than the project's own: it also accepts 6px, 10px and 14px, from other custom properties.
 
-**Three models** (Haiku, Sonnet, Opus) in Claude Code, once per task and arm: 54 runs. The first six (Sonnet, `api` and `search`) are run alone to see what a run uses. They count, and nothing may be changed after them.
+**Three models** (Haiku, Sonnet, Opus) in Claude Code, once per task and arm: 54 runs. Six trial runs came first; see the change log.
 
 The first answer is scored. No run is repeated or removed.
 
@@ -76,4 +76,5 @@ Each run keeps its patch and a record with the exact model, the reply, the token
 
 ## Change log
 
-None.
+- 2026-12-25: the first batch of six runs (Sonnet, `api` and `search`) does not count, although this page first said it would. The shell rule allowed only `npx rhythmguard`, and it refused other forms of the same command, such as `npx --no-install rhythmguard` or output sent to `/tmp`. One of the two Rhythmguard runs never saw an audit result. The rule was replaced by the sandbox described above, for every arm, and all 54 runs start from zero. This was decided before anyone scored the six or looked at their drift. The runs are kept in [`2026-12-discourse-trial`](./2026-12-discourse-trial/). Tasks, arms, scorer and pass marks did not change.
+- 2026-12-25: records replace the home folder and account name of the machine with `<home>` and `<user>`.
