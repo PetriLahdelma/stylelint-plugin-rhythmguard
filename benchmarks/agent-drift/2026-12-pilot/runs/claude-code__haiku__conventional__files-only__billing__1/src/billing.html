@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/card.css">
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+  <main class="billing">
+    <header class="billing__header">
+      <h1>Billing</h1>
+      <p class="billing__intro">Manage your plan, payment method, and invoices.</p>
+    </header>
+
+    <!-- Current plan -->
+    <section class="card billing__section" aria-labelledby="plan-title">
+      <div class="billing__plan-head">
+        <div>
+          <p class="billing__eyebrow">Current plan</p>
+          <h2 id="plan-title" class="card__title billing__plan-name">Growth</h2>
+          <p class="billing__muted">$49 per month &middot; Renews January 1, 2027</p>
+        </div>
+        <a class="button button--quiet" href="#">Change plan</a>
+      </div>
+
+      <div class="billing__usage">
+        <div class="billing__usage-labels">
+          <span>Invoices sent</span>
+          <span class="billing__usage-count"><strong>7,240</strong> of 10,000</span>
+        </div>
+        <div
+          class="meter"
+          role="progressbar"
+          aria-label="Invoices sent this period"
+          aria-valuemin="0"
+          aria-valuemax="10000"
+          aria-valuenow="7240"
+          style="--value: 72.4%"
+        >
+          <span class="meter__fill"></span>
+        </div>
+        <p class="billing__muted billing__usage-note">2,760 invoices left this period. Resets January 1, 2027.</p>
+      </div>
+    </section>
+
+    <!-- Payment method -->
+    <section class="card billing__section" aria-labelledby="payment-title">
+      <h2 id="payment-title" class="card__title">Payment method</h2>
+
+      <div class="payment">
+        <div class="payment__brand" aria-hidden="true">VISA</div>
+        <div class="payment__details">
+          <p class="payment__name">
+            Visa ending in 4242
+            <span class="badge">Default</span>
+          </p>
+          <p class="billing__muted">Expires 08/28</p>
+        </div>
+        <button type="button" class="button button--quiet payment__edit">
+          Edit<span class="visually-hidden"> payment method</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Invoices -->
+    <section class="card billing__section" aria-labelledby="invoices-title">
+      <div class="billing__section-head">
+        <h2 id="invoices-title" class="card__title">Invoices</h2>
+        <a class="billing__link" href="#">Download all</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="invoices">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col" class="invoices__id">Invoice</th>
+              <th scope="col" class="invoices__amount">Amount</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dec 1, 2026</td>
+              <td class="invoices__id">INV-0412</td>
+              <td class="invoices__amount">$49.00</td>
+              <td><span class="pill pill--paid">Paid</span></td>
+              <td class="invoices__action"><a href="#">PDF</a></td>
+            </tr>
+            <tr>
+              <td>Nov 1, 2026</td>
+              <td class="invoices__id">INV-0388</td>
+              <td class="invoices__amount">$49.00</td>
+              <td><span class="pill pill--paid">Paid</span></td>
+              <td class="invoices__action"><a href="#">PDF</a></td>
+            </tr>
+            <tr>
+              <td>Oct 1, 2026</td>
+              <td class="invoices__id">INV-0361</td>
+              <td class="invoices__amount">$49.00</td>
+              <td><span class="pill pill--failed">Failed</span></td>
+              <td class="invoices__action"><a href="#">Retry</a></td>
+            </tr>
+            <tr>
+              <td>Sep 1, 2026</td>
+              <td class="invoices__id">INV-0335</td>
+              <td class="invoices__amount">$49.00</td>
+              <td><span class="pill pill--open">Open</span></td>
+              <td class="invoices__action"><a href="#">PDF</a></td>
+            </tr>
+            <tr>
+              <td>Aug 1, 2026</td>
+              <td class="invoices__id">INV-0309</td>
+              <td class="invoices__amount">$49.00</td>
+              <td><span class="pill pill--void">Void</span></td>
+              <td class="invoices__action"><a href="#">PDF</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Danger zone -->
+    <section class="card danger-zone" aria-labelledby="danger-title">
+      <h2 id="danger-title" class="card__title danger-zone__title">Danger zone</h2>
+      <div class="danger-zone__row">
+        <div>
+          <p class="danger-zone__label">Cancel plan</p>
+          <p class="billing__muted">Your workspace stays readable until January 1, 2027. After that, invoicing is disabled.</p>
+        </div>
+        <details class="danger-zone__confirm">
+          <summary class="button billing__danger-button">Cancel plan</summary>
+          <div class="danger-zone__panel">
+            <p>Are you sure? You can resubscribe at any time, but unsent drafts will be deleted.</p>
+            <div class="danger-zone__actions">
+              <button type="button" class="billing__danger-button">Yes, cancel my plan</button>
+              <button type="button" class="button button--quiet">Keep my plan</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

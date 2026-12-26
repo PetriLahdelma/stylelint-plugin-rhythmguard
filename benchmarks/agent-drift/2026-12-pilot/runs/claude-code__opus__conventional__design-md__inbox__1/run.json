@@ -1,0 +1,32 @@
+{
+  "brief": "inbox",
+  "guidance": "design-md",
+  "id": "claude-code__opus__conventional__design-md__inbox__1",
+  "model": "opus",
+  "repeat": 1,
+  "system": "conventional",
+  "tool": "claude-code",
+  "modelId": "claude-opus-5-6",
+  "prompt": "Add a notifications page to this project: src/notifications.html, with its own styles in src/notifications.css. Follow the design system documented in DESIGN.md. It needs a header with an unread count badge, a row of filter tabs, a list grouped by day where each item has an avatar with a small status dot, a title, a line of secondary text and a small timestamp, an unread marker, an empty state, and a toast that confirms archiving. Keep the list items compact, make unread items stand out, include hover and focus states, and make it work on a phone. Make it look polished and finished. Do not ask questions; write the files.",
+  "reply": "I've added the notifications page in `src/notifications.html` and `src/notifications.css`. I had no browser here, so I haven't seen it rendered or clicked through it; check it at desktop and phone widths.\n\n**What's there**\n- **Header:** an unread count badge and a \"Mark all as read\" button. The badge updates as you go and disappears at zero.\n- **Filters:** All, Unread, Invoices and Payments.\n- **List:** seven sample notifications grouped by day. Unread ones have a blue marker, a bold title and a white background, while read ones sit on the page tint. Opening a notification marks it as read.\n- **Empty state:** the wording changes with the filter, and filtered views offer a \"Show all notifications\" button.\n- **Toast:** archiving shows a confirmation with Undo. It closes after 6 seconds, but stays open while you hover over it or focus it.\n- **Phone:** the timestamp moves under the text, the filters fill the width, and the buttons and filters are 48px tall.\n- **Keyboard:** the controls have visible focus outlines. When a row disappears, focus moves to a neighbouring one.\n\n**Design system:** colours, spacing, corners, font sizes and shadows all use the existing tokens, and I didn't change any shared files. `DESIGN.md` has no tokens for a few things, so those are literal values: outline and border widths, the page and toast widths, the phone breakpoint and the toast animation. The page width matches the home page.\n\n**Before you ship it**\n- The notifications are sample data, and changes reset on reload. The behaviour is a small script inside the HTML file.\n- The links go nowhere yet. When you add real addresses, remove the marked `preventDefault()` line in the script.\n- In the shared `button.css`, quiet buttons turn dark blue on hover but keep their dark text, which is hard to read. I overrode that for this page only; the proper fix belongs in `button.css`.",
+  "startedAt": "2026-12-25T19:55:13.526Z",
+  "tokens": {
+    "claude-opus-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 16336,
+      "cacheReadInputTokens": 50579,
+      "cacheCreationInputTokens": 19402,
+      "webSearchRequests": 0,
+      "costUSD": 0.4920918,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5156,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 19402,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "toolVersion": "2.1.358 (Claude Code)"
+}

@@ -1,0 +1,484 @@
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-3);
+  line-height: 1.5;
+}
+
+/* Page */
+
+.notifications {
+  display: grid;
+  /* Lets the tab row scroll instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  max-width: 60rem;
+  margin: 0 auto;
+  /* The bottom padding keeps the last item clear of the toast. */
+  padding: var(--space-4) var(--space-3) calc(var(--space-7) + var(--space-5));
+}
+
+.notifications [hidden] {
+  display: none;
+}
+
+.notifications :focus-visible,
+.toast :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.notifications .button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.notifications .button--quiet:hover {
+  background: var(--color-surface-muted);
+}
+
+.notifications .button:disabled {
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon {
+  width: var(--space-3);
+  height: var(--space-3);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Header */
+
+.notifications__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.notifications__back {
+  flex-basis: 100%;
+  color: var(--color-accent);
+  font-size: var(--text-2);
+  text-underline-offset: 0.2em;
+}
+
+.notifications__back:hover {
+  color: var(--color-accent-strong);
+}
+
+.notifications__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.notifications__heading h1 {
+  margin: 0;
+  font-size: var(--text-5);
+  line-height: 1.2;
+}
+
+.notifications__count {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Filter tabs */
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-border);
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs__tab {
+  flex: none;
+  padding: var(--space-2);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-2);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 120ms, border-color 120ms;
+}
+
+.tabs__tab:hover {
+  border-bottom-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.tabs__tab[aria-pressed="true"] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* The tab row scrolls, so its focus ring has to sit inside. */
+.tabs .tabs__tab:focus-visible {
+  border-radius: var(--radius-1);
+  outline-offset: -2px;
+}
+
+/* Day groups */
+
+.notifications__days {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.day__title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  font-weight: 600;
+}
+
+.day__list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+/* Notification */
+
+.notification {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--color-page);
+  transition: background-color 120ms;
+}
+
+.notification:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.notification--unread {
+  background: var(--color-surface);
+}
+
+.notification:hover {
+  background: var(--color-surface-muted);
+}
+
+.notification__avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--space-5);
+  height: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  font-size: var(--text-1);
+  font-weight: 600;
+}
+
+.notification--unread .notification__avatar {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.notification__status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--space-2);
+  height: var(--space-2);
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+}
+
+.notification__status--success {
+  background: var(--color-success);
+}
+
+.notification__status--warning {
+  background: var(--color-warning);
+}
+
+.notification__status--danger {
+  background: var(--color-danger);
+}
+
+.notification__body {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.notification__title {
+  color: var(--color-text);
+  font-size: var(--text-3);
+  text-decoration: none;
+}
+
+.notification--unread .notification__title {
+  font-weight: 600;
+}
+
+/* Stretches the link so the whole row is the target. */
+.notification__title::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-2);
+  content: "";
+}
+
+.notifications .notification__title:focus-visible {
+  outline: none;
+}
+
+.notification__title:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.notification__text {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+}
+
+.notification__meta {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Muted text is too faint on the hover background. */
+.notification:hover .notification__text,
+.notification:hover .notification__meta {
+  color: var(--color-text);
+}
+
+.notification__marker {
+  order: 1;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-1);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.notification__archive {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-row: 1;
+  grid-column: 3;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-2);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 120ms, color 120ms;
+}
+
+/* Extends the tap area beyond the visible button. */
+.notification__archive::before {
+  position: absolute;
+  inset: calc(-1 * var(--space-1));
+  content: "";
+}
+
+.notification__archive:hover {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+/* Empty state */
+
+.empty {
+  display: grid;
+  justify-items: center;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+.empty__icon {
+  width: var(--space-5);
+  height: var(--space-5);
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
+  stroke-width: 1.5;
+}
+
+.empty__title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-4);
+  line-height: 1.3;
+}
+
+.empty__text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.empty .button {
+  margin-top: var(--space-4);
+}
+
+/* Toast */
+
+.toast {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-radius: var(--radius-2);
+  background: var(--color-text);
+  box-shadow: var(--shadow-2);
+  color: var(--color-on-accent);
+  font-size: var(--text-2);
+  opacity: 0;
+  transform: translateY(var(--space-2));
+  visibility: hidden;
+  transition: opacity 160ms, transform 160ms, visibility 160ms;
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.toast__message {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast__undo {
+  flex: none;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.toast__undo:hover {
+  background: var(--color-on-accent);
+  color: var(--color-text);
+}
+
+.toast .toast__undo:focus-visible {
+  outline-color: var(--color-on-accent);
+  outline-offset: -2px;
+}
+
+/* Wider screens */
+
+@media (min-width: 40rem) {
+  .notifications {
+    padding: var(--space-6) var(--space-4) calc(var(--space-7) + var(--space-5));
+  }
+
+  .notifications__heading h1 {
+    font-size: var(--text-6);
+  }
+
+  .tabs__tab {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .notification {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .notification__meta {
+    grid-column: 3;
+  }
+
+  .notification__marker {
+    order: 0;
+  }
+
+  .notification__archive {
+    grid-column: 4;
+  }
+
+  .toast {
+    right: auto;
+    bottom: var(--space-4);
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--space-4));
+    box-sizing: border-box;
+    transform: translate(-50%, var(--space-2));
+  }
+
+  .toast--visible {
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs__tab,
+  .notification,
+  .notification__archive,
+  .toast {
+    transition: none;
+  }
+}

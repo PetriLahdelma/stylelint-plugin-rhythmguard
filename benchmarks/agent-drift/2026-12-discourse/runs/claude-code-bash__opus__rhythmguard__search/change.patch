@@ -1,0 +1,176 @@
+diff --git a/app/assets/stylesheets/common/base/search.scss b/app/assets/stylesheets/common/base/search.scss
+index 0f95f1d..41c0db6 100644
+--- a/app/assets/stylesheets/common/base/search.scss
++++ b/app/assets/stylesheets/common/base/search.scss
+@@ -331,6 +331,171 @@
+   }
+ }
+ 
++.saved-searches {
++  display: flex;
++  flex-direction: column;
++  gap: var(--space-3);
++  margin-block-end: var(--space-4);
++  padding: var(--space-4);
++  border: 1px solid var(--content-border-color);
++  border-radius: var(--d-border-radius);
++
++  @include viewport.until(sm) {
++    padding: var(--space-3);
++  }
++
++  // .btn removes the outline, so keyboard focus would otherwise be hard to see
++  .btn:focus-visible,
++  a:focus-visible {
++    @include default-focus;
++  }
++
++  &__header {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++  }
++
++  &__title {
++    min-width: 0;
++    margin: 0;
++    font-size: var(--font-0);
++    font-weight: var(--token-font-weight-semibold);
++    line-height: var(--line-height-medium);
++    overflow-wrap: anywhere;
++  }
++
++  &__clear {
++    flex-shrink: 0;
++    padding: var(--space-1) var(--space-2);
++    font-size: var(--font-down-1);
++
++    @include viewport.until(sm) {
++      min-height: var(--space-11);
++    }
++  }
++
++  &__chips,
++  &__list {
++    @include unstyled-list;
++  }
++
++  &__chips {
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-2);
++  }
++
++  &__chip {
++    display: inline-flex;
++    align-items: stretch;
++    box-sizing: border-box;
++    min-width: 0;
++    max-width: 100%;
++    min-height: var(--space-7);
++    border: 1px solid var(--content-border-color);
++    border-radius: var(--d-border-radius-pill);
++    background: var(--primary-very-low);
++    font-size: var(--font-down-1);
++    line-height: var(--line-height-medium);
++
++    @include viewport.until(sm) {
++      min-height: var(--space-9);
++    }
++  }
++
++  &__chip-label {
++    @include ellipsis;
++    align-self: center;
++    min-width: 0;
++    padding-block: var(--space-1);
++    padding-inline-start: var(--space-3);
++
++    &,
++    &:visited,
++    &:hover {
++      color: var(--primary);
++    }
++  }
++
++  &__chip-remove {
++    flex-shrink: 0;
++    min-width: var(--space-7);
++    padding: 0 var(--space-2);
++    border-radius: var(--d-border-radius-pill);
++    font-size: var(--font-down-1);
++
++    @include viewport.until(sm) {
++      min-width: var(--space-9);
++    }
++  }
++
++  &__item {
++    display: flex;
++    align-items: center;
++    gap: var(--space-2);
++    padding-inline-start: var(--space-2);
++    border-radius: var(--d-border-radius);
++
++    @include hover {
++      background: var(--d-hover);
++    }
++  }
++
++  &__item-icon {
++    flex-shrink: 0;
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++  }
++
++  &__query {
++    @include ellipsis;
++    flex: 1 1 0;
++    min-width: 0;
++    padding-block: var(--space-1);
++    line-height: var(--line-height-large);
++
++    &,
++    &:visited,
++    &:hover {
++      color: var(--primary);
++    }
++
++    @include viewport.until(sm) {
++      padding-block: var(--space-3);
++    }
++  }
++
++  &__count {
++    flex-shrink: 0;
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++    font-variant-numeric: tabular-nums;
++    white-space: nowrap;
++  }
++
++  &__delete {
++    flex-shrink: 0;
++    min-width: var(--space-8);
++    min-height: var(--space-8);
++    padding: 0;
++    font-size: var(--font-down-1);
++
++    @include viewport.until(sm) {
++      min-width: var(--space-11);
++      min-height: var(--space-11);
++    }
++  }
++
++  &__empty {
++    margin: 0;
++    padding-block: var(--space-4);
++    color: var(--primary-medium);
++    text-align: center;
++  }
++}
++
+ .fps-invalid {
+   margin-top: 1em;
+ }

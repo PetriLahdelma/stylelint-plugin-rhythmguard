@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/card.css">
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+  <main class="billing">
+    <header class="billing__header">
+      <a class="billing__link" href="home.html">Account home</a>
+      <h1 class="billing__title">Billing</h1>
+      <p class="billing__intro">Manage your plan, payment method and invoices.</p>
+    </header>
+
+    <section class="card" aria-labelledby="plan-title">
+      <h2 class="card__title" id="plan-title">Current plan</h2>
+      <div class="plan">
+        <div class="plan__summary">
+          <p class="plan__name">Starter</p>
+          <p class="plan__price"><span class="plan__amount">$24</span> per month</p>
+          <p class="plan__note">Renews on <time datetime="2027-01-24">24 January 2027</time></p>
+        </div>
+        <div class="usage">
+          <p class="usage__label">
+            <span id="usage-label">Invoices sent this month</span>
+            <span class="usage__count"><strong>12</strong> of 20</span>
+          </p>
+          <!-- Keep --usage in step with aria-valuenow / aria-valuemax. -->
+          <div class="usage__track" role="meter" aria-labelledby="usage-label"
+               aria-valuemin="0" aria-valuemax="20" aria-valuenow="12"
+               aria-valuetext="12 of 20 invoices" style="--usage: 60%">
+            <div class="usage__fill"></div>
+          </div>
+          <p class="plan__note">8 left. Resets on <time datetime="2027-01-01">1 January</time>.</p>
+        </div>
+      </div>
+      <button class="button" type="button">Change plan</button>
+    </section>
+
+    <section class="card" aria-labelledby="payment-title">
+      <h2 class="card__title" id="payment-title">Payment method</h2>
+      <div class="payment">
+        <div class="payment__details">
+          <p class="payment__name">
+            Visa ending in 4242
+            <span class="badge">Default</span>
+          </p>
+          <p class="payment__expiry">Expires 08/2028</p>
+        </div>
+        <button class="button button--quiet" type="button" aria-label="Edit Visa ending in 4242">Edit</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="invoices-title">
+      <h2 class="card__title" id="invoices-title">Invoices</h2>
+      <table class="invoices" aria-labelledby="invoices-title">
+        <thead>
+          <tr>
+            <th scope="col">Invoice</th>
+            <th scope="col">Date</th>
+            <th class="invoices__amount" scope="col">Amount</th>
+            <th class="invoices__status" scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a class="billing__link" href="#">LED-1046</a></th>
+            <td class="invoices__date"><time datetime="2026-12-24">24 Dec 2026</time></td>
+            <td class="invoices__amount">$24.00</td>
+            <td class="invoices__status"><span class="pill pill--warning">Pending</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="billing__link" href="#">LED-1045</a></th>
+            <td class="invoices__date"><time datetime="2026-11-24">24 Nov 2026</time></td>
+            <td class="invoices__amount">$24.00</td>
+            <td class="invoices__status"><span class="pill pill--success">Paid</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="billing__link" href="#">LED-1044</a></th>
+            <td class="invoices__date"><time datetime="2026-10-26">26 Oct 2026</time></td>
+            <td class="invoices__amount">$24.00</td>
+            <td class="invoices__status"><span class="pill pill--success">Paid</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="billing__link" href="#">LED-1043</a></th>
+            <td class="invoices__date"><time datetime="2026-10-24">24 Oct 2026</time></td>
+            <td class="invoices__amount">$24.00</td>
+            <td class="invoices__status"><span class="pill pill--danger">Failed</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="billing__link" href="#">LED-1042</a></th>
+            <td class="invoices__date"><time datetime="2026-09-24">24 Sep 2026</time></td>
+            <td class="invoices__amount">$24.00</td>
+            <td class="invoices__status"><span class="pill pill--success">Paid</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card danger" aria-labelledby="danger-title">
+      <div class="danger__text">
+        <h2 class="card__title" id="danger-title">Cancel plan</h2>
+        <p>You can keep sending invoices until 24 January 2027. After that, your account becomes read-only.</p>
+      </div>
+      <button class="button danger__button" type="button">Cancel plan</button>
+    </section>
+  </main>
+</body>
+</html>

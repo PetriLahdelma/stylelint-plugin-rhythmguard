@@ -1,0 +1,148 @@
+diff --git a/app/assets/stylesheets/common/base/reviewables.scss b/app/assets/stylesheets/common/base/reviewables.scss
+index c877367..596e86c 100644
+--- a/app/assets/stylesheets/common/base/reviewables.scss
++++ b/app/assets/stylesheets/common/base/reviewables.scss
+@@ -517,6 +517,143 @@
+       white-space: nowrap;
+     }
+   }
++
++  .reviewable-notes {
++    margin-block: var(--space-4);
++    padding-top: var(--space-4);
++    border-top: 1px solid var(--content-border-color);
++
++    &__header {
++      display: flex;
++      align-items: center;
++      gap: var(--space-2);
++    }
++
++    &__title {
++      min-width: 0;
++      margin: 0;
++      font-size: var(--font-0);
++      line-height: var(--line-height-medium);
++      overflow-wrap: anywhere;
++    }
++
++    &__count {
++      flex-shrink: 0;
++      box-sizing: border-box;
++      min-width: 1.75em;
++      padding: 0.25em 0.5em;
++      border-radius: var(--d-border-radius-pill);
++      background: var(--primary-low);
++      color: var(--primary-high);
++      font-size: var(--font-down-2);
++      font-variant-numeric: tabular-nums;
++      line-height: var(--line-height-small);
++      text-align: center;
++    }
++
++    &__add-btn {
++      flex-shrink: 0;
++      margin-left: auto;
++    }
++
++    &__list {
++      @include unstyled-list;
++      margin-top: var(--space-2);
++    }
++
++    &__item {
++      display: flex;
++      align-items: flex-start;
++      gap: var(--space-2);
++      padding-block: var(--space-2);
++
++      &:not(:last-child) {
++        border-bottom: 1px solid var(--content-border-color);
++      }
++    }
++
++    &__avatar {
++      flex-shrink: 0;
++
++      .avatar {
++        display: block;
++        width: 1.5rem;
++        height: 1.5rem;
++      }
++    }
++
++    &__content {
++      flex: 1;
++      min-width: 0;
++    }
++
++    &__meta {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: baseline;
++      gap: 0 var(--space-2);
++      line-height: var(--line-height-large);
++    }
++
++    &__author {
++      min-width: 0;
++      color: var(--primary);
++      font-weight: bold;
++      overflow-wrap: anywhere;
++    }
++
++    &__timestamp {
++      color: var(--primary-high);
++      font-size: var(--font-down-1);
++    }
++
++    &__text {
++      margin: 0;
++      line-height: var(--line-height-large);
++      overflow-wrap: anywhere;
++
++      > :first-child {
++        margin-top: 0;
++      }
++
++      > :last-child {
++        margin-bottom: 0;
++      }
++    }
++
++    &__form {
++      display: flex;
++      flex-direction: column;
++      gap: var(--space-2);
++      margin: var(--space-2) 0 0;
++    }
++
++    &__textarea {
++      width: 100%;
++      min-height: 5em;
++      margin: 0;
++      border-radius: var(--d-input-border-radius);
++      font-size: var(--font-0);
++      resize: vertical;
++    }
++
++    &__form-actions {
++      display: flex;
++      flex-wrap: wrap;
++      gap: var(--space-2);
++    }
++
++    @include viewport.until(sm) {
++      &__add-btn,
++      &__form-actions .btn {
++        min-height: 44px;
++      }
++
++      &__form-actions .btn {
++        flex: 1 1 auto;
++      }
++    }
++  }
+ }
+ 
+ .reviewable-stale {

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+  <main class="notifications">
+    <header class="notifications__header">
+      <h1 class="notifications__title">
+        Notifications
+        <span class="notifications__badge" id="unread-badge"><span id="unread-count">3</span><span class="sr-only"> unread</span></span>
+      </h1>
+      <button class="button button--quiet notifications__mark" type="button" id="mark-all">Mark all as read</button>
+    </header>
+
+    <nav class="tabs" aria-label="Filter notifications">
+      <button class="tab" type="button" data-filter="all" aria-pressed="true">All <span class="tab__count" data-count="all">6</span></button>
+      <button class="tab" type="button" data-filter="unread" aria-pressed="false">Unread <span class="tab__count" data-count="unread">3</span></button>
+      <button class="tab" type="button" data-filter="payments" aria-pressed="false">Payments <span class="tab__count" data-count="payments">3</span></button>
+      <button class="tab" type="button" data-filter="mentions" aria-pressed="false">Mentions <span class="tab__count" data-count="mentions">1</span></button>
+    </nav>
+
+    <div class="feed" id="feed">
+      <section class="group" aria-labelledby="group-today">
+        <h2 class="group__label" id="group-today">Today</h2>
+        <ul class="list">
+          <li class="item" data-type="payments" data-unread="true">
+            <a class="item__main" href="#">
+              <span class="avatar" aria-hidden="true">ML<span class="avatar__status avatar__status--online"></span></span>
+              <span class="item__body">
+                <span class="item__title">Invoice #1048 was paid</span>
+                <span class="item__text">Maya Lindqvist paid €1,240.00 in full</span>
+              </span>
+              <span class="item__meta">
+                <time class="item__time" datetime="2026-12-25T09:42">09:42</time>
+                <span class="item__dot" role="img" aria-label="Unread"></span>
+              </span>
+            </a>
+            <button class="item__archive" type="button" aria-label="Archive: Invoice #1048 was paid">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h13v2.5h-13z"/><path d="M4.5 7v8.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V7"/><path d="M8 10.5h4"/></svg>
+            </button>
+          </li>
+
+          <li class="item" data-type="mentions" data-unread="true">
+            <a class="item__main" href="#">
+              <span class="avatar" aria-hidden="true">TB<span class="avatar__status avatar__status--away"></span></span>
+              <span class="item__body">
+                <span class="item__title">Tomas Berg mentioned you</span>
+                <span class="item__text">“Can we split the Q4 retainer across two months?”</span>
+              </span>
+              <span class="item__meta">
+                <time class="item__time" datetime="2026-12-25T08:15">08:15</time>
+                <span class="item__dot" role="img" aria-label="Unread"></span>
+              </span>
+            </a>
+            <button class="item__archive" type="button" aria-label="Archive: Tomas Berg mentioned you">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h13v2.5h-13z"/><path d="M4.5 7v8.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V7"/><path d="M8 10.5h4"/></svg>
+            </button>
+          </li>
+
+          <li class="item" data-type="payments" data-unread="true">
+            <a class="item__main" href="#">
+              <span class="avatar" aria-hidden="true">AS<span class="avatar__status avatar__status--alert"></span></span>
+              <span class="item__body">
+                <span class="item__title">Card payment failed</span>
+                <span class="item__text">Acme Studio’s card ending 4242 was declined</span>
+              </span>
+              <span class="item__meta">
+                <time class="item__time" datetime="2026-12-25T07:03">07:03</time>
+                <span class="item__dot" role="img" aria-label="Unread"></span>
+              </span>
+            </a>
+            <button class="item__archive" type="button" aria-label="Archive: Card payment failed">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h13v2.5h-13z"/><path d="M4.5 7v8.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V7"/><path d="M8 10.5h4"/></svg>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="group" aria-labelledby="group-yesterday">
+        <h2 class="group__label" id="group-yesterday">Yesterday</h2>
+        <ul class="list">
+          <li class="item" data-type="activity" data-unread="false">
+            <a class="item__main" href="#">
+              <span class="avatar" aria-hidden="true">PR<span class="avatar__status avatar__status--online"></span></span>
+              <span class="item__body">
+                <span class="item__title">Invoice #1046 was viewed</span>
+                <span class="item__text">Priya Raman opened it twice from the same link</span>
+              </span>
+              <span class="item__meta">
+                <time class="item__time" datetime="2026-12-24T16:20">16:20</time>
+                <span class="item__dot" role="img" aria-label="Unread"></span>
+              </span>
+            </a>
+            <button class="item__archive" type="button" aria-label="Archive: Invoice #1046 was viewed">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h13v2.5h-13z"/><path d="M4.5 7v8.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V7"/><path d="M8 10.5h4"/></svg>
+            </button>
+          </li>
+
+          <li class="item" data-type="activity" data-unread="false">
+            <a class="item__main" href="#">
+              <span class="avatar" aria-hidden="true">LY<span class="avatar__status avatar__status--system"></span></span>
+              <span class="item__body">
+                <span class="item__title">December summary is ready</span>
+                <span class="item__text">12 invoices sent, 9 paid so far</span>
+              </span>
+              <span class="item__meta">
+                <time class="item__time" datetime="2026-12-24T09:00">09:00</time>
+                <span class="item__dot" role="img" aria-label="Unread"></span>
+              </span>
+            </a>
+            <button class="item__archive" type="button" aria-label="Archive: December summary is ready">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h13v2.5h-13z"/><path d="M4.5 7v8.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V7"/><path d="M8 10.5h4"/></svg>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="group" aria-labelledby="group-earlier">
+        <h2 class="group__label" id="group-earlier">Earlier</h2>
+        <ul class="list">
+          <li class="item" data-type="payments" data-unread="false">
+            <a class="item__main" href="#">
+              <span class="avatar" aria-hidden="true">NH<span class="avatar__status avatar__status--away"></span></span>
+              <span class="item__body">
+                <span class="item__title">Reminder delivered</span>
+                <span class="item__text">Noor Haddad received the reminder for #1039</span>
+              </span>
+              <span class="item__meta">
+                <time class="item__time" datetime="2026-12-22T11:30">Dec 22</time>
+                <span class="item__dot" role="img" aria-label="Unread"></span>
+              </span>
+            </a>
+            <button class="item__archive" type="button" aria-label="Archive: Reminder delivered">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h13v2.5h-13z"/><path d="M4.5 7v8.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V7"/><path d="M8 10.5h4"/></svg>
+            </button>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <span class="empty__icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+      </span>
+      <h2 class="empty__title" id="empty-title">You’re all caught up</h2>
+      <p class="empty__text">New notifications will show up here.</p>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__message" id="toast-message"></span>
+    <button class="toast__action" type="button" id="toast-undo">Undo</button>
+  </div>
+
+  <script>
+    (function () {
+      var feed = document.getElementById('feed');
+      var empty = document.getElementById('empty');
+      var emptyTitle = document.getElementById('empty-title');
+      var badge = document.getElementById('unread-badge');
+      var unreadCount = document.getElementById('unread-count');
+      var markAll = document.getElementById('mark-all');
+      var toast = document.getElementById('toast');
+      var toastMessage = document.getElementById('toast-message');
+      var toastUndo = document.getElementById('toast-undo');
+      var filterButtons = document.querySelectorAll('[data-filter]');
+      var emptyTitles = {
+        all: 'No notifications',
+        unread: 'You’re all caught up',
+        payments: 'No payment notifications',
+        mentions: 'No mentions'
+      };
+      var filter = 'all';
+      var lastArchived = null;
+      var toastTimer = null;
+
+      function allItems() {
+        return feed.querySelectorAll('.item');
+      }
+
+      function matches(item, f) {
+        if (f === 'all') return true;
+        if (f === 'unread') return item.dataset.unread === 'true';
+        return item.dataset.type === f;
+      }
+
+      function render() {
+        var visible = 0;
+        allItems().forEach(function (item) {
+          var show = matches(item, filter);
+          item.hidden = !show;
+          if (show) visible++;
+        });
+
+        feed.querySelectorAll('.group').forEach(function (group) {
+          group.hidden = !group.querySelector('.item:not([hidden])');
+        });
+
+        empty.hidden = visible > 0;
+        emptyTitle.textContent = emptyTitles[filter];
+
+        var unread = feed.querySelectorAll('.item[data-unread="true"]').length;
+        unreadCount.textContent = unread;
+        badge.hidden = unread === 0;
+        markAll.disabled = unread === 0;
+
+        document.querySelectorAll('[data-count]').forEach(function (el) {
+          var key = el.dataset.count;
+          if (key === 'all') el.textContent = allItems().length;
+          else if (key === 'unread') el.textContent = unread;
+          else el.textContent = feed.querySelectorAll('.item[data-type="' + key + '"]').length;
+        });
+
+        filterButtons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
+        });
+      }
+
+      function showToast(message, canUndo) {
+        toastMessage.textContent = message;
+        toastUndo.hidden = !canUndo;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 5000);
+      }
+
+      function hideToast() {
+        clearTimeout(toastTimer);
+        toast.classList.remove('is-visible');
+        lastArchived = null;
+      }
+
+      function archiveItem(item) {
+        var list = item.parentElement;
+        var next = item.nextElementSibling;
+        var title = item.querySelector('.item__title').textContent;
+
+        item.remove();
+        lastArchived = { item: item, list: list, next: next };
+        render();
+        showToast('Archived “' + title + '”', true);
+      }
+
+      feed.addEventListener('click', function (e) {
+        var archive = e.target.closest('.item__archive');
+        if (archive) {
+          archiveItem(archive.closest('.item'));
+          return;
+        }
+
+        var main = e.target.closest('.item__main');
+        if (main) {
+          var item = main.closest('.item');
+          if (item.dataset.unread === 'true') {
+            item.dataset.unread = 'false';
+            render();
+          }
+        }
+      });
+
+      toastUndo.addEventListener('click', function () {
+        if (!lastArchived) return;
+        var a = lastArchived;
+        if (a.next && a.next.parentElement === a.list) {
+          a.list.insertBefore(a.item, a.next);
+        } else {
+          a.list.appendChild(a.item);
+        }
+        hideToast();
+        render();
+      });
+
+      markAll.addEventListener('click', function () {
+        allItems().forEach(function (item) {
+          item.dataset.unread = 'false';
+        });
+        lastArchived = null;
+        render();
+        showToast('All notifications marked as read', false);
+      });
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

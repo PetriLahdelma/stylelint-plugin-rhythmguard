@@ -1,0 +1,452 @@
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-3);
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Page */
+
+.notifications {
+  max-width: 45rem;
+  margin: 0 auto;
+  /* Bottom padding leaves room for the toast below the last row. */
+  padding: var(--space-6) var(--space-4) calc(var(--space-7) + var(--space-5));
+}
+
+.notifications [hidden],
+.toast[hidden] {
+  display: none;
+}
+
+.notifications :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.notifications__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.notifications__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.notifications__heading h1 {
+  margin: 0;
+  font-size: var(--text-6);
+  line-height: 1.2;
+}
+
+.notifications__count {
+  box-sizing: border-box;
+  min-width: var(--space-4);
+  padding: 0 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--space-4);
+  text-align: center;
+}
+
+.notifications .button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.notifications .button--quiet:hover {
+  background: var(--color-surface-muted);
+}
+
+.notifications .button:disabled {
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+/* Filter tabs */
+
+.filters {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: inset 0 -1px var(--color-border);
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filters__tab {
+  flex: none;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-2);
+  cursor: pointer;
+  transition: color 120ms, border-color 120ms;
+}
+
+.filters__tab:hover {
+  border-bottom-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.filters__tab[aria-selected="true"] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.notifications .filters__tab:focus-visible {
+  border-radius: var(--radius-1);
+  outline-offset: -2px;
+}
+
+/* Day groups */
+
+.day {
+  margin-top: var(--space-4);
+}
+
+.day__title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  font-weight: 600;
+}
+
+.day__list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+/* Notification row */
+
+.notice {
+  --row: var(--color-surface);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 8px var(--space-5) minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--row);
+  transition: background-color 120ms;
+}
+
+/* Only between visible rows, so filtered lists don't end on a stray line. */
+.notice:not([hidden]) ~ .notice {
+  border-top: 1px solid var(--color-border);
+}
+
+.notice:hover {
+  --row: color-mix(in srgb, var(--color-surface-muted) 45%, var(--color-surface));
+}
+
+.notice.is-unread {
+  --row: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
+}
+
+.notice.is-unread:hover {
+  --row: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+}
+
+.notice__marker {
+  display: none;
+  grid-column: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.is-unread .notice__marker {
+  display: block;
+}
+
+.notice__avatar {
+  position: relative;
+  display: grid;
+  grid-column: 2;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  font-size: var(--text-2);
+  font-weight: 600;
+}
+
+/* The ring takes the row colour so the dot reads as cut out of the avatar. */
+.notice__status {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--row);
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+  transition: border-color 120ms;
+}
+
+.notice__status--success { background: var(--color-success); }
+.notice__status--warning { background: var(--color-warning); }
+.notice__status--danger { background: var(--color-danger); }
+
+.notice__body {
+  grid-column: 3;
+  overflow-wrap: anywhere;
+}
+
+.notice__title,
+.notice__detail {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.notice__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Makes the whole row the link's target. */
+.notice__link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.notifications .notice__link:focus-visible {
+  outline: none;
+}
+
+.notice__link:focus-visible::after {
+  border-radius: var(--radius-2);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+.notice__detail {
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+}
+
+.notice__time {
+  grid-column: 4;
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.is-unread .notice__title {
+  font-weight: 600;
+}
+
+.is-unread .notice__detail {
+  color: var(--color-text);
+}
+
+.is-unread .notice__time {
+  color: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.notice__archive {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-column: 5;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-1);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 120ms, color 120ms;
+}
+
+.notice__archive:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.notifications .notice__archive:focus-visible {
+  outline-offset: -2px;
+}
+
+.notice__archive svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Empty state */
+
+.empty {
+  margin-top: var(--space-4);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+.empty__title {
+  margin: 0;
+  font-size: var(--text-4);
+  line-height: 1.3;
+}
+
+.empty__text {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+.empty .button {
+  margin-top: var(--space-4);
+}
+
+/* Toast */
+
+.toast-region {
+  position: fixed;
+  right: var(--space-3);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  left: var(--space-3);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 30rem;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border-radius: var(--radius-2);
+  background: var(--color-text);
+  box-shadow: var(--shadow-2);
+  color: var(--color-surface);
+  font-size: var(--text-2);
+  pointer-events: auto;
+  animation: toast-in 180ms ease-out;
+}
+
+.toast__message {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.toast__undo {
+  flex: none;
+  min-height: var(--space-5);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-1);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.toast__undo:hover {
+  background: rgb(255 253 248 / 14%);
+}
+
+.toast__undo:focus-visible {
+  outline: 2px solid var(--color-surface);
+  outline-offset: -2px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+/* Small screens and touch */
+
+@media (max-width: 35rem) {
+  .notifications {
+    padding-top: var(--space-4);
+    padding-right: var(--space-3);
+    padding-left: var(--space-3);
+  }
+
+  /* The time moves under the text so titles keep their width. */
+  .notice__marker,
+  .notice__avatar,
+  .notice__archive {
+    grid-row: 1 / span 2;
+  }
+
+  .notice__body {
+    grid-row: 1;
+  }
+
+  .notice__time {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+@media (pointer: coarse) {
+  .filters__tab,
+  .toast__undo {
+    min-height: 44px;
+  }
+
+  .notice__archive {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filters__tab,
+  .notice,
+  .notice__status,
+  .notice__archive {
+    transition: none;
+  }
+
+  .toast {
+    animation: none;
+  }
+}

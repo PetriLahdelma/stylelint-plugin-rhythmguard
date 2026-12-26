@@ -1,0 +1,450 @@
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-3);
+  line-height: 1.5;
+}
+
+/* Shared focus ring for every interactive element on this page */
+.billing a:focus-visible,
+.billing button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-1);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Layout */
+
+.billing {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-7);
+}
+
+.billing__header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.billing__header h1 {
+  margin: 0;
+  font-size: var(--text-6);
+}
+
+.billing__intro,
+.billing__muted {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.billing__eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.billing__section {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.billing__section:hover {
+  border-color: #cfc5b2;
+  box-shadow: var(--shadow-2);
+}
+
+.billing .card__title {
+  margin: 0;
+}
+
+.link {
+  color: var(--color-accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+}
+
+/* Current plan */
+
+.plan__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.plan__head .card__title {
+  font-size: var(--text-6);
+}
+
+.usage {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.usage__label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-2);
+}
+
+.usage__count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.meter {
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+}
+
+.meter__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-strong));
+  transition: width 400ms ease;
+}
+
+/* Buttons (page-specific overrides) */
+
+.billing .button {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  white-space: nowrap;
+}
+
+/* button.css's .button:hover would turn quiet buttons solid green; keep them quiet */
+.billing .button--quiet:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-muted);
+  color: var(--color-accent-strong);
+}
+
+.billing .button--quiet:active {
+  background: var(--color-border);
+}
+
+.button--danger {
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
+  cursor: pointer;
+}
+
+.button--danger:hover {
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+}
+
+.button--danger:active {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* Payment method */
+
+.payment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+.payment__details {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.payment__brand {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 34px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  background: var(--color-surface-muted);
+  color: #1a3c8c;
+  font-size: var(--text-1);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.payment__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  font-size: var(--text-1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+/* Invoices */
+
+.invoices__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.invoices {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.invoices th,
+.invoices td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.invoices th {
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.invoices tbody tr {
+  transition: background-color 120ms ease;
+}
+
+.invoices tbody tr:hover {
+  background: var(--color-surface-muted);
+}
+
+.invoices tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.invoices td:first-child,
+.invoices th:first-child {
+  padding-left: var(--space-2);
+}
+
+.invoices td:last-child,
+.invoices th:last-child {
+  padding-right: var(--space-2);
+}
+
+.invoices__num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Breathing room between the amount and the status column */
+.invoices td:nth-child(4),
+.invoices th:nth-child(4) {
+  padding-left: var(--space-5);
+}
+
+/* Status pills */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-1);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+.pill--paid {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.pill--pending {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.pill--overdue {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* Danger zone */
+
+.danger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border: 1px dashed var(--color-danger);
+  border-radius: var(--radius-2);
+  background: var(--color-danger-soft);
+}
+
+.danger__text {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 36rem;
+}
+
+.danger__title {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--text-4);
+}
+
+/* Phones */
+
+@media (max-width: 40rem) {
+  .billing {
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-3) var(--space-6);
+  }
+
+  .billing__section {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .plan__head .card__title {
+    font-size: var(--text-5);
+  }
+
+  .plan__head .button,
+  .payment .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .payment {
+    display: grid;
+  }
+
+  .payment__details {
+    align-items: flex-start;
+  }
+
+  .danger {
+    display: grid;
+    padding: var(--space-4);
+  }
+
+  .danger .button {
+    justify-self: stretch;
+    justify-content: center;
+  }
+
+  /* Turn each invoice row into a stacked card */
+  .invoices thead {
+    display: none;
+  }
+
+  .invoices,
+  .invoices tbody {
+    display: block;
+  }
+
+  .invoices tr {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .invoices tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .invoices td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 2px 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .invoices td[data-label]::before {
+    content: attr(data-label);
+    color: var(--color-text-muted);
+    font-size: var(--text-1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  /* Stacked rows: the card-like row already provides the inset */
+  .invoices td:first-child,
+  .invoices td:nth-child(4),
+  .invoices td:last-child {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .billing *,
+  .billing *::before {
+    transition: none !important;
+  }
+}

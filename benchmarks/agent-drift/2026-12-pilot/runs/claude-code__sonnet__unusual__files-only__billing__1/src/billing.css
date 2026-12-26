@@ -1,0 +1,412 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-3);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-6);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.billing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.billing__header {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.billing__back {
+  font-size: var(--text-2);
+  text-decoration: none;
+}
+
+.billing__back:hover {
+  text-decoration: underline;
+}
+
+.billing__intro,
+.muted {
+  color: var(--color-text-muted);
+}
+
+.muted {
+  font-size: var(--text-2);
+}
+
+/* Buttons: additions to components/button.css for this page */
+
+.button {
+  justify-content: center;
+  font-family: inherit;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--color-on-accent);
+}
+
+.button--quiet:hover {
+  border-color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* Current plan */
+
+.plan__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.plan__head .card__title {
+  margin-bottom: var(--space-1);
+}
+
+.plan__price strong {
+  font-size: var(--text-6);
+  font-variant-numeric: tabular-nums;
+}
+
+.usage {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.usage__label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.usage__track {
+  height: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+}
+
+.usage__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+/* Payment method */
+
+.payment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+}
+
+.payment__brand {
+  flex: none;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  font-size: var(--text-1);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.payment__details {
+  flex: 1;
+  min-width: 0;
+}
+
+.payment__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-weight: 600;
+}
+
+/* Badge and status pills */
+
+.badge,
+.pill {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  font-size: var(--text-1);
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge {
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-1);
+  color: var(--color-accent);
+}
+
+.pill {
+  border-radius: var(--radius-full);
+}
+
+/* Status text is darkened slightly so it stays readable on the soft fills. */
+.pill--paid {
+  background: var(--color-success-soft);
+  color: color-mix(in srgb, var(--color-success) 80%, var(--color-text));
+}
+
+.pill--due {
+  background: var(--color-warning-soft);
+  color: color-mix(in srgb, var(--color-warning) 80%, var(--color-text));
+}
+
+.pill--refunded {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* Invoices */
+
+.invoices {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.invoices th,
+.invoices td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.invoices th {
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.invoices tr > :first-child {
+  padding-left: 0;
+}
+
+.invoices tr > :last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.invoices .invoices__amount {
+  text-align: right;
+}
+
+.invoices tbody tr:hover,
+.invoices tbody tr:focus-within {
+  background: var(--color-surface-muted);
+}
+
+.invoices__action a {
+  display: inline-block;
+  padding: var(--space-1);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Danger zone */
+
+.danger {
+  border-color: var(--color-danger);
+}
+
+.danger .card__title {
+  color: var(--color-danger);
+}
+
+.danger__confirm {
+  margin-top: var(--space-3);
+}
+
+.danger__toggle {
+  list-style: none;
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.danger__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.danger__toggle.button:hover {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.danger__panel {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-2);
+  background: var(--color-danger-soft);
+}
+
+.danger__button,
+.danger__button:hover {
+  background: var(--color-danger);
+}
+
+.danger__button:hover {
+  background: color-mix(in srgb, var(--color-danger) 80%, var(--color-text));
+}
+
+.danger :focus-visible {
+  outline-color: var(--color-danger);
+}
+
+/* Phone */
+
+@media (max-width: 36rem) {
+  .billing {
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .card {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .button {
+    min-height: 44px;
+  }
+
+  .card > .button,
+  .danger__toggle,
+  .danger__panel .button {
+    width: 100%;
+  }
+
+  .payment {
+    flex-wrap: wrap;
+  }
+
+  .payment .button {
+    width: 100%;
+  }
+
+  .invoices,
+  .invoices tbody {
+    display: block;
+  }
+
+  .invoices thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .invoices tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "id amount"
+      "date status"
+      "action action";
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .invoices td {
+    padding: 0;
+    border: 0;
+  }
+
+  .invoices__id {
+    grid-area: id;
+    font-weight: 600;
+  }
+
+  .invoices__date {
+    grid-area: date;
+    color: var(--color-text-muted);
+  }
+
+  .invoices tr:hover .invoices__date,
+  .invoices tr:focus-within .invoices__date {
+    color: var(--color-text);
+  }
+
+  .invoices__amount {
+    grid-area: amount;
+  }
+
+  .invoices__status {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .invoices tr > .invoices__action {
+    grid-area: action;
+    text-align: left;
+  }
+
+  .invoices__action a {
+    padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  }
+}

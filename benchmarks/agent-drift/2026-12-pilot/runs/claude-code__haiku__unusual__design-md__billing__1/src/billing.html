@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/card.css">
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+  <main class="billing">
+    <header class="billing__header">
+      <h1>Billing</h1>
+      <p class="billing__intro">Manage your plan, payment methods and invoices.</p>
+    </header>
+
+    <!-- Current plan -->
+    <section class="card" aria-labelledby="plan-title">
+      <div class="plan__head">
+        <div>
+          <p class="plan__eyebrow">Current plan</p>
+          <h2 id="plan-title" class="card__title">Growth</h2>
+        </div>
+        <p class="plan__price">
+          <span class="plan__amount">$49</span> / month
+        </p>
+      </div>
+
+      <div class="meter">
+        <div class="meter__label">
+          <span id="usage-label">Invoices issued</span>
+          <span>812 of 1,000</span>
+        </div>
+        <div
+          class="meter__track"
+          role="meter"
+          aria-labelledby="usage-label"
+          aria-valuemin="0"
+          aria-valuemax="1000"
+          aria-valuenow="812"
+          aria-valuetext="812 of 1,000 used"
+        >
+          <div class="meter__fill" style="width: 81.2%"></div>
+        </div>
+        <p class="meter__note">188 left this period. Renews 1 January 2027.</p>
+      </div>
+
+      <div class="plan__actions">
+        <a class="button" href="#">Change plan</a>
+      </div>
+    </section>
+
+    <!-- Payment methods -->
+    <section class="card" aria-labelledby="payment-title">
+      <div class="billing__section-head">
+        <h2 id="payment-title" class="card__title">Payment methods</h2>
+        <a class="link" href="#">Add card</a>
+      </div>
+
+      <ul class="methods">
+        <li class="method">
+          <div class="method__info">
+            <p class="method__name">
+              Visa ending 4242
+              <span class="badge">Default</span>
+            </p>
+            <p class="method__meta">Expires 08/2028</p>
+          </div>
+          <button class="button button--quiet" type="button">
+            Edit<span class="visually-hidden"> Visa ending 4242</span>
+          </button>
+        </li>
+        <li class="method">
+          <div class="method__info">
+            <p class="method__name">Mastercard ending 1859</p>
+            <p class="method__meta">Expires 03/2027</p>
+          </div>
+          <button class="button button--quiet" type="button">
+            Edit<span class="visually-hidden"> Mastercard ending 1859</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Invoices -->
+    <section class="card" aria-labelledby="invoices-title">
+      <div class="billing__section-head">
+        <h2 id="invoices-title" class="card__title">Invoices</h2>
+        <a class="link" href="#">Download all</a>
+      </div>
+
+      <table class="invoices">
+        <caption class="visually-hidden">Invoices from the last four months</caption>
+        <thead>
+          <tr>
+            <th scope="col">Invoice</th>
+            <th scope="col" class="num">Amount</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="visually-hidden">Receipt</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="invoice__number">INV-0044</span>
+              <span class="invoice__date">25 Dec 2026</span>
+            </td>
+            <td class="num">$49.00</td>
+            <td><span class="pill pill--open">Open</span></td>
+            <td><a class="link" href="#">Pay now<span class="visually-hidden"> for INV-0044</span></a></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="invoice__number">INV-0043</span>
+              <span class="invoice__date">1 Dec 2026</span>
+            </td>
+            <td class="num">$49.00</td>
+            <td><span class="pill pill--paid">Paid</span></td>
+            <td><a class="link" href="#">Receipt<span class="visually-hidden"> for INV-0043</span></a></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="invoice__number">INV-0042</span>
+              <span class="invoice__date">1 Nov 2026</span>
+            </td>
+            <td class="num">$49.00</td>
+            <td><span class="pill pill--overdue">Overdue</span></td>
+            <td><a class="link" href="#">Pay now<span class="visually-hidden"> for INV-0042</span></a></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="invoice__number">INV-0041</span>
+              <span class="invoice__date">1 Oct 2026</span>
+            </td>
+            <td class="num">$49.00</td>
+            <td><span class="pill pill--paid">Paid</span></td>
+            <td><a class="link" href="#">Receipt<span class="visually-hidden"> for INV-0041</span></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Danger zone -->
+    <section class="card danger" aria-labelledby="danger-title">
+      <h2 id="danger-title" class="card__title">Cancel plan</h2>
+      <div class="danger__body">
+        <p class="danger__text">
+          Your plan stays active until 1 January 2027. After that your data is kept for 30 days, then removed.
+        </p>
+        <button class="button button--danger" type="button">Cancel plan</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

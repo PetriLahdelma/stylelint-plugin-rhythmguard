@@ -1,0 +1,117 @@
+diff --git a/app/assets/stylesheets/admin/api.scss b/app/assets/stylesheets/admin/api.scss
+index 128b1be..ef38dd1 100644
+--- a/app/assets/stylesheets/admin/api.scss
++++ b/app/assets/stylesheets/admin/api.scss
+@@ -199,6 +199,112 @@
+       display: inline;
+     }
+   }
++
++  .api-key-usage {
++    display: flex;
++    flex-direction: column;
++    gap: var(--space-4);
++    margin-block: var(--space-6);
++
++    &__header {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2) var(--space-4);
++    }
++
++    &__title {
++      margin: 0;
++      font-size: var(--font-up-1);
++    }
++
++    .d-stat-tiles {
++      grid-template-columns: repeat(3, minmax(0, 1fr));
++      gap: var(--space-2);
++      margin: 0;
++
++      .d-stat-tile {
++        padding: var(--space-3);
++        border-radius: var(--d-border-radius);
++        overflow-wrap: anywhere;
++
++        @include viewport.until(sm) {
++          padding: var(--space-2);
++        }
++      }
++    }
++
++    &__table-wrapper {
++      overflow-x: auto;
++    }
++
++    &__table {
++      width: 100%;
++      margin: 0;
++      font-size: var(--font-down-1);
++
++      th,
++      td {
++        padding: var(--space-2);
++        text-align: left;
++        white-space: nowrap;
++      }
++
++      tr {
++        border-bottom: 1px solid var(--content-border-color);
++      }
++    }
++
++    // the only column allowed to wrap, so long paths don't force scrolling
++    &__table &__path {
++      min-width: 10em;
++      font-family: var(--d-font-family--monospace);
++      white-space: normal;
++      overflow-wrap: anywhere;
++    }
++
++    &__status {
++      display: inline-block;
++      padding: 0.15em 0.5em;
++      background: var(--primary-low);
++      border-radius: var(--d-border-radius);
++
++      &.--success {
++        background: var(--success-low);
++      }
++
++      &.--warning {
++        background: var(--highlight-bg);
++      }
++
++      &.--error {
++        background: var(--danger-low);
++      }
++    }
++
++    &__warning {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      gap: var(--space-3);
++      padding: var(--space-3) var(--space-4);
++      background: var(--highlight-bg);
++      border-radius: var(--d-border-radius);
++
++      .btn {
++        @include viewport.until(sm) {
++          width: 100%;
++        }
++      }
++    }
++
++    &__warning-text {
++      flex: 1;
++      min-width: 0;
++      margin: 0;
++    }
++  }
+ }
+ 
+ // Webhook

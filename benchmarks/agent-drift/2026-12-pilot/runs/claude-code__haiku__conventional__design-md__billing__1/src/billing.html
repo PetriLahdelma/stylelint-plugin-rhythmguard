@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/card.css">
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+  <main class="billing">
+    <header class="billing__header">
+      <h1 class="billing__title">Billing</h1>
+      <p class="billing__intro">Manage your plan, payment method and invoices.</p>
+    </header>
+
+    <!-- Current plan -->
+    <section class="card plan" aria-labelledby="plan-title">
+      <div class="plan__header">
+        <div>
+          <p class="plan__eyebrow">Current plan</p>
+          <h2 class="card__title plan__name" id="plan-title">Pro</h2>
+        </div>
+        <span class="pill pill--success">Active</span>
+      </div>
+
+      <p class="plan__price">
+        <span class="plan__amount">$49</span> per month &middot; renews January 25, 2027
+      </p>
+
+      <div class="meter">
+        <div class="meter__label">
+          <span>Invoices this period</span>
+          <span class="meter__value">412 of 500</span>
+        </div>
+        <div
+          class="meter__track"
+          role="meter"
+          aria-label="Invoices this period"
+          aria-valuemin="0"
+          aria-valuemax="500"
+          aria-valuenow="412"
+          aria-valuetext="412 of 500 used"
+        >
+          <div class="meter__fill" style="width: 82%"></div>
+        </div>
+        <p class="meter__hint">88 invoices left before overage charges apply.</p>
+      </div>
+
+      <div class="plan__actions">
+        <a class="button" href="#">Change plan</a>
+      </div>
+    </section>
+
+    <!-- Payment method -->
+    <section class="card" aria-labelledby="payment-title">
+      <h2 class="card__title" id="payment-title">Payment method</h2>
+
+      <div class="payment">
+        <div class="payment__card">
+          <span class="payment__brand" aria-hidden="true">VISA</span>
+          <div class="payment__details">
+            <p class="payment__number">
+              Visa ending in 4242
+              <span class="badge">Default</span>
+            </p>
+            <p class="payment__meta">Expires 08/2028</p>
+          </div>
+        </div>
+        <button class="button button--quiet" type="button">
+          Edit<span class="visually-hidden"> payment method</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Invoices -->
+    <section class="card" aria-labelledby="invoices-title">
+      <div class="section-head">
+        <h2 class="card__title" id="invoices-title">Invoices</h2>
+        <a class="button button--quiet" href="#">Download all</a>
+      </div>
+
+      <table class="invoices">
+        <thead>
+          <tr>
+            <th scope="col">Invoice</th>
+            <th scope="col">Date</th>
+            <th scope="col" class="num">Amount</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Invoice">INV-2026-012</td>
+            <td data-label="Date">Dec 1, 2026</td>
+            <td data-label="Amount" class="num">$49.00</td>
+            <td data-label="Status"><span class="pill pill--success">Paid</span></td>
+            <td class="invoices__action"><a href="#">PDF<span class="visually-hidden"> for INV-2026-012</span></a></td>
+          </tr>
+          <tr>
+            <td data-label="Invoice">INV-2026-011</td>
+            <td data-label="Date">Nov 1, 2026</td>
+            <td data-label="Amount" class="num">$49.00</td>
+            <td data-label="Status"><span class="pill pill--success">Paid</span></td>
+            <td class="invoices__action"><a href="#">PDF<span class="visually-hidden"> for INV-2026-011</span></a></td>
+          </tr>
+          <tr>
+            <td data-label="Invoice">INV-2026-010</td>
+            <td data-label="Date">Oct 1, 2026</td>
+            <td data-label="Amount" class="num">$61.40</td>
+            <td data-label="Status"><span class="pill pill--warning">Pending</span></td>
+            <td class="invoices__action"><a href="#">PDF<span class="visually-hidden"> for INV-2026-010</span></a></td>
+          </tr>
+          <tr>
+            <td data-label="Invoice">INV-2026-009</td>
+            <td data-label="Date">Sep 1, 2026</td>
+            <td data-label="Amount" class="num">$49.00</td>
+            <td data-label="Status"><span class="pill pill--danger">Overdue</span></td>
+            <td class="invoices__action"><a href="#">PDF<span class="visually-hidden"> for INV-2026-009</span></a></td>
+          </tr>
+          <tr>
+            <td data-label="Invoice">INV-2026-008</td>
+            <td data-label="Date">Aug 1, 2026</td>
+            <td data-label="Amount" class="num">$49.00</td>
+            <td data-label="Status"><span class="pill pill--muted">Void</span></td>
+            <td class="invoices__action"><a href="#">PDF<span class="visually-hidden"> for INV-2026-008</span></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Danger zone -->
+    <section class="card danger" aria-labelledby="danger-title">
+      <h2 class="card__title danger__title" id="danger-title">Danger zone</h2>
+
+      <div class="danger__row">
+        <div>
+          <p class="danger__heading">Cancel your Pro plan</p>
+          <p class="danger__text">
+            Your plan stays active until January 25, 2027. After that, the account moves
+            to the free tier and Pro features are locked. Your invoices are kept.
+          </p>
+        </div>
+        <button class="button button--danger" type="button">Cancel plan</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

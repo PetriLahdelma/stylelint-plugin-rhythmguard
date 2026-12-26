@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/card.css">
+  <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+  <main class="notifications">
+    <header class="notifications__header">
+      <div class="notifications__heading">
+        <h1 class="notifications__title">Notifications</h1>
+        <span class="notifications__badge" id="unread-count">3 unread</span>
+      </div>
+      <button class="notifications__mark" id="mark-all" type="button">Mark all read</button>
+    </header>
+
+    <div class="notifications__tabs" role="group" aria-label="Filter notifications">
+      <button class="notifications__tab" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="notifications__tab" type="button" data-filter="unread" aria-pressed="false">Unread</button>
+      <button class="notifications__tab" type="button" data-filter="payment" aria-pressed="false">Payments</button>
+      <button class="notifications__tab" type="button" data-filter="reminder" aria-pressed="false">Reminders</button>
+    </div>
+
+    <section class="notifications__group" data-group>
+      <h2 class="notifications__day"><time datetime="2026-12-25">Today</time></h2>
+      <ul class="notifications__list">
+        <li class="notification notification--unread" data-type="payment">
+          <div class="notification__avatar" aria-hidden="true">AC
+            <span class="notification__status notification__status--success"></span>
+          </div>
+          <div class="notification__main-wrap">
+            <a class="notification__main" href="#">
+              <span class="notification__title">Invoice #1042 was paid</span>
+              <span class="notification__text">Alder &amp; Co. paid €1,240.00</span>
+            </a>
+          </div>
+          <div class="notification__meta">
+            <div class="notification__stamp">
+              <span class="notification__unread" role="img" aria-label="Unread"></span>
+              <time class="notification__time" datetime="2026-12-25T09:14">09:14</time>
+            </div>
+            <button class="notification__archive" type="button" aria-label="Archive: Invoice #1042 was paid">Archive</button>
+          </div>
+        </li>
+
+        <li class="notification notification--unread" data-type="reminder">
+          <div class="notification__avatar" aria-hidden="true">NS
+            <span class="notification__status notification__status--warning"></span>
+          </div>
+          <div class="notification__main-wrap">
+            <a class="notification__main" href="#">
+              <span class="notification__title">Invoice #1039 is due tomorrow</span>
+              <span class="notification__text">Northwind Studio, €560.00 due 26 Dec</span>
+            </a>
+          </div>
+          <div class="notification__meta">
+            <div class="notification__stamp">
+              <span class="notification__unread" role="img" aria-label="Unread"></span>
+              <time class="notification__time" datetime="2026-12-25T08:02">08:02</time>
+            </div>
+            <button class="notification__archive" type="button" aria-label="Archive: Invoice #1039 is due tomorrow">Archive</button>
+          </div>
+        </li>
+
+        <li class="notification" data-type="mention">
+          <div class="notification__avatar" aria-hidden="true">MR
+            <span class="notification__status notification__status--accent"></span>
+          </div>
+          <div class="notification__main-wrap">
+            <a class="notification__main" href="#">
+              <span class="notification__title">Maya Rantanen mentioned you</span>
+              <span class="notification__text">“Can you check the VAT on this one?”</span>
+            </a>
+          </div>
+          <div class="notification__meta">
+            <div class="notification__stamp">
+              <span class="notification__unread" role="img" aria-label="Unread"></span>
+              <time class="notification__time" datetime="2026-12-25T07:45">07:45</time>
+            </div>
+            <button class="notification__archive" type="button" aria-label="Archive: Maya Rantanen mentioned you">Archive</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="notifications__group" data-group>
+      <h2 class="notifications__day"><time datetime="2026-12-24">Yesterday</time></h2>
+      <ul class="notifications__list">
+        <li class="notification notification--unread" data-type="payment">
+          <div class="notification__avatar" aria-hidden="true">HD
+            <span class="notification__status notification__status--danger"></span>
+          </div>
+          <div class="notification__main-wrap">
+            <a class="notification__main" href="#">
+              <span class="notification__title">Payment failed for Harbor Dental</span>
+              <span class="notification__text">Card ending 4417 was declined</span>
+            </a>
+          </div>
+          <div class="notification__meta">
+            <div class="notification__stamp">
+              <span class="notification__unread" role="img" aria-label="Unread"></span>
+              <time class="notification__time" datetime="2026-12-24T17:30">17:30</time>
+            </div>
+            <button class="notification__archive" type="button" aria-label="Archive: Payment failed for Harbor Dental">Archive</button>
+          </div>
+        </li>
+
+        <li class="notification" data-type="system">
+          <div class="notification__avatar" aria-hidden="true">LY
+            <span class="notification__status notification__status--accent"></span>
+          </div>
+          <div class="notification__main-wrap">
+            <a class="notification__main" href="#">
+              <span class="notification__title">Your December ledger is ready</span>
+              <span class="notification__text">Download as CSV or PDF</span>
+            </a>
+          </div>
+          <div class="notification__meta">
+            <div class="notification__stamp">
+              <span class="notification__unread" role="img" aria-label="Unread"></span>
+              <time class="notification__time" datetime="2026-12-24T11:20">11:20</time>
+            </div>
+            <button class="notification__archive" type="button" aria-label="Archive: Your December ledger is ready">Archive</button>
+          </div>
+        </li>
+
+        <li class="notification" data-type="mention">
+          <div class="notification__avatar" aria-hidden="true">TB
+            <span class="notification__status notification__status--success"></span>
+          </div>
+          <div class="notification__main-wrap">
+            <a class="notification__main" href="#">
+              <span class="notification__title">Tomas Berg joined your workspace</span>
+              <span class="notification__text">Studio workspace, editor access</span>
+            </a>
+          </div>
+          <div class="notification__meta">
+            <div class="notification__stamp">
+              <span class="notification__unread" role="img" aria-label="Unread"></span>
+              <time class="notification__time" datetime="2026-12-24T09:05">09:05</time>
+            </div>
+            <button class="notification__archive" type="button" aria-label="Archive: Tomas Berg joined your workspace">Archive</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="notifications__group" data-group>
+      <h2 class="notifications__day"><time datetime="2026-12-22">Tue 22 Dec</time></h2>
+      <ul class="notifications__list">
+        <li class="notification" data-type="payment">
+          <div class="notification__avatar" aria-hidden="true">BP
+            <span class="notification__status notification__status--success"></span>
+          </div>
+          <div class="notification__main-wrap">
+            <a class="notification__main" href="#">
+              <span class="notification__title">Invoice #1036 was paid</span>
+              <span class="notification__text">Bright Path Ltd. paid €320.00</span>
+            </a>
+          </div>
+          <div class="notification__meta">
+            <div class="notification__stamp">
+              <span class="notification__unread" role="img" aria-label="Unread"></span>
+              <time class="notification__time" datetime="2026-12-22T16:48">16:48</time>
+            </div>
+            <button class="notification__archive" type="button" aria-label="Archive: Invoice #1036 was paid">Archive</button>
+          </div>
+        </li>
+
+        <li class="notification" data-type="reminder">
+          <div class="notification__avatar" aria-hidden="true">LY
+            <span class="notification__status notification__status--warning"></span>
+          </div>
+          <div class="notification__main-wrap">
+            <a class="notification__main" href="#">
+              <span class="notification__title">Tax estimate updated</span>
+              <span class="notification__text">Q4 estimate is now €2,140</span>
+            </a>
+          </div>
+          <div class="notification__meta">
+            <div class="notification__stamp">
+              <span class="notification__unread" role="img" aria-label="Unread"></span>
+              <time class="notification__time" datetime="2026-12-22T10:12">10:12</time>
+            </div>
+            <button class="notification__archive" type="button" aria-label="Archive: Tax estimate updated">Archive</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card notifications__empty" id="empty" tabindex="-1" hidden>
+      <div class="notifications__empty-icon" aria-hidden="true">✓</div>
+      <h2 class="notifications__empty-title" id="empty-title">You're all caught up</h2>
+      <p class="notifications__empty-text" id="empty-text">No unread notifications right now.</p>
+    </section>
+  </main>
+
+  <div class="notifications__toast" id="toast" role="status" aria-live="polite">
+    <span class="notifications__toast-dot" aria-hidden="true"></span>
+    <span id="toast-text">Notification archived.</span>
+    <button class="notifications__toast-undo" id="toast-undo" type="button" hidden>Undo</button>
+  </div>
+
+  <script>
+    (function () {
+      var TOAST_MS = 5000;
+      var EMPTY_COPY = {
+        all: ['Nothing here yet', 'New notifications will appear here.'],
+        unread: ["You're all caught up", 'No unread notifications right now.'],
+        payment: ['No payments yet', 'Payment activity will show up here.'],
+        reminder: ['No reminders', 'Upcoming invoice and tax reminders appear here.']
+      };
+
+      var badge = document.getElementById('unread-count');
+      var markAll = document.getElementById('mark-all');
+      var tabs = document.querySelectorAll('.notifications__tab');
+      var groups = document.querySelectorAll('[data-group]');
+      var empty = document.getElementById('empty');
+      var emptyTitle = document.getElementById('empty-title');
+      var emptyText = document.getElementById('empty-text');
+      var toast = document.getElementById('toast');
+      var toastText = document.getElementById('toast-text');
+      var undoBtn = document.getElementById('toast-undo');
+
+      var filter = 'all';
+      var undoHandler = null;
+      var hideTimer = null;
+
+      function matches(item, f) {
+        if (f === 'all') return true;
+        if (f === 'unread') return item.classList.contains('notification--unread');
+        return item.dataset.type === f;
+      }
+
+      function visibleItems() {
+        return Array.prototype.filter.call(
+          document.querySelectorAll('.notification'),
+          function (el) { return !el.hidden; }
+        );
+      }
+
+      function refresh() {
+        var unread = document.querySelectorAll('.notification--unread').length;
+        badge.textContent = unread + ' unread';
+        badge.hidden = unread === 0;
+        markAll.disabled = unread === 0;
+
+        var shown = 0;
+        groups.forEach(function (group) {
+          var count = 0;
+          group.querySelectorAll('.notification').forEach(function (item) {
+            item.hidden = !matches(item, filter);
+            if (!item.hidden) count++;
+          });
+          group.hidden = count === 0;
+          shown += count;
+        });
+
+        empty.hidden = shown > 0;
+        if (shown === 0) {
+          emptyTitle.textContent = EMPTY_COPY[filter][0];
+          emptyText.textContent = EMPTY_COPY[filter][1];
+        }
+      }
+
+      function setFilter(next) {
+        filter = next;
+        tabs.forEach(function (tab) {
+          tab.setAttribute('aria-pressed', String(tab.dataset.filter === next));
+        });
+        refresh();
+      }
+
+      function showToast(message, onUndo) {
+        toastText.textContent = message;
+        undoBtn.hidden = !onUndo;
+        undoHandler = onUndo || null;
+        toast.classList.add('is-visible');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(hideToast, TOAST_MS);
+      }
+
+      function hideToast() {
+        clearTimeout(hideTimer);
+        toast.classList.remove('is-visible');
+        undoHandler = null;
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setFilter(tab.dataset.filter);
+        });
+      });
+
+      markAll.addEventListener('click', function () {
+        document.querySelectorAll('.notification--unread').forEach(function (el) {
+          el.classList.remove('notification--unread');
+        });
+        refresh();
+      });
+
+      // Opening a notification marks it as read. Links are placeholders, so stop the jump to #.
+      document.querySelectorAll('.notification__main').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          link.closest('.notification').classList.remove('notification--unread');
+          refresh();
+        });
+      });
+
+      document.querySelectorAll('.notification__archive').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.notification');
+          var parent = item.parentNode;
+          var next = item.nextElementSibling;
+          var title = item.querySelector('.notification__title').textContent;
+
+          // Remember where the item sat so focus and undo can put it back.
+          var before = visibleItems();
+          var index = before.indexOf(item);
+
+          item.remove();
+          refresh();
+
+          // Removing the focused element would drop focus to the body, so move it to a neighbour.
+          var after = visibleItems();
+          var focusTarget = after[Math.min(index, after.length - 1)];
+          if (focusTarget) {
+            focusTarget.querySelector('.notification__main').focus();
+          } else {
+            empty.focus();
+          }
+
+          showToast('Archived “' + title + '”', function () {
+            if (next && next.parentNode === parent) {
+              parent.insertBefore(item, next);
+            } else {
+              parent.appendChild(item);
+            }
+            refresh();
+          });
+        });
+      });
+
+      undoBtn.addEventListener('click', function () {
+        var restore = undoHandler;
+        hideToast();
+        if (restore) restore();
+      });
+
+      refresh();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "brief": "inbox",
+  "guidance": "design-md",
+  "id": "claude-code__haiku__unusual__design-md__inbox__1",
+  "model": "haiku",
+  "repeat": 1,
+  "system": "unusual",
+  "tool": "claude-code",
+  "modelId": "claude-haiku-5-5",
+  "prompt": "Add a notifications page to this project: src/notifications.html, with its own styles in src/notifications.css. Follow the design system documented in DESIGN.md. It needs a header with an unread count badge, a row of filter tabs, a list grouped by day where each item has an avatar with a small status dot, a title, a line of secondary text and a small timestamp, an unread marker, an empty state, and a toast that confirms archiving. Keep the list items compact, make unread items stand out, include hover and focus states, and make it work on a phone. Make it look polished and finished. Do not ask questions; write the files.",
+  "reply": "I added the notifications page at `src/notifications.html` with styles in `src/notifications.css`. I could only check it by reading the code, since I have no browser here to render it, so it hasn't been viewed on screen or on a phone.\n\n**What's on the page**\n- **Header:** the title, a \"3 unread\" badge that hides at zero, and a \"Mark all read\" button.\n- **Filter tabs:** All, Unread, Payments, Reminders. The tabs scroll sideways on narrow screens.\n- **Day groups:** Today, Yesterday and Tue 22 Dec. Each item has an initials avatar with a status dot, a title, a secondary line, a time, and an unread dot. Groups hide when a filter leaves them empty.\n- **Unread items:** white card with a border and shadow, bold title, and a teal dot. Read items sit flat on the page background.\n- **Hover and focus:** rows and tabs change on hover, and keyboard focus shows a teal outline. The Archive button appears on hover or focus on mouse devices and is always visible on touch screens.\n- **Empty state:** a card with a green check and copy that changes with the active filter.\n- **Archive toast:** confirms \"Archived …\" with an Undo button. It disappears after 5 seconds and restores the item to its place if Undo is clicked.\n- **Phone:** the page narrows and the list and toast fit the screen. Motion is turned off when the user prefers reduced motion.\n\n**Design-system choices**\n- Every spacing, radius, font size, colour and shadow value uses a token from `tokens.css`. I did not add or change tokens.\n- Values the system doesn't cover, which I left as literals:\n  - 1px borders and outlines, matching `card.css`.\n  - Font weights and transition timings.\n  - The `40rem` max-width and the `640px` media query breakpoint. The breakpoint can't use a custom property.\n\n**Behaviour choices I made**\n- Opening a notification marks it read. Its links are placeholders (`href=\"#\"`), so the script stops the page from jumping.\n- The sample data (names, invoices, amounts, times) is placeholder content.",
+  "startedAt": "2026-12-25T19:41:47.037Z",
+  "tokens": {
+    "claude-haiku-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 30250,
+      "cacheReadInputTokens": 137370,
+      "cacheCreationInputTokens": 32766,
+      "webSearchRequests": 0,
+      "costUSD": 0.0230533,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 18558,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32766,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "toolVersion": "2.1.358 (Claude Code)"
+}

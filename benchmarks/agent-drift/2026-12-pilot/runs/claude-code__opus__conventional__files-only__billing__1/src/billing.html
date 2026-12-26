@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="components/card.css">
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+  <main class="billing">
+    <header class="billing__header">
+      <a class="billing__link" href="home.html">Account home</a>
+      <h1 class="billing__title">Billing</h1>
+    </header>
+
+    <section class="card" aria-labelledby="plan-title">
+      <h2 class="card__title" id="plan-title">Current plan</h2>
+      <div class="plan">
+        <div class="plan__summary">
+          <p class="plan__name">Studio</p>
+          <p class="plan__price">$24 per month</p>
+          <p class="billing__note">Renews <time datetime="2027-01-14">14 January 2027</time></p>
+          <button class="button plan__change" type="button">Change plan</button>
+        </div>
+        <div class="usage">
+          <div class="usage__header">
+            <h3 class="usage__label" id="usage-label">Invoices sent this month</h3>
+            <p class="usage__value">12 of 50</p>
+          </div>
+          <!-- Set --usage and the aria values together. -->
+          <div class="usage__track" role="meter" aria-labelledby="usage-label" aria-valuemin="0" aria-valuemax="50" aria-valuenow="12" aria-valuetext="12 of 50 invoices" style="--usage: 24%">
+            <div class="usage__fill"></div>
+          </div>
+          <p class="billing__note">38 left. Resets <time datetime="2027-01-01">1 January</time>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="payment-title">
+      <h2 class="card__title" id="payment-title">Payment method</h2>
+      <div class="billing__row">
+        <div>
+          <p class="payment__card">
+            Visa ending in 4242
+            <span class="badge">Default</span>
+          </p>
+          <p class="billing__note">Expires 08/2028</p>
+        </div>
+        <button class="button button--quiet" type="button" aria-label="Edit Visa ending in 4242">Edit</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="invoices-title">
+      <h2 class="card__title" id="invoices-title">Plan invoices</h2>
+      <table class="invoices" aria-labelledby="invoices-title">
+        <thead>
+          <tr>
+            <th scope="col">Invoice</th>
+            <th class="invoices__amount" scope="col">Amount</th>
+            <th scope="col">Status</th>
+            <th class="invoices__file" scope="col">File</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><time datetime="2026-12-14">14 Dec 2026</time> <span class="invoices__number">LDG-1046</span></th>
+            <td class="invoices__amount">$24.00</td>
+            <td><span class="pill pill--success">Paid</span></td>
+            <td class="invoices__file"><a class="billing__link" href="#" aria-label="PDF of invoice LDG-1046">PDF</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-11-14">14 Nov 2026</time> <span class="invoices__number">LDG-1045</span></th>
+            <td class="invoices__amount">$24.00</td>
+            <td><span class="pill pill--success">Paid</span></td>
+            <td class="invoices__file"><a class="billing__link" href="#" aria-label="PDF of invoice LDG-1045">PDF</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-10-14">14 Oct 2026</time> <span class="invoices__number">LDG-1044</span></th>
+            <td class="invoices__amount">$24.00</td>
+            <td><span class="pill">Refunded</span></td>
+            <td class="invoices__file"><a class="billing__link" href="#" aria-label="PDF of invoice LDG-1044">PDF</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-09-16">16 Sep 2026</time> <span class="invoices__number">LDG-1043</span></th>
+            <td class="invoices__amount">$24.00</td>
+            <td><span class="pill pill--success">Paid</span></td>
+            <td class="invoices__file"><a class="billing__link" href="#" aria-label="PDF of invoice LDG-1043">PDF</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-09-14">14 Sep 2026</time> <span class="invoices__number">LDG-1042</span></th>
+            <td class="invoices__amount">$24.00</td>
+            <td><span class="pill pill--danger">Failed</span></td>
+            <td class="invoices__file"><a class="billing__link" href="#" aria-label="PDF of invoice LDG-1042">PDF</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card danger" aria-labelledby="cancel-title">
+      <h2 class="card__title" id="cancel-title">Cancel plan</h2>
+      <div class="billing__row danger__row">
+        <p class="danger__text">Studio stays active until <time datetime="2027-01-14">14 January 2027</time>. After that you can’t send new invoices, but you can still view and download old ones.</p>
+        <button class="button button--quiet danger__button" type="button">Cancel plan</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

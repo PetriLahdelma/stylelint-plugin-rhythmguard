@@ -1,0 +1,186 @@
+diff --git a/app/assets/stylesheets/common/base/search.scss b/app/assets/stylesheets/common/base/search.scss
+index 0f95f1d..cc9f4c9 100644
+--- a/app/assets/stylesheets/common/base/search.scss
++++ b/app/assets/stylesheets/common/base/search.scss
+@@ -331,6 +331,181 @@
+   }
+ }
+ 
++.saved-searches {
++  display: flex;
++  flex-direction: column;
++  gap: var(--space-3);
++  margin-block: var(--space-4);
++  padding: var(--space-4);
++  border: 1px solid var(--content-border-color);
++  border-radius: var(--d-border-radius);
++  background: var(--secondary);
++
++  @include viewport.until(sm) {
++    border-inline: none;
++    border-radius: 0;
++    padding-inline: var(--space-4);
++  }
++
++  &__header {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++  }
++
++  &__title {
++    margin: 0;
++    font-size: var(--font-up-1);
++    font-weight: var(--token-font-weight-semibold);
++    color: var(--primary-high);
++  }
++
++  &__clear {
++    padding: var(--space-1) var(--space-2);
++    border: 0;
++    background: none;
++    font-size: var(--font-down-1);
++    color: var(--primary-medium);
++    cursor: pointer;
++
++    &:hover {
++      color: var(--primary-high);
++      text-decoration: underline;
++    }
++
++    @include viewport.until(sm) {
++      min-height: 44px;
++      padding-inline: var(--space-3);
++    }
++  }
++
++  &__chips {
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-2);
++  }
++
++  &__chip {
++    display: inline-flex;
++    align-items: center;
++    gap: var(--space-1);
++    max-width: 100%;
++    padding: var(--space-half) var(--space-1) var(--space-half) var(--space-2);
++    border: 1px solid var(--content-border-color);
++    border-radius: 999px;
++    background: var(--primary-very-low);
++    font-size: var(--font-down-1);
++    color: var(--primary-high);
++
++    @include viewport.until(sm) {
++      min-height: 44px;
++      padding-inline-start: var(--space-3);
++    }
++  }
++
++  &__chip-label {
++    min-width: 0;
++    @include ellipsis;
++  }
++
++  &__chip-remove {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    flex: 0 0 auto;
++    padding: var(--space-half);
++    border: 0;
++    border-radius: 50%;
++    background: none;
++    color: var(--primary-medium);
++    cursor: pointer;
++
++    &:hover {
++      color: var(--danger);
++    }
++
++    @include viewport.until(sm) {
++      min-width: 32px;
++      min-height: 32px;
++    }
++  }
++
++  &__list {
++    display: flex;
++    flex-direction: column;
++    margin: 0;
++    padding: 0;
++    list-style: none;
++    border-top: 1px solid var(--content-border-color);
++  }
++
++  &__item {
++    display: flex;
++    align-items: center;
++    gap: var(--space-2);
++    padding-block: var(--space-2);
++    border-bottom: 1px solid var(--content-border-color);
++
++    &:last-child {
++      border-bottom: 0;
++    }
++  }
++
++  &__icon {
++    flex: 0 0 auto;
++    font-size: var(--font-down-1);
++    color: var(--primary-medium);
++  }
++
++  &__query {
++    flex: 1 1 auto;
++    min-width: 0;
++    font-size: var(--font-0);
++    color: var(--primary-high);
++    @include ellipsis;
++  }
++
++  &__count {
++    flex: 0 0 auto;
++    font-size: var(--font-down-1);
++    font-variant-numeric: tabular-nums;
++    white-space: nowrap;
++    color: var(--primary-medium);
++  }
++
++  &__delete {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    flex: 0 0 auto;
++    min-width: 32px;
++    min-height: 32px;
++    padding: 0;
++    border: 0;
++    background: none;
++    color: var(--primary-medium);
++    cursor: pointer;
++
++    &:hover {
++      color: var(--danger);
++    }
++
++    @include viewport.until(sm) {
++      min-width: 44px;
++      min-height: 44px;
++    }
++  }
++
++  &__empty {
++    margin: 0;
++    padding-block: var(--space-4);
++    text-align: center;
++    font-size: var(--font-down-1);
++    color: var(--primary-medium);
++  }
++}
++
+ .fps-invalid {
+   margin-top: 1em;
+ }

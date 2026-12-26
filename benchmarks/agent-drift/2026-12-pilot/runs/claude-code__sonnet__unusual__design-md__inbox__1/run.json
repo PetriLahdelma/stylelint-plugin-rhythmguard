@@ -1,0 +1,32 @@
+{
+  "brief": "inbox",
+  "guidance": "design-md",
+  "id": "claude-code__sonnet__unusual__design-md__inbox__1",
+  "model": "sonnet",
+  "repeat": 1,
+  "system": "unusual",
+  "tool": "claude-code",
+  "modelId": "claude-sonnet-5-6",
+  "prompt": "Add a notifications page to this project: src/notifications.html, with its own styles in src/notifications.css. Follow the design system documented in DESIGN.md. It needs a header with an unread count badge, a row of filter tabs, a list grouped by day where each item has an avatar with a small status dot, a title, a line of secondary text and a small timestamp, an unread marker, an empty state, and a toast that confirms archiving. Keep the list items compact, make unread items stand out, include hover and focus states, and make it work on a phone. Make it look polished and finished. Do not ask questions; write the files.",
+  "reply": "I added `src/notifications.html` and `src/notifications.css`. I haven't opened the page in a browser, so the layout, phone view and interactions are untested.\n\n**What's on the page**\n- A header with the unread count and \"Mark all as read\".\n- Filter tabs for All, Unread, Invoices and Payments.\n- Compact rows grouped by day. Unread rows have a lighter background, an accent edge, a dot and a bold title.\n- Avatars with a status dot, which also has a hidden text label for screen readers.\n- An empty state, and an archive toast with Undo.\n- Hover and keyboard focus states. On a phone, the header and tabs wrap, and the archive button is always visible.\n\n**Things to know**\n- **JavaScript:** the README says the project is plain HTML and CSS. Filtering, archiving and the toast needed a short inline script. There's still no build step.\n- **Sample data:** the notifications are made up and written into the HTML. Nothing is saved, so a reload resets them.\n- **Design system:** spacing, radius, font size, colour and shadow use tokens. There are no tokens for line widths, line height, font weight or page width, so those are literal values.\n- **Existing button bug:** in `components/button.css`, hovering a `.button--quiet` gives it dark text on a dark green background. I overrode this on the new page only and left the shared file alone. It's worth fixing there if you use that variant elsewhere.",
+  "startedAt": "2026-12-25T19:50:01.324Z",
+  "tokens": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 10686,
+      "cacheReadInputTokens": 28081,
+      "cacheCreationInputTokens": 12965,
+      "webSearchRequests": 0,
+      "costUSD": 0.16154410000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2432,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 12965,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "toolVersion": "2.1.358 (Claude Code)"
+}
