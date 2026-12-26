@@ -80,7 +80,7 @@ What it does not show:
 
 - There are 4 runs per model and guidance level, one per cell, so the differences between models are not reliable.
 - The project is tiny, tidy and fully tokenised, and each run writes one new page. Large codebases, mixed old and new styles, and long sessions are not tested, and may drift more.
-- It covers one vendor. Codex 0.155.1 was at its usage limit. Cursor 2026.12.10 loaded personal skills and plugins that could not be switched off without signing it out, so it has no counted runs.
+- It covers one vendor. Codex 0.155.1 still loaded the user's personal `AGENTS.md` with every official switch we found, so it has no counted runs. Cursor 2026.12.10 loaded personal skills and plugins that could not be switched off without signing it out, so it has no counted runs.
 - The scorer follows a redefined custom property to its last definition only. In this edition that misses one value, `#eff6ff`, in the Haiku run with 22.
 - Nobody judged how the pages look.
 
@@ -91,3 +91,4 @@ At list prices the 24 runs come to about $4.30, as Claude Code reports it. They 
 - 2026-12-25, before any counted run: one trial run was discarded because it was not isolated. It was started as a subagent of a session that knew about this project, and it had access to that session's instructions and tools. Its output was used only to check the scorer by hand.
 - 2026-12-25, before any counted run: the billing brief asked for a card-brand badge. The trial used Visa's own blue there, which is correct for a brand mark but would count as drift, so the brief now asks for a badge that marks the default card.
 - 2026-12-25, before the counted runs: a check showed that `--safe-mode` still loaded one personal setting, an "advisor" that lets the tested model ask a stronger one. The runs were made with `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1`, which removed it. The variable was added to `tools.json` after the runs, so the documented command now does the same. The prompts, systems and scorer did not change.
+- 2026-12-27: this page first said that Codex had no runs because of its usage limit. The limit has reset, and the isolation test failed instead. Blocking the file with a macOS sandbox kept it out, but then Codex's own sandbox could not start. No Codex run was made.
