@@ -55,6 +55,7 @@ function createBaselineScope(report, scope = {}) {
   return {
     auditedFiles: toKeyFiles(scope.auditedFiles),
     findingKeyFile,
+    ignoreDisables: scope.ignoreDisables === true,
     scanRoot,
     scoped: scope.scoped === true,
     toKeyFile,
@@ -107,6 +108,7 @@ function applyBaselineComparison(report, baselinePath, scopeInput) {
   report.baseline = {
     baselineFindings: baselineFindings.length,
     file: formatPath(resolvedPath),
+    ignoreDisables: recordedIgnoreDisables(baseline),
     // What --fail-on-new-drift counts: every new finding but token debt.
     newDriftCount: newFindings.length - newTokenDebtCount,
     newFindings,
@@ -131,6 +133,17 @@ function readBaselineFile(resolvedPath, baselinePath) {
   }
 }
 
+/**
+ * Whether the baseline was written counting findings under stylelint-disable
+ * comments; null when it does not say (3.24.0 and earlier). The occurrence
+ * index in a key counts only the findings that run saw, so an entry for a
+ * hidden finding can match an identical visible one in a run that does not
+ * count hidden findings.
+ */
+function recordedIgnoreDisables(baseline) {
+  return typeof baseline.ignoreDisables === 'boolean' ? baseline.ignoreDisables : null;
+}
+
 function writeBaseline(report, baselinePath, scopeInput) {
   const resolvedPath = path.resolve(process.cwd(), baselinePath);
   const scope = createBaselineScope(report, scopeInput);
@@ -138,6 +151,7 @@ function writeBaseline(report, baselinePath, scopeInput) {
   const keys = assignFindingKeys(findings, scope.findingKeyFile);
   let records = findings.map((finding) => toBaselineFinding(finding, keys.get(finding), scope.findingKeyFile(finding)));
   let scaleCleanliness = report.scaleCleanliness;
+  let ignoreDisables = scope.ignoreDisables;
 
   // A --staged or --since run saw only the changed files. It replaces the
   // entries for the files it audited and keeps every other entry, so a scoped
@@ -147,6 +161,13 @@ function writeBaseline(report, baselinePath, scopeInput) {
     if (!isContentKeyed(existing)) {
       throw new Error(`Cannot update ${baselinePath} from a --staged or --since run: it was written with formatVersion 1, keyed by line. Run --write-baseline once without --staged or --since to upgrade it.`);
     }
+    // The kept entries were written with the existing setting, so one file
+    // cannot hold both. A baseline that does not record it stays that way.
+    const recorded = recordedIgnoreDisables(existing);
+    if (recorded !== null && recorded !== scope.ignoreDisables) {
+      throw new Error(`Cannot update ${baselinePath} from a --staged or --since run: it was written with ignoreDisables ${onOff(recorded)} and this run has it ${onOff(scope.ignoreDisables)}. Use the same setting, or run --write-baseline once without --staged or --since to change it.`);
+    }
+    ignoreDisables = recorded;
     const kept = normalizeBaselineEntries(existing, scope)
       .filter((entry) => !scope.auditedFiles.has(entry.file))
       .map((entry) => ({ ...entry.record, file: entry.file, key: entry.key }));
@@ -165,6 +186,7 @@ function writeBaseline(report, baselinePath, scopeInput) {
       directory: report.directory,
       findings: records,
       formatVersion: BASELINE_FORMAT_VERSION,
+      ...(ignoreDisables === null ? {} : { ignoreDisables }),
       summary: {
         scaleCleanliness,
         totalFindings: records.length,
@@ -176,6 +198,10 @@ function writeBaseline(report, baselinePath, scopeInput) {
     file: formatPath(resolvedPath),
     findings: records.length,
   };
+}
+
+function onOff(value) {
+  return value ? 'on' : 'off';
 }
 
 /** Version 2 and later key findings by content; version 1 (or none) by line. */
@@ -336,13 +362,28 @@ function getAuditFailures(report, parsed) {
   // Token debt is not drift (see isTokenDebtFinding); it fails only with --fail-on-new-token-debt.
   const comparison = report.baseline || null;
   const newDrift = comparison ? countNew(comparison, 'newDriftCount', (finding) => !isTokenDebtFinding(finding)) : 0;
-  if (parsed.failOnNewDrift && newDrift > 0) {
+  const newTokenDebt = comparison ? countNew(comparison, 'newTokenDebtCount', isTokenDebtFinding) : 0;
+  const recorded = comparison ? recordedIgnoreDisables(comparison) : null;
+  const counted = parsed.ignoreDisables === true;
+  const driftFails = parsed.failOnNewDrift && newDrift > 0;
+  const tokenDebtFails = parsed.failOnNewTokenDebt === true && newTokenDebt > 0;
+
+  // An entry for a hidden finding can stand in for a new visible one, so the
+  // comparison cannot show that nothing is new.
+  if ((parsed.failOnNewDrift || parsed.failOnNewTokenDebt === true) && recorded === true && !counted) {
+    failures.push(`${comparison.file} was written with ignoreDisables on and this run has it off, so new findings can go unseen; set "ignoreDisables": true under audit in .rhythmguardrc.json, or pass --ignore-disables`);
+  }
+
+  if (driftFails) {
     failures.push(`new drift found: ${newDrift} finding(s) not present in baseline`);
   }
 
-  const newTokenDebt = comparison ? countNew(comparison, 'newTokenDebtCount', isTokenDebtFinding) : 0;
-  if (parsed.failOnNewTokenDebt === true && newTokenDebt > 0) {
+  if (tokenDebtFails) {
     failures.push(`new token debt found: ${newTokenDebt} raw value(s) a token could replace, not present in baseline`);
+  }
+
+  if ((driftFails || tokenDebtFails) && recorded === false && counted) {
+    failures.push(`${comparison.file} was written with ignoreDisables off, so findings already under stylelint-disable comments count as new; run --write-baseline once with it on to accept them`);
   }
 
   return failures;

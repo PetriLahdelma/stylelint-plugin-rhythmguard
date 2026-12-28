@@ -6,6 +6,10 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- A baseline now records whether it was written with `ignoreDisables`. When it was and the gate runs without it, `--fail-on-new-drift` and `--fail-on-new-token-debt` fail and say so; before, a new value could pass as the hidden one it matched in the same file. In the other direction the gate still fails on the values under comments, and now says why and how to accept them. `--write-baseline` with `--staged` or `--since` refuses to mix the two settings in one file. A baseline written by 3.24.0 or earlier records nothing and compares as before; the next full `--write-baseline` adds the setting. The API returns it as `report.baseline.ignoreDisables`.
+
 ### Changed
 
 - The README, the three npm descriptions and keywords, the docs for agents and the playground now lead with what Rhythmguard does for AI coding agents. The README opens with a recorded agent run ([`docs/agent-demo`](docs/agent-demo/README.md)); the rules and the Stylelint, ESLint, Oxlint and CI setup are unchanged and linked from the first screen. No rule, option, message or default changed.

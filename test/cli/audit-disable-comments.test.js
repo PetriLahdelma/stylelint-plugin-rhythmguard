@@ -102,3 +102,78 @@ test('the commands a report suggests keep --ignore-disables when the run was giv
   assert.match(audit(dir, '--ignore-disables', '--format', 'markdown').stdout, /npx rhythmguard audit \. --ignore-disables --plan/);
   assert.doesNotMatch(audit(dir).stdout, /--ignore-disables/);
 });
+
+const BASELINE = '.rhythmguard-baseline.json';
+const HIDDEN_13 = '.a {\n  /* stylelint-disable-next-line */\n  margin: 13px;\n}\n';
+
+function hiddenProject(...writeArgs) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rhythmguard-disables-'));
+  fs.writeFileSync(path.join(dir, 'a.css'), HIDDEN_13);
+  assert.equal(audit(dir, '--write-baseline', ...writeArgs).status, 0);
+  return dir;
+}
+
+function readBaseline(dir) {
+  return JSON.parse(fs.readFileSync(path.join(dir, BASELINE), 'utf8'));
+}
+
+function editBaseline(dir, edit) {
+  const baseline = readBaseline(dir);
+  edit(baseline);
+  fs.writeFileSync(path.join(dir, BASELINE), JSON.stringify(baseline));
+}
+
+test('a gate without the setting fails on a baseline written with it, where a hidden entry masks a new value', () => {
+  const dir = hiddenProject('--ignore-disables');
+  assert.equal(readBaseline(dir).ignoreDisables, true);
+  fs.appendFileSync(path.join(dir, 'a.css'), '.new {\n  margin: 13px;\n}\n');
+
+  for (const gate of ['--fail-on-new-drift', '--fail-on-new-token-debt']) {
+    const result = audit(dir, '--since-baseline', gate, '--format', 'json');
+    assert.equal(result.status, 1, gate);
+    assert.match(result.stderr, /written with ignoreDisables on and this run has it off/);
+    assert.equal(JSON.parse(result.stdout).baseline.ignoreDisables, true);
+  }
+  assert.equal(audit(dir, '--since-baseline').status, 0, 'no gate, no failure');
+
+  const same = audit(dir, ...GATE, '--ignore-disables');
+  assert.equal(same.status, 1);
+  assert.match(same.stderr, /new drift found: 1 /);
+  assert.doesNotMatch(same.stderr, /written with/);
+});
+
+test('a gate with the setting says why a baseline written without it fails, only when something is new', () => {
+  const dir = hiddenProject();
+  assert.equal(readBaseline(dir).ignoreDisables, false);
+  const result = audit(dir, ...GATE, '--ignore-disables');
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /new drift found: 1 .*written with ignoreDisables off.*--write-baseline/);
+
+  assert.equal(audit(project(), ...GATE, '--ignore-disables').status, 0);
+});
+
+test('a baseline that does not record the setting compares as before', () => {
+  const dir = hiddenProject('--ignore-disables');
+  editBaseline(dir, (baseline) => { delete baseline.ignoreDisables; });
+  const result = audit(dir, ...GATE, '--format', 'json');
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).baseline.ignoreDisables, null);
+});
+
+test('a scoped --write-baseline refuses to mix settings and never claims one it does not know', () => {
+  const dir = hiddenProject('--ignore-disables');
+  run(dir, 'git', 'init', '-q');
+  run(dir, 'git', 'add', 'a.css');
+  const before = fs.readFileSync(path.join(dir, BASELINE), 'utf8');
+  const refused = audit(dir, '--staged', '--write-baseline');
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /Cannot update .*ignoreDisables on and this run has it off/);
+  assert.equal(fs.readFileSync(path.join(dir, BASELINE), 'utf8'), before);
+
+  assert.equal(audit(dir, '--staged', '--write-baseline', '--ignore-disables').status, 0);
+  assert.equal(readBaseline(dir).ignoreDisables, true);
+
+  editBaseline(dir, (baseline) => { delete baseline.ignoreDisables; });
+  assert.equal(audit(dir, '--staged', '--write-baseline').status, 0);
+  assert.equal('ignoreDisables' in readBaseline(dir), false);
+});

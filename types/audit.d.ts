@@ -188,6 +188,8 @@ export interface AuditBaselineComparison {
   baselineFindings: number;
   /** The baseline file, relative to the working directory. */
   file: string;
+  /** Whether the baseline was written with `ignoreDisables`; `null` when it does not record it (3.24.0 and earlier). When it is `true` and this run has it off, new findings can go unseen. */
+  ignoreDisables: boolean | null;
   /** New findings that are drift: every new finding but token debt. What `--fail-on-new-drift` counts. */
   newDriftCount: number;
   /** Every finding not in the baseline, drift and token debt. */
