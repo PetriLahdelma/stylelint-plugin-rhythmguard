@@ -344,6 +344,7 @@ async function createAuditReport(options) {
     const unaudited = new Set(unauditedFiles);
     const baselineScope = {
       auditedFiles: [...cssFiles, ...templateFiles].filter((file) => !unaudited.has(file)),
+      ignoreDisables: parsed.ignoreDisables,
       scanRoot: resolvedDir,
       scoped: scanScope.mode !== 'full',
       unauditedFiles,
