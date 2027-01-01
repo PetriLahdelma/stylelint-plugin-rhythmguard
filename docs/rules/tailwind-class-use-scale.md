@@ -155,7 +155,7 @@ Every file is read once per process and read again only when its modification ti
 
 An off-scale value gets two editor suggestions, `Use "p-3" (12px).` and `Use "p-4" (16px).`, the nearest step first, and no autofix: either step changes the rendered spacing, and a fix that moves layout under `--fix` is how a lint run becomes a reverted pull request. In VS Code the suggestions are in the quick fix menu; `oxlint --fix-suggestions` applies the first one, the nearest step. A value past the top step gets one suggestion, the top step. Findings for negative values that cannot be written (`-p-[13px]`) or are disabled get none.
 
-Autofix rewrites a class only to one that renders the same value. With `reportEquivalents: true`, an on-scale arbitrary value that a utility class writes exactly is reported and fixed: `p-[12px]` and `p-[0.75rem]` become `p-3` on a 4px spacing unit, `m-[-8px]` becomes `-m-2`. `em` values are never equivalent to a utility, since utilities are root-relative. It is off by default in 3.x, so default findings do not grow.
+Autofix rewrites a class only to one that renders the same value. With `reportEquivalents: true`, an on-scale arbitrary value that a utility class writes exactly is reported and fixed: `p-[12px]` and `p-[0.75rem]` become `p-3` on a 4px spacing unit, `m-[-8px]` becomes `-m-2`. `em` values are never equivalent to a utility, since utilities are root-relative. A class with no effect, such as `-p-[-12px]`, has no equivalent and is left alone. It is off by default in 3.x, so default findings do not grow.
 
 `fixOffScale: "nearest"` restores the 3.20 behaviour: `--fix` writes the nearest step. The rest of this section describes the class it writes, which is also the class each suggestion writes.
 
@@ -167,7 +167,7 @@ When the snapped value is not a quarter step of the unit, the fix keeps the arbi
 
 Tailwind has no negative padding, scroll padding or gap: it generates no `-p-3` or `-gap-3`, and `p-[-13px]` writes a declaration the browser drops. An off-scale `-p-[13px]`, `p-[-13px]`, `-gap-[13px]` or `gap-[-13px]` is reported with `Padding and gap cannot be negative, so this class has no effect.` and no fix; the rule never suggests `-p-3` or `-gap-3`. Margin, inset, `top`/`right`/`bottom`/`left`, translate, `scroll-m*` and `space-*` keep their negative forms.
 
-A template literal chunk is fixed and gets suggestions when its text has no escape sequence, so its raw source is its value: `` cn(`p-[13px] ${x}`) `` becomes `` cn(`p-3 ${x}`) ``. A chunk with an escape (`\n`, `\u00e9`) is reported at the token but not fixed. Before 3.21 no chunk was fixed. Negative values, written either way (`m-[-16px]` or `-m-[16px]`), are reported without a fix when `allowNegative` is `false`; `-m-[-16px]` is positive and is checked like `m-[16px]`.
+A template literal chunk is fixed and gets suggestions when its text has no escape sequence, so its raw source is its value: `` cn(`p-[13px] ${x}`) `` becomes `` cn(`p-3 ${x}`) ``. A chunk with an escape (`\n`, `\u00e9`) is reported at the token but not fixed. Neither is a class that touches an interpolation, such as `` `${sign}m-[-13px]` `` or `{sign}m-[-13px]` in Svelte: the source holds only part of that class, so a rewrite could break it. Before 3.21 no chunk was fixed. Negative values, written either way (`m-[-16px]` or `-m-[16px]`), are reported without a fix when `allowNegative` is `false`; `-m-[-16px]` is positive and is checked like `m-[16px]`.
 
 ## Options
 
