@@ -153,6 +153,30 @@ test('reportEquivalents reports exact equivalents with an autofix; off by defaul
   assert.equal(fixed.output, "cn('p-3 p-3 -m-3 -m-2 m-1 p-[1em] -p-[12px] p-3 p-[13px]');");
 });
 
+test('reportEquivalents leaves a doubly negative padding or gap alone: the class does nothing, its "equivalent" would', () => {
+  // Tailwind generates no CSS for `-p-[-12px]`, and 12px of padding for `p-3`.
+  const code = "cn('-p-[-12px] md:-gap-x-[-8px] !-scroll-pt-[-16px] -m-[-12px]');";
+  const { fixed, messages } = lint(code, { reportEquivalents: true, scale: SCALE });
+  assert.deepEqual(messages.map((message) => covered(code, message)), ['-m-[-12px]']);
+  assert.equal(fixed.output, "cn('-p-[-12px] md:-gap-x-[-8px] !-scroll-pt-[-16px] m-3');");
+});
+
+test('a class that touches an interpolation is reported but never rewritten: the source holds only part of it', () => {
+  // With sign = '-', `-m-[-12px]` is a 12px margin and `--m-3` is no class.
+  const options = { fixOffScale: 'nearest', reportEquivalents: true, scale: SCALE };
+  const code = 'const c = cn(`${sign}m-[-12px] ${a} ${sign}m-[-13px] p-[13px]${b} p-[12px]${c} p-[12px]`);';
+  const { fixed, messages } = lint(code, options);
+  assert.deepEqual(messages.map((message) => covered(code, message)), ['m-[-12px]', 'm-[-13px]', 'p-[13px]', 'p-[12px]', 'p-[12px]']);
+  assert.ok(messages.every(({ suggestions }) => suggestions === undefined));
+  assert.equal(fixed.output, 'const c = cn(`${sign}m-[-12px] ${a} ${sign}m-[-13px] p-[13px]${b} p-[12px]${c} p-3`);');
+
+  const svelte = '<div class="{sign}m-[-12px] m-[-13px]{b} m-[-12px]"></div>';
+  const extra = { files: ['**/*.svelte'], languageOptions: { parser: fakeSvelteParser } };
+  const svelteResult = lint(svelte, options, extra, 'App.svelte');
+  assert.equal(svelteResult.messages.length, 3);
+  assert.equal(svelteResult.fixed.output, '<div class="{sign}m-[-12px] m-[-13px]{b} -m-3"></div>');
+});
+
 test('a template literal chunk is located per token and fixed when it has no escape (fix-10)', () => {
   const code = 'const c = cn(`p-[13px] ${x} m-[7px]`);';
   const { messages } = lint(code);

@@ -218,7 +218,7 @@ function markupTokenSpans(node, sourceCode) {
   for (const { body, offset } of candidates) {
     const pieces = alignJsxAttributeBody(body, node.value);
     if (pieces && pieces.map((piece) => piece.text).join('') === node.value) {
-      return tokenSpans(body, offset, pieces, (replacement) => UNSAFE_IN_MARKUP.test(replacement));
+      return tokenSpans(body, offset, pieces, (replacement) => UNSAFE_IN_MARKUP.test(replacement), interpolatedEdges(sourceCode.text, offset, body));
     }
   }
 
@@ -255,7 +255,7 @@ function templateTokenSpans(node, sourceCode) {
   const cooked = typeof value.cooked === 'string' ? value.cooked : null;
   if (cooked === raw) {
     const pieces = Array.from({ length: raw.length }, (unused, index) => ({ end: index + 1, start: index, text: raw[index] }));
-    return tokenSpans(raw, node.range[0] + offset, pieces, (replacement) => UNSAFE_IN_TEMPLATE.test(replacement));
+    return tokenSpans(raw, node.range[0] + offset, pieces, (replacement) => UNSAFE_IN_TEMPLATE.test(replacement), interpolatedEdges(sourceCode.text, node.range[0] + offset, raw));
   }
 
   const pieces = cooked === null ? null : decodeJsStringBody(raw);
@@ -266,12 +266,23 @@ function templateTokenSpans(node, sourceCode) {
 }
 
 /**
+ * Whether an interpolation (`${x}`, or `{x}` in Svelte) ends right before the
+ * text or starts right after it. A class at such an edge may be only part of
+ * the class the browser sees: in `${sign}m-[-12px]` the sign can be `-`.
+ */
+function interpolatedEdges(text, start, body) {
+  const end = start + body.length;
+  return { end: /^\$?\{/.test(text.slice(end, end + 2)), start: text[start - 1] === '}' };
+}
+
+/**
  * The shared part of the span mappers: maps a token at a decoded offset back
  * to its raw span. `locate` gives that span as source offsets, for a report
  * location; `replace` gives a fix only when the span is exactly the token
- * text and the replacement is safe in the literal.
+ * text, the replacement is safe in the literal and no interpolation touches
+ * the token.
  */
-function tokenSpans(body, bodyOffset, pieces, isUnsafe) {
+function tokenSpans(body, bodyOffset, pieces, isUnsafe, edges = { end: false, start: false }) {
   const rawStarts = [];
   const rawEnds = [];
   for (const piece of pieces) {
@@ -300,6 +311,9 @@ function tokenSpans(body, bodyOffset, pieces, isUnsafe) {
       }
       const span = rawSpan(start, token);
       if (!span || body.slice(span[0], span[1]) !== token) {
+        return null;
+      }
+      if ((edges.start && span[0] === 0) || (edges.end && span[1] === body.length)) {
         return null;
       }
       const range = [bodyOffset + span[0], bodyOffset + span[1]];

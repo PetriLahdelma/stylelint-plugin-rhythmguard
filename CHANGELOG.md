@@ -9,6 +9,8 @@ The format follows Keep a Changelog principles and semantic versioning.
 ### Fixed
 
 - A baseline now records whether it was written with `ignoreDisables`. When it was and the gate runs without it, `--fail-on-new-drift` and `--fail-on-new-token-debt` fail and say so; before, a new value could pass as the hidden one it matched in the same file. In the other direction the gate still fails on the values under comments, and now says why and how to accept them. `--write-baseline` with `--staged` or `--since` refuses to mix the two settings in one file. A baseline written by 3.24.0 or earlier records nothing and compares as before; the next full `--write-baseline` adds the setting. The API returns it as `report.baseline.ignoreDisables`.
+- `tailwind-class-use-scale` no longer rewrites, or suggests a class for, a token that touches an interpolation. `` `${sign}m-[-12px]` `` became `` `${sign}-m-3` ``, which is `--m-3`, no class at all, when `sign` is `-`. It happened with `reportEquivalents: true`, with `fixOffScale: "nearest"` and in the editor suggestions. The class is still reported, in template literals and in Svelte class attributes.
+- With `reportEquivalents: true`, `tailwind-class-use-scale` no longer turns `-p-[-12px]` into `p-3`, nor the same for gap and scroll padding. Tailwind generates nothing for the first, so the fix added padding.
 
 ### Changed
 

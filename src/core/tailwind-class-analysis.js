@@ -256,14 +256,21 @@ function analyzeClassToken(token, options, scalePx) {
     return classes.length === 1 ? classes[0] : null;
   };
 
+  // Padding and gap have no negative form. A double negative (`-p-[-12px]`) is
+  // no better: Tailwind has no `-p-*` utility at all, so the class does nothing.
+  const bareUtility = match.groups.utility.replace(/^-/, '');
+  const hasNoEffect = NO_NEGATIVE_FORM.test(bareUtility)
+    && (match.groups.utility.startsWith('-') || parsedLength.number < 0);
+
   const isOnScale = pxOnScale(scalePx, pxValue, parsedLength.unit, options.baseFontSize);
   if (isOnScale) {
     // Opt-in (`reportEquivalents`): an on-scale arbitrary value that a utility
     // class writes exactly, `p-[12px]` or `p-[0.75rem]` for `p-3` on a 4px
     // unit. The rewrite renders the same value, so it is the one autofix the
     // rule applies by default (cs-06). Off by default in 3.x: these were never
-    // reported, and default findings do not grow.
-    if (!options.reportEquivalents) {
+    // reported, and default findings do not grow. A class with no effect has no
+    // equivalent: `p-3` for `-p-[-12px]` would add padding.
+    if (!options.reportEquivalents || hasNoEffect) {
       return null;
     }
     const equivalent = themeClassFor(pxValue) || utilityClassFor(match.groups.utility, pxValue, negative, spacingUnit);
@@ -291,10 +298,8 @@ function analyzeClassToken(token, options, scalePx) {
 
   // `-p-[13px]`, `p-[-13px]`, `-gap-[13px]`: still reported, as before, but
   // with no fix and no suggested class, since `-p-3` and `-gap-3` do not
-  // exist. A double negative (`-p-[-13px]`) is no better: Tailwind has no
-  // `-p-*` utility at all. On-scale values were never reported and are not now.
-  const bareUtility = match.groups.utility.replace(/^-/, '');
-  if (NO_NEGATIVE_FORM.test(bareUtility) && (match.groups.utility.startsWith('-') || parsedLength.number < 0)) {
+  // exist. On-scale values were never reported and are not now.
+  if (hasNoEffect) {
     return {
       fixedToken: null,
       nearest,
