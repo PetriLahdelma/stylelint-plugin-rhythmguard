@@ -184,6 +184,8 @@ jobs:
       # A release is done only when all three packages are on npm at the same version.
       # The companions sat at 3.8.0 through six releases because a skipped or refused
       # companion publish never failed anything; this step fails the run instead.
+      # Ten minutes per package, as above: npm took just over five to list
+      # rhythmguard@3.25.1, and a failed run also skips the post-publish smoke.
       - name: Every package is on npm at this version
         if: always()
         run: |
@@ -191,7 +193,7 @@ jobs:
           missing=""
           for pkg in stylelint-plugin-rhythmguard rhythmguard eslint-plugin-rhythmguard; do
             found=""
-            for attempt in $(seq 1 20); do
+            for attempt in $(seq 1 40); do
               if curl -fsS "https://registry.npmjs.org/$pkg?t=$(date +%s)" \
                   | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>process.exit(JSON.parse(d).versions[process.argv[1]]?0:1))' "$version"; then
                 found=yes; break
@@ -201,6 +203,6 @@ jobs:
             if [ -n "$found" ]; then echo "$pkg@$version is on npm"; else missing="$missing $pkg"; fi
           done
           if [ -n "$missing" ]; then
-            echo "::error::Not on npm at $version:$missing. See docs/RELEASE_CHECKLIST.md (trusted publisher needs the publish permission)."
+            echo "::error::Not on npm at $version after ten minutes:$missing. If its publish step passed, npm may still be processing it; otherwise see docs/RELEASE_CHECKLIST.md (trusted publisher needs the publish permission)."
             exit 1
           fi
