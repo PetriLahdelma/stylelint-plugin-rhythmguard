@@ -46,6 +46,12 @@ test('unreadStyleSource names where a template file keeps its styles', () => {
     ['a.ts', "import { type css } from '@emotion/react';", null],
     ['a.ts', "import { type Theme, css } from '@emotion/react';", 'Emotion'],
     ['a.ts', "// import styled from 'styled-components';", null],
+    // Nor does a code sample or a comment that holds an import.
+    ['a.js', "export const sample = `\nimport styled from 'styled-components';\nconst A = styled.div\\`margin: 13px\\`;\n`;", null],
+    ['a.js', "const sample = `\nconst styled = require('styled-components');\n`;", null],
+    ['a.js', "/*\nimport styled from 'styled-components';\n*/", null],
+    ['a.js', "const sample = `\nimport styled from 'styled-components';\n`;\nimport { css } from '@emotion/css';", 'Emotion'],
+    ['a.js', "// don't use `\nimport styled from 'styled-components';\nconst A = styled.p`a`;", 'styled-components'],
     ['a.vue', '<template><p class="p-2" /></template>', null],
   ];
   for (const [file, source, expected] of cases) {

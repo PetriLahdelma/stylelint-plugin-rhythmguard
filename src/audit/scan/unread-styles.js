@@ -34,6 +34,8 @@ const STYLE_EXPORT = /\b(?:styled|css|cx|createGlobalStyle|globalStyle|injectGlo
 // At the start of a statement, so a commented-out import does not count.
 const IMPORT = /(?:^|[;>])[ \t]*import\s+(?!type\b)([^'";]+?)\s*\bfrom\s*['"]([^'"\n]+)['"]/gm;
 const REQUIRE = /(?:^|[;>])[ \t]*(?:const|let|var)\s+([^=;]+?)\s*=\s*require\(\s*['"]([^'"\n]+)['"]\s*\)/gm;
+// Comments and string literals, whole. A template literal or block comment can hold a line that starts like an import.
+const TEXT = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\[\s\S]|[^`\\])*`/g;
 const EMOTION_PRAGMA = /@jsxImportSource\s+@emotion\/react\b/;
 const STYLE_BLOCK = /<style(?:\s[^>]*)?>/;
 const STYLED_JSX = /<style\s+(?:global\s+)?jsx\b/;
@@ -44,14 +46,28 @@ function writesStyles(clause) {
   return !clause.startsWith('{') || STYLE_EXPORT.test(clause.replace(/\btype\s+\w+(?:\s+as\s+\w+)?/g, ''));
 }
 
+/** Whether `offset` is inside a comment or a string literal, such as a code sample in a template literal. */
+function insideText(source, offset) {
+  for (const match of source.matchAll(TEXT)) {
+    if (match.index >= offset) {
+      return false;
+    }
+    if (match.index + match[0].length > offset) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /** Where a template file keeps styles the audit does not read, or null. */
 function unreadStyleSource(filePath, source) {
   if (COMPONENT_EXTENSIONS.has(path.extname(filePath)) && STYLE_BLOCK.test(source)) {
     return '<style> blocks';
   }
   for (const pattern of [IMPORT, REQUIRE]) {
-    for (const [, clause, specifier] of source.matchAll(pattern)) {
-      if (CSS_IN_JS.has(specifier) && writesStyles(clause)) {
+    for (const match of source.matchAll(pattern)) {
+      const [statement, clause, specifier] = match;
+      if (CSS_IN_JS.has(specifier) && writesStyles(clause) && !insideText(source, match.index + statement.search(/\w/))) {
         return CSS_IN_JS.get(specifier);
       }
     }

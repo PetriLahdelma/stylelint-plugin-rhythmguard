@@ -43,6 +43,9 @@ test('workspaceDirs reads pnpm-workspace.yaml: quotes, comments, ** and exclusio
   assert.deepEqual(workspaceDirs(project({ ...files, 'pnpm-workspace.yaml': yaml.replace(/\n/g, '\r\n') })), expected, 'CRLF');
   assert.deepEqual(workspaceDirs(project({ ...files, 'pnpm-workspace.yaml': 'packages: ["one", packages/a]\n' })), ['one', 'packages/a']);
   assert.deepEqual(workspaceDirs(project({ ...files, 'pnpm-workspace.yaml': 'packages: ["{packages,x}/a"]\n' })), ['packages/a'], 'a comma inside quotes');
+  for (const list of ['[ "{packages,x}/a", "one" ]', "['one', '{packages,x}/a']", '[ {packages,x}/a, one ]', '[one,{packages,x}/a]']) {
+    assert.deepEqual(workspaceDirs(project({ ...files, 'pnpm-workspace.yaml': `packages: ${list}\n` })), ['one', 'packages/a'], list);
+  }
 });
 
 test('workspaceDirs never leaves the root and survives patterns that name nothing', () => {
