@@ -163,6 +163,14 @@ function describeTailwind({ majors, packages, tailwind }) {
   return packages.length > 0 ? `${version} in ${listed(packages)}` : version;
 }
 
+/** "yes", "yes, in apps/web", or "no". */
+function describeNextjs({ nextjs, nextjsPackages }) {
+  if (!nextjs) {
+    return 'no';
+  }
+  return nextjsPackages.length > 0 ? `yes, in ${listed(nextjsPackages)}` : 'yes';
+}
+
 /**
  * For a project whose styles are all where Rhythmguard does not read them
  * (CSS-in-JS, `<style>` blocks): says so, instead of a clean result and a
@@ -211,7 +219,7 @@ async function run() {
   out.push('', '  Rhythmguard quickstart', `  ${cwd}`, '');
   out.push('  Detected');
   out.push(`    Tailwind        ${describeTailwind(tailwind)}`);
-  out.push(`    Next.js         ${stack.nextjs ? 'yes' : 'no'}`);
+  out.push(`    Next.js         ${describeNextjs(stack)}`);
   out.push(`    Stylelint config ${stack.hasExistingConfig ? 'present' : 'none'}`);
   out.push(`    Token files     ${tokenFiles.length > 0 ? tokenFiles.join(', ') : 'none found'}`);
   const tokenPackages = [...new Set(discoverTokenPackages(cwd).map((source) => source.package))];
@@ -318,7 +326,7 @@ async function run() {
     out.push(withoutStylelint ? '  To audit your stylesheets too, install Stylelint and the plugin:' : '  Install:', '');
     out.push(`    ${stylelintInstallLine({ scss, tailwindConfig: profile === 'tailwind' })}`, '');
     out.push(`  ${withoutStylelint ? 'then paste' : 'Then paste'} this into .stylelintrc.json${stack.hasExistingConfig ? ' (merge with your existing config)' : ''}:`, '');
-    out.push(JSON.stringify(stylelintConfigFor({ nextjs: stack.nextjs, profile, scale, scss, tailwindConfig, tokenFiles }), null, 2).replace(/^/gm, '    '));
+    out.push(JSON.stringify(stylelintConfigFor({ nextjs: stack.nextjs, nextjsPackages: stack.nextjsPackages, profile, scale, scss, tailwindConfig, tokenFiles }), null, 2).replace(/^/gm, '    '));
     out.push('');
     if (!rcPresent) {
       // So a bare `npx rhythmguard audit .`, CI and an agent use this scale too (ai-01).

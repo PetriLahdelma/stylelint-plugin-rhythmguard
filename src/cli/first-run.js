@@ -93,6 +93,11 @@ function scaleSourcesFor(scale, tokenFiles) {
   return [];
 }
 
+/** Globs for Next.js build output: in the root, or in each workspace package that is an app. */
+function nextBuildOutput(packages) {
+  return (packages.length > 0 ? packages.map((dir) => `${dir}/`) : ['']).flatMap((prefix) => [`${prefix}.next/**`, `${prefix}out/**`]);
+}
+
 /**
  * The Stylelint config that reproduces the audit. With a scale inferred from
  * tokens it is `scale: "auto"` pointed at the same files. With a Tailwind v3
@@ -101,7 +106,7 @@ function scaleSourcesFor(scale, tokenFiles) {
  * would otherwise fall back to Tailwind's ladder, and the pasted config would
  * not reproduce this report (#246).
  */
-function stylelintConfigFor({ nextjs = false, profile, scale, scss = false, tailwindConfig = null, tokenFiles = [] }) {
+function stylelintConfigFor({ nextjs = false, nextjsPackages = [], profile, scale, scss = false, tailwindConfig = null, tokenFiles = [] }) {
   const sources = scaleSourcesFor(scale, tokenFiles);
   let ruleOptions = null;
   if (tailwindConfig && sources.length === 0) {
@@ -122,7 +127,7 @@ function stylelintConfigFor({ nextjs = false, profile, scale, scss = false, tail
     extends: [`stylelint-plugin-rhythmguard/configs/${profile}`],
     // postcss-scss also parses plain CSS, so a mixed project needs only this.
     ...(scss ? { customSyntax: 'postcss-scss' } : {}),
-    ...(nextjs ? { ignoreFiles: ['.next/**', 'out/**', 'node_modules/**'] } : {}),
+    ...(nextjs ? { ignoreFiles: [...nextBuildOutput(nextjsPackages), 'node_modules/**'] } : {}),
     ...(ruleOptions ? { rules: { 'rhythmguard/use-scale': [true, ruleOptions] } } : {}),
   };
 }

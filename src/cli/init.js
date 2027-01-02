@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { lintGlob, stylelintInstallLine } = require('../audit/next-steps');
+const { detectNextjs } = require('../core/next-project');
 const { detectTailwind } = require('../core/tailwind-project');
 const readline = require('node:readline');
 
@@ -58,18 +59,13 @@ function createPrompter() {
 
 function detect() {
   const cwd = process.cwd();
-  const hasNextConfig =
-    fs.existsSync(path.join(cwd, 'next.config.js')) ||
-    fs.existsSync(path.join(cwd, 'next.config.mjs')) ||
-    fs.existsSync(path.join(cwd, 'next.config.ts'));
-
   const activeConfig = findActiveStylelintConfig(cwd);
   const hasExistingConfig = activeConfig !== null;
 
   const { tailwind } = detectTailwind(cwd);
-  const nextjs = hasNextConfig;
+  const { nextjs, packages: nextjsPackages } = detectNextjs(cwd);
 
-  return { activeConfig, tailwind, nextjs, hasExistingConfig };
+  return { activeConfig, tailwind, nextjs, nextjsPackages, hasExistingConfig };
 }
 
 /**
@@ -414,7 +410,7 @@ async function run() {
     const stylesheets = (inferred.report.files || { cssFiles: [] }).cssFiles;
     const scss = stylesheets.some((file) => file.endsWith('.scss'));
     // Next.js build output is generated CSS; never lint it.
-    const config = stylelintConfigFor({ nextjs: stack.nextjs, profile, scale, scss, tailwindConfig: inferred.tailwindConfig, tokenFiles: inferred.tokenFiles });
+    const config = stylelintConfigFor({ nextjs: stack.nextjs, nextjsPackages: stack.nextjsPackages, profile, scale, scss, tailwindConfig: inferred.tailwindConfig, tokenFiles: inferred.tokenFiles });
     process.stdout.write(`Scale: ${scale.values.join(', ')} (${scale.source}${scale.files && scale.files.length > 0 ? `: ${scale.files.slice(0, 3).join(', ')}` : ''})\n`);
 
     // A .stylelintrc.json next to the config Stylelint actually loads is either
