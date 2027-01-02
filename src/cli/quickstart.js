@@ -238,6 +238,11 @@ async function run() {
 
   if (cleanlinessNotMeasured(report) && skippedStylesheets === 0 && !stack.tailwind) {
     out.push(...notReadLines(report));
+    // A configured token source that could not be read is still said here (tf-12).
+    const warnings = [...new Set(report.tokenSourceWarnings || [])];
+    if (warnings.length > 0) {
+      out.push(...warnings.map((warning) => `  ! ${warning}`), '');
+    }
     process.stdout.write(`${out.join('\n')}\n`);
     return;
   }
@@ -251,7 +256,7 @@ async function run() {
     out.push('                    Point scaleSources at your real token file, or tighten tokenPattern.');
   } else if (scale.source === 'fallback' && tailwindConfig) {
     out.push(`    Note            No spacing tokens found; the default scale is shown. The config below reads ${tailwindConfig};`);
-    out.push(`                    audit with it: npx rhythmguard audit . --scale auto --tailwind-config ${toPosix(tailwindConfig)}`);
+    out.push(`                    audit with it: ${auditCommand({ dir: '.', scale: 'auto', tailwindConfig: toPosix(tailwindConfig) })}`);
   } else if (scale.source === 'fallback') {
     out.push("    Note            No spacing tokens found; the audit's default scale is being used.");
     out.push('                    Add scaleSources or define --space-*/--spacing-* custom properties to lint against your own scale.');

@@ -31,8 +31,9 @@ const CSS_IN_JS = new Map([
 
 // What a file imports to write styles, as opposed to `useTheme` or `ThemeProvider`.
 const STYLE_EXPORT = /\b(?:styled|css|cx|createGlobalStyle|globalStyle|injectGlobal|Global|keyframes|style|styleVariants|recipe|create|makeStyles|createUseStyles)\b/;
-const IMPORT = /\bimport\s+(?!type\b)([^'";]+?)\s*\bfrom\s*['"]([^'"\n]+)['"]/g;
-const REQUIRE = /\b(?:const|let|var)\s+([^=;]+?)\s*=\s*require\(\s*['"]([^'"\n]+)['"]\s*\)/g;
+// At the start of a statement, so a commented-out import does not count.
+const IMPORT = /(?:^|[;>])[ \t]*import\s+(?!type\b)([^'";]+?)\s*\bfrom\s*['"]([^'"\n]+)['"]/gm;
+const REQUIRE = /(?:^|[;>])[ \t]*(?:const|let|var)\s+([^=;]+?)\s*=\s*require\(\s*['"]([^'"\n]+)['"]\s*\)/gm;
 const EMOTION_PRAGMA = /@jsxImportSource\s+@emotion\/react\b/;
 const STYLE_BLOCK = /<style(?:\s[^>]*)?>/;
 const STYLED_JSX = /<style\s+(?:global\s+)?jsx\b/;
@@ -40,13 +41,13 @@ const COMPONENT_EXTENSIONS = new Set(['.vue', '.svelte', '.astro']);
 
 /** A default or namespace import is the styling API itself; named imports count when one of them writes styles. */
 function writesStyles(clause) {
-  return !clause.startsWith('{') || STYLE_EXPORT.test(clause);
+  return !clause.startsWith('{') || STYLE_EXPORT.test(clause.replace(/\btype\s+\w+(?:\s+as\s+\w+)?/g, ''));
 }
 
 /** Where a template file keeps styles the audit does not read, or null. */
 function unreadStyleSource(filePath, source) {
-  if (COMPONENT_EXTENSIONS.has(path.extname(filePath))) {
-    return STYLE_BLOCK.test(source) ? '<style> blocks' : null;
+  if (COMPONENT_EXTENSIONS.has(path.extname(filePath)) && STYLE_BLOCK.test(source)) {
+    return '<style> blocks';
   }
   for (const pattern of [IMPORT, REQUIRE]) {
     for (const [, clause, specifier] of source.matchAll(pattern)) {

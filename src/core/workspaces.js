@@ -64,7 +64,7 @@ function readPnpmWorkspace(root) {
       section = key;
       catalog = key === 'catalog' ? 'default' : null;
       if (key === 'packages' && /^\[.*\]$/.test(value)) {
-        result.packages.push(...value.slice(1, -1).split(',').map(unquote).filter(Boolean));
+        result.packages.push(...(value.slice(1, -1).match(/"[^"]*"|'[^']*'|[^,]+/g) || []).map(unquote).filter(Boolean));
       }
     } else if (section === 'catalogs' && value === '') {
       catalog = key;
@@ -108,8 +108,9 @@ function workspacePatterns(root) {
 /**
  * The workspace packages under `root` as root-relative posix paths, sorted:
  * every directory with a package.json that a pattern names and no `!` pattern
- * takes out. Empty when `root` is not a workspace root. Symbolic links,
- * node_modules and dot directories are not entered.
+ * takes out. Empty when `root` is not a workspace root. Below the
+ * part of a pattern without a glob, symbolic links, node_modules and dot
+ * directories are not entered.
  */
 function workspaceDirs(root) {
   const include = [];

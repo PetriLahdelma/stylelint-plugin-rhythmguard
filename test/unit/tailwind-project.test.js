@@ -42,6 +42,7 @@ test('workspaceDirs reads pnpm-workspace.yaml: quotes, comments, ** and exclusio
   assert.deepEqual(workspaceDirs(project({ ...files, 'pnpm-workspace.yaml': yaml })), expected);
   assert.deepEqual(workspaceDirs(project({ ...files, 'pnpm-workspace.yaml': yaml.replace(/\n/g, '\r\n') })), expected, 'CRLF');
   assert.deepEqual(workspaceDirs(project({ ...files, 'pnpm-workspace.yaml': 'packages: ["one", packages/a]\n' })), ['one', 'packages/a']);
+  assert.deepEqual(workspaceDirs(project({ ...files, 'pnpm-workspace.yaml': 'packages: ["{packages,x}/a"]\n' })), ['packages/a'], 'a comma inside quotes');
 });
 
 test('workspaceDirs never leaves the root and survives patterns that name nothing', () => {
@@ -88,6 +89,15 @@ test('detectTailwind chooses no config when several could apply, and no major wh
   assert.deepEqual(mixed.majors, [3, 4]);
   assert.equal(mixed.major, null);
   assert.equal(mixed.config, null);
+
+  const unknown = detectTailwind(project({
+    'package.json': { workspaces: ['apps/*'] },
+    'apps/a/package.json': pkg('^3.4.0'),
+    'apps/b/package.json': pkg('latest'),
+    'apps/b/tailwind.config.js': '',
+  }));
+  assert.equal(unknown.major, null);
+  assert.equal(unknown.config, null, 'the config may belong to v4');
 });
 
 test('detectTailwind stops at the root when the root uses Tailwind, and ignores directories outside the workspaces', () => {
