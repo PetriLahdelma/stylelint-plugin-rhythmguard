@@ -6,6 +6,8 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+## [3.25.0] - 2027-01-02
+
 ### Fixed
 
 - From the root of a monorepo, `npx rhythmguard` and `rhythmguard init` find Tailwind in the workspace packages (`workspaces` in package.json, or `pnpm-workspace.yaml` with its catalogs). They read only the root package.json before, so cal.com, documenso, novel and Ghost got `Tailwind no` and no ESLint setup for their class strings. The quickstart names the packages and every major it found. A Tailwind v3 config goes into the printed config when the monorepo has exactly one.

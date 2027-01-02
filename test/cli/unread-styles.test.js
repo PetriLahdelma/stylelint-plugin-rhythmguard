@@ -42,6 +42,10 @@ test('unreadStyleSource names where a template file keeps its styles', () => {
     ['a.tsx', "import { useTheme, ThemeProvider } from 'styled-components';", null],
     ['a.tsx', "import type { CSSProp } from 'styled-components';", null],
     ['a.tsx', "import React from 'react';\nimport { css } from './styles';", null],
+    ['a.vue', "<script>\nimport { css } from '@emotion/css'\n</script>", 'Emotion'],
+    ['a.ts', "import { type css } from '@emotion/react';", null],
+    ['a.ts', "import { type Theme, css } from '@emotion/react';", 'Emotion'],
+    ['a.ts', "// import styled from 'styled-components';", null],
     ['a.vue', '<template><p class="p-2" /></template>', null],
   ];
   for (const [file, source, expected] of cases) {
@@ -54,6 +58,11 @@ test('the quickstart says a CSS-in-JS project was not checked, instead of 100% c
   assert.match(out, /Not checked: this project's styles are where Rhythmguard does not read them\.\n\s+styled-components\s+1 file\n/);
   assert.doesNotMatch(out, /100%/);
   assert.doesNotMatch(out, /npx stylelint/, 'there is no stylesheet to lint');
+});
+
+test('the quickstart still prints token source warnings for a project it could not check', () => {
+  const dir = project({ 'a.tsx': STYLED, '.rhythmguardrc.json': '{"audit":{"tokenSources":["missing.json"]}}' });
+  assert.match(run(dir), /Not checked[\s\S]*! .*missing\.json/);
 });
 
 test('the quickstart points <style> blocks at postcss-html', () => {
