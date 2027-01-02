@@ -29,6 +29,8 @@ That audits the project you are in against your own tokens. No install, no confi
 
 It works with any agent that can run a command, Claude Code, Cursor, Codex and Copilot included, because the check is an ordinary linter: a Stylelint plugin for stylesheets, an ESLint and Oxlint plugin for Tailwind classes, and a CLI for CI. It holds code that people write to the same scale, and calls no model.
 
+Wrong or missing result? [Report a false positive](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/issues/new?template=false-positive.yml) or [a bug](https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/issues/new?template=bug-report.yml).
+
 **Go to:** [Coding agents](#for-coding-agents) · [Stylelint](#stylesheets-stylelint) · [Tailwind classes in ESLint or Oxlint](#class-strings-eslint-or-oxlint) · [Rules](#rules) · [CI](#in-ci) · [Editor](#in-your-editor) · [What it does not do](#what-it-does-not-do)
 
 ## For coding agents
