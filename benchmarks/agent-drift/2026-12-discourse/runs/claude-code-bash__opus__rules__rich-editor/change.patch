@@ -1,0 +1,181 @@
+diff --git a/app/assets/stylesheets/common/rich-editor/rich-editor.scss b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+index 80a3257..01f6e36 100644
+--- a/app/assets/stylesheets/common/rich-editor/rich-editor.scss
++++ b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+@@ -400,6 +400,176 @@
+     }
+   }
+ 
++  .composer-poll-node {
++    white-space: normal;
++    border: 1px solid var(--primary-low);
++    border-radius: var(--d-border-radius);
++    padding: var(--space-3);
++    margin-block: var(--space-4);
++
++    &.ProseMirror-selectednode {
++      outline: 2px solid var(--tertiary);
++      outline-offset: 2px;
++    }
++
++    // named in full to outrank the editor's :first-child heading and paragraph margins
++    .composer-poll-node__title,
++    .composer-poll-node__label {
++      min-width: 0;
++      margin: 0;
++      line-height: inherit;
++      overflow-wrap: anywhere;
++    }
++
++    &__header,
++    &__add-option,
++    &__footer {
++      display: flex;
++      align-items: center;
++      gap: var(--space-2);
++    }
++
++    &__title {
++      flex: 1;
++      font-size: var(--font-0);
++      font-weight: bold;
++    }
++
++    &__settings,
++    &__close {
++      display: inline-flex;
++      flex-shrink: 0;
++      align-items: center;
++      justify-content: center;
++      gap: var(--space-1);
++      padding: var(--space-1) var(--space-2);
++      border: 1px solid transparent;
++      border-radius: var(--d-button-border-radius);
++      background: transparent;
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++
++      @media (pointer: coarse) {
++        min-width: var(--space-11);
++        min-height: var(--space-11);
++      }
++
++      .d-icon {
++        margin: 0;
++        color: inherit;
++      }
++
++      @include hover {
++        color: var(--primary);
++        background: var(--primary-low);
++
++        .d-icon {
++          color: inherit;
++        }
++      }
++
++      &:focus-visible {
++        @include default-focus;
++      }
++    }
++
++    &__close {
++      border-color: var(--primary-low);
++      background: var(--secondary);
++    }
++
++    &__options {
++      list-style: none;
++      margin: var(--space-2) 0;
++      padding: 0;
++    }
++
++    &__option {
++      display: grid;
++      grid-template-columns: auto minmax(0, 1fr) auto;
++      column-gap: var(--space-2);
++      row-gap: var(--space-half);
++      padding-block: var(--space-1);
++    }
++
++    // one line tall, so the circle stays on the first line of a wrapped label
++    &__marker {
++      display: grid;
++      place-items: center;
++      height: 1lh;
++
++      &::before {
++        content: "";
++        box-sizing: border-box;
++        width: 1em;
++        height: 1em;
++        border: 1px solid var(--primary-medium);
++        border-radius: 50%;
++      }
++    }
++
++    &__option.--selected .composer-poll-node__marker::before {
++      border: 0.3em solid var(--tertiary);
++    }
++
++    &__percentage {
++      color: var(--primary-medium);
++      font-variant-numeric: tabular-nums;
++    }
++
++    &__bar {
++      grid-column: 2 / -1;
++      height: var(--space-1);
++      border-radius: var(--d-border-radius);
++      background: var(--primary-low);
++      overflow: hidden;
++
++      &::before {
++        content: "";
++        display: block;
++        width: var(--composer-poll-node-percentage, 0%);
++        height: 100%;
++        background: var(--tertiary);
++      }
++    }
++
++    &__input {
++      flex: 1;
++      box-sizing: border-box;
++      min-width: 0;
++      height: var(--space-9);
++      margin: 0;
++      padding: 0 var(--space-2);
++      border: var(--d-input-border);
++      border-radius: var(--d-input-border-radius);
++      background: var(--d-input-bg-color);
++      color: var(--d-input-text-color);
++      font-size: var(--font-0);
++
++      @media (pointer: coarse) {
++        height: var(--space-11);
++
++        // iOS zooms the page when focusing an input with smaller text
++        font-size: max(16px, 1em);
++      }
++
++      &:focus-visible {
++        @include default-focus;
++      }
++    }
++
++    &__footer {
++      flex-wrap: wrap;
++      justify-content: space-between;
++      margin-top: var(--space-3);
++    }
++
++    &__votes {
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++    }
++  }
++
+   .onebox-loading {
+     border-radius: var(--d-border-radius);
+     padding: 0 0.125rem;

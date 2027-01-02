@@ -1,0 +1,163 @@
+diff --git a/app/assets/stylesheets/common/base/search.scss b/app/assets/stylesheets/common/base/search.scss
+index 0f95f1d..3ba446b 100644
+--- a/app/assets/stylesheets/common/base/search.scss
++++ b/app/assets/stylesheets/common/base/search.scss
+@@ -533,3 +533,158 @@
+     }
+   }
+ }
++
++.saved-searches {
++  @include search-page-spacing;
++  padding-block: var(--space-4);
++  border-top: 1px solid var(--content-border-color);
++
++  &__header {
++    display: flex;
++    align-items: center;
++    gap: var(--space-2);
++    margin-block-end: var(--space-3);
++  }
++
++  &__title {
++    margin: 0;
++    font-size: var(--font-up-1);
++    font-weight: var(--token-font-weight-semibold);
++    color: var(--primary-high);
++  }
++
++  &__clear {
++    margin-inline-start: auto;
++    font-size: var(--font-down-1);
++  }
++
++  &__chips {
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-2);
++    margin-block-end: var(--space-3);
++  }
++
++  &__chip {
++    display: inline-flex;
++    align-items: center;
++    gap: var(--space-1);
++    max-width: 100%;
++    padding: 0.125em 0.125em 0.125em 0.75em;
++    border: 1px solid var(--content-border-color);
++    border-radius: 999px;
++    background: var(--secondary);
++    color: var(--primary-high);
++    font-size: var(--font-down-1);
++    line-height: var(--line-height-medium);
++  }
++
++  &__chip-label {
++    @include ellipsis;
++    min-width: 0;
++  }
++
++  &__chip-remove {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    flex: 0 0 auto;
++    width: 1.75em;
++    height: 1.75em;
++    padding: 0;
++    border: none;
++    border-radius: 50%;
++    background: transparent;
++    color: var(--primary-medium);
++    cursor: pointer;
++
++    @include hover {
++      background: var(--primary-very-low);
++      color: var(--primary-high);
++    }
++
++    &:focus-visible {
++      @include default-focus;
++    }
++
++    @include viewport.until(sm) {
++      width: 2.75em;
++      height: 2.75em;
++    }
++  }
++
++  &__list {
++    @include unstyled-list;
++    border-top: 1px solid var(--content-border-color);
++  }
++
++  &__item {
++    display: flex;
++    align-items: center;
++    gap: var(--space-2);
++    min-height: 2.5rem;
++    padding-block: var(--space-1);
++    border-bottom: 1px solid var(--content-border-color);
++
++    @include viewport.until(sm) {
++      min-height: 2.75rem;
++    }
++  }
++
++  &__icon {
++    flex: 0 0 auto;
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++  }
++
++  &__query {
++    @include ellipsis;
++    flex: 1 1 auto;
++    min-width: 0;
++    color: var(--primary-high);
++    font-size: var(--font-0);
++  }
++
++  &__count {
++    flex: 0 0 auto;
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++    white-space: nowrap;
++  }
++
++  &__delete {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    flex: 0 0 auto;
++    width: 2em;
++    height: 2em;
++    padding: 0;
++    border: none;
++    border-radius: var(--d-border-radius);
++    background: transparent;
++    color: var(--primary-medium);
++    cursor: pointer;
++
++    @include hover {
++      background: var(--primary-very-low);
++      color: var(--danger);
++    }
++
++    &:focus-visible {
++      @include default-focus;
++    }
++
++    @include viewport.until(sm) {
++      width: 2.75em;
++      height: 2.75em;
++    }
++  }
++
++  &__empty {
++    padding-block: var(--space-4);
++    text-align: center;
++    color: var(--primary-medium);
++    font-size: var(--font-0);
++  }
++}

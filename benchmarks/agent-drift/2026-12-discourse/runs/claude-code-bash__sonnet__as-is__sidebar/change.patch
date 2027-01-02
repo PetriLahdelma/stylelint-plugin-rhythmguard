@@ -1,0 +1,224 @@
+diff --git a/app/assets/stylesheets/common/base/sidebar.scss b/app/assets/stylesheets/common/base/sidebar.scss
+index d2d13f8..7966471 100644
+--- a/app/assets/stylesheets/common/base/sidebar.scss
++++ b/app/assets/stylesheets/common/base/sidebar.scss
+@@ -581,3 +581,219 @@
+     height: 0.85em;
+   }
+ }
++
++.sidebar-pinned {
++  display: flex;
++  flex-direction: column;
++  gap: var(--d-sidebar-vertical-gap);
++  padding-block: var(--space-1);
++
++  &__header {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++    min-height: var(--d-sidebar-row-height);
++    padding-inline: var(--d-sidebar-row-horizontal-padding);
++  }
++
++  &__title {
++    @include ellipsis;
++    min-width: 0;
++    margin: 0;
++    color: var(--d-sidebar-header-color);
++    font-size: var(--font-down-2-rem);
++    font-weight: var(--d-sidebar-header-font-weight);
++    text-transform: uppercase;
++    letter-spacing: 0.05em;
++  }
++
++  &__edit.btn {
++    flex-shrink: 0;
++    padding: var(--space-1);
++    background: transparent;
++
++    .d-icon {
++      margin: 0;
++      color: var(--d-sidebar-header-icon-color);
++      font-size: var(--font-down-1);
++    }
++
++    &:focus-visible {
++      background: var(--d-sidebar-highlight-background);
++    }
++
++    .discourse-no-touch & {
++      &:hover {
++        background: var(--d-sidebar-highlight-background);
++
++        .d-icon {
++          color: var(--d-sidebar-highlight-color);
++        }
++      }
++    }
++  }
++
++  &__list {
++    display: flex;
++    flex-direction: column;
++    gap: var(--d-sidebar-vertical-gap);
++    margin: 0;
++    padding: 0;
++    list-style: none;
++  }
++
++  &__item {
++    display: flex;
++    align-items: center;
++    height: var(--d-sidebar-row-height);
++    margin: 0;
++    border-radius: var(--token-radius-normal);
++
++    &:focus-within {
++      background: var(--d-sidebar-highlight-background);
++    }
++
++    .discourse-no-touch &:hover {
++      background: var(--d-sidebar-highlight-background);
++    }
++
++    &.--active,
++    .discourse-no-touch &.--active:hover {
++      background: var(--d-sidebar-active-background);
++    }
++
++    &.is-dragging {
++      opacity: 0.4;
++    }
++  }
++
++  &__link {
++    display: flex;
++    flex: 1 1 auto;
++    align-items: center;
++    gap: var(--d-sidebar-section-link-prefix-margin-right);
++    min-width: 0;
++    height: 100%;
++    padding-inline-start: var(--d-sidebar-row-horizontal-padding);
++    color: var(--d-sidebar-link-color);
++    border-radius: var(--token-radius-normal);
++
++    &:visited {
++      color: var(--d-sidebar-link-color);
++    }
++
++    &:focus-visible {
++      color: var(--d-sidebar-highlight-color);
++      outline: 2px solid var(--token-color-border-accent);
++      outline-offset: -2px;
++    }
++
++    .discourse-no-touch &:hover {
++      color: var(--d-sidebar-highlight-color);
++    }
++
++    .sidebar-pinned__item.--active & {
++      color: var(--d-sidebar-active-color);
++      font-weight: var(--d-sidebar-active-font-weight);
++    }
++  }
++
++  &__icon {
++    display: flex;
++    flex-shrink: 0;
++    justify-content: center;
++    width: var(--d-sidebar-section-link-prefix-width);
++    color: var(--d-sidebar-link-icon-color);
++    font-size: var(--d-sidebar-section-link-icon-size);
++
++    .sidebar-pinned__item.--active & {
++      color: var(--d-sidebar-active-icon-color);
++    }
++  }
++
++  &__label {
++    @include ellipsis;
++    min-width: 0;
++  }
++
++  &__badge {
++    flex-shrink: 0;
++    margin-inline-start: auto;
++    padding-inline: var(--space-1);
++    color: var(--d-sidebar-link-badge-color);
++    font-size: var(--font-down-2);
++    font-weight: var(--token-font-weight-regular);
++
++    .sidebar-pinned__item.--active & {
++      color: var(--d-sidebar-active-color);
++    }
++  }
++
++  &__drag-handle {
++    display: flex;
++    flex-shrink: 0;
++    align-items: center;
++    justify-content: center;
++    width: var(--space-6);
++    height: 100%;
++    color: var(--token-color-icon-subtle);
++    font-size: var(--font-down-1);
++    cursor: grab;
++
++    // a swipe starting on the handle must drag the link, not scroll the sidebar
++    touch-action: none;
++
++    &:active {
++      cursor: grabbing;
++    }
++
++    // hidden by opacity so the row does not shift and the handle stays focusable
++    @media (hover: hover) {
++      opacity: 0;
++
++      .sidebar-pinned__item:hover &,
++      .sidebar-pinned__item:focus-within & {
++        opacity: 1;
++      }
++    }
++  }
++
++  &__divider {
++    margin: var(--space-1) var(--d-sidebar-row-horizontal-padding);
++    border: 0;
++    border-top: var(--token-border-width) solid
++      var(--d-sidebar-section-border-color);
++  }
++
++  &__empty {
++    display: flex;
++    flex-direction: column;
++    align-items: flex-start;
++    gap: var(--space-2);
++    padding: var(--space-1) var(--d-sidebar-row-horizontal-padding);
++  }
++
++  &__empty-hint {
++    margin: 0;
++    color: var(--token-color-text-subtle);
++    font-size: var(--font-down-1);
++  }
++
++  &__empty-button.btn {
++    min-height: var(--d-sidebar-row-height);
++    font-size: var(--font-down-1);
++  }
++
++  // larger tap targets on touch screens
++  @media (pointer: coarse) {
++    &__edit.btn {
++      min-width: var(--d-sidebar-row-height);
++      min-height: var(--d-sidebar-row-height);
++    }
++
++    &__drag-handle {
++      width: var(--d-sidebar-row-height);
++    }
++  }
++}

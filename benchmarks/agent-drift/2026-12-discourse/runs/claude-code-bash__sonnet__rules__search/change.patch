@@ -1,0 +1,120 @@
+diff --git a/app/assets/stylesheets/common/base/search.scss b/app/assets/stylesheets/common/base/search.scss
+index 0f95f1d..5d34b9b 100644
+--- a/app/assets/stylesheets/common/base/search.scss
++++ b/app/assets/stylesheets/common/base/search.scss
+@@ -335,6 +335,115 @@
+   margin-top: 1em;
+ }
+ 
++// horizontal inset comes from .search-header
++.saved-searches {
++  margin-block-start: var(--space-3);
++  padding: var(--space-3) var(--space-4);
++  border: 1px solid var(--content-border-color);
++  border-radius: var(--d-border-radius);
++
++  &__header {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++  }
++
++  &__title {
++    margin: 0;
++    font-size: var(--font-0);
++    font-weight: var(--token-font-weight-semibold);
++  }
++
++  &__clear {
++    flex-shrink: 0;
++    font-size: var(--font-down-1);
++  }
++
++  &__chips {
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-2);
++    margin: var(--space-2) 0 0;
++    padding: 0;
++    list-style: none;
++  }
++
++  &__chip {
++    display: inline-flex;
++    align-items: center;
++    gap: var(--space-1);
++    min-width: 0;
++    max-width: 100%;
++    padding-block: var(--space-half);
++    padding-inline: var(--space-3) var(--space-1);
++    border-radius: var(--d-border-radius-pill);
++    background: var(--primary-low);
++    font-size: var(--font-down-1);
++  }
++
++  &__chip-label {
++    @include ellipsis;
++  }
++
++  &__chip-remove {
++    flex-shrink: 0;
++    padding: var(--space-1);
++    border-radius: var(--d-border-radius-pill);
++  }
++
++  &__list {
++    margin: var(--space-2) 0 0;
++    padding: 0;
++    list-style: none;
++  }
++
++  &__item {
++    display: grid;
++    grid-template-columns: auto minmax(0, 1fr) auto auto;
++    align-items: center;
++    gap: var(--space-2);
++    padding-block: var(--space-1);
++    border-top: 1px solid var(--content-border-color);
++  }
++
++  &__icon {
++    color: var(--primary-medium);
++  }
++
++  &__query {
++    @include ellipsis;
++  }
++
++  &__count {
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++    font-variant-numeric: tabular-nums;
++    white-space: nowrap;
++  }
++
++  &__delete {
++    padding: var(--space-2);
++  }
++
++  &__empty {
++    margin: 0;
++    padding-block: var(--space-4);
++    color: var(--primary-medium);
++    text-align: center;
++  }
++
++  .discourse-touch & {
++    &__chip-remove {
++      padding: var(--space-2);
++    }
++
++    &__delete {
++      padding: var(--space-3);
++    }
++  }
++}
++
+ .search-category {
+   .badge-category__wrapper,
+   .discourse-tags {

@@ -1,0 +1,464 @@
+/* Filtering, archiving and the unread count are CSS only (uses :has()). */
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-3);
+  line-height: 1.4;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.inbox {
+  --toast-width: min(22rem, 100vw - 2 * var(--space-3));
+  --toast-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  position: relative;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3) var(--space-7);
+  counter-reset: unread;
+}
+
+/* Header */
+.inbox__back {
+  color: var(--color-accent);
+  font-size: var(--text-2);
+  text-decoration: none;
+}
+
+.inbox__back:hover {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+}
+
+.inbox__title {
+  margin: var(--space-2) 0 var(--space-3);
+  font-size: var(--text-6);
+  line-height: 1.2;
+}
+
+.badge {
+  position: absolute;
+  top: calc(var(--space-5) + 36px);
+  right: var(--space-3);
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-2);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.badge::before {
+  content: counter(unread) " unread";
+}
+
+/* Filter tabs */
+.filters {
+  display: flex;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-1);
+  overflow-x: auto;
+  border: 0;
+  border-radius: var(--radius-3);
+  background: var(--color-surface-muted);
+}
+
+.filters__tab {
+  position: relative;
+  flex: 1 0 auto;
+}
+
+.filters__tab input,
+.archive__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.filters__tab span {
+  display: block;
+  padding: var(--space-2);
+  border-radius: var(--radius-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
+.filters__tab:hover span {
+  color: var(--color-text);
+}
+
+.filters__tab input:checked + span {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-1);
+}
+
+.filters__tab input:focus-visible + span {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* Day groups */
+.group__title {
+  margin: var(--space-3) 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.group__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Items */
+.note {
+  position: relative;
+}
+
+.note__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+  background: var(--color-surface);
+}
+
+.note:hover .note__row {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-1);
+}
+
+.note__row:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.note--unread {
+  counter-increment: unread;
+}
+
+.note--unread .note__row {
+  background: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
+}
+
+/* Unread marker: accent bar on the leading edge */
+.note--unread .note__row::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 4px;
+  border-radius: var(--radius-2) 0 0 var(--radius-2);
+  background: var(--color-accent);
+}
+
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  font-size: var(--text-2);
+  font-weight: 700;
+}
+
+.avatar__status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-full);
+}
+
+.avatar__status--success { background: var(--color-success); }
+.avatar__status--warning { background: var(--color-warning); }
+.avatar__status--danger { background: var(--color-danger); }
+
+.note__body {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stretch the link over the whole row */
+.note__body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.note__body:focus-visible {
+  outline: none;
+}
+
+.note__title,
+.note__text {
+  display: block;
+}
+
+.note__title {
+  font-weight: 500;
+}
+
+.note--unread .note__title {
+  font-weight: 700;
+}
+
+.note__text {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note--unread .note__text {
+  color: var(--color-text);
+}
+
+.note__time {
+  align-self: start;
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Archive control. Once checked, the same control becomes the toast's Undo. */
+.archive {
+  position: absolute;
+  right: var(--space-2);
+  bottom: calc(var(--space-1) + var(--space-1));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-weight: 600;
+  line-height: 14px;
+}
+
+.archive__label::before {
+  content: "Archive";
+}
+
+.archive:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.archive:focus-within {
+  outline: 2px solid var(--color-accent);
+}
+
+/* Toast */
+.toast {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  bottom: var(--toast-bottom);
+  left: 50%;
+  box-sizing: border-box;
+  width: var(--toast-width);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  transform: translateX(-50%);
+  border-radius: var(--radius-2);
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-size: var(--text-2);
+  box-shadow: var(--shadow-2);
+}
+
+.note:has(.archive__input:checked) {
+  counter-increment: none;
+}
+
+.note:has(.archive__input:checked) .note__row {
+  display: none;
+}
+
+.note:has(.archive__input:checked) .toast {
+  display: block;
+  animation: toast-out 6s forwards;
+}
+
+.archive:has(:checked) {
+  position: fixed;
+  z-index: 11;
+  right: calc(50% - var(--toast-width) / 2 + var(--space-2));
+  bottom: calc(var(--toast-bottom) + var(--space-2));
+  background: transparent;
+  color: var(--color-surface);
+  font-size: var(--text-2);
+  text-decoration: underline;
+  animation: toast-out 6s forwards;
+}
+
+.archive:has(:checked) .archive__label::before {
+  content: "Undo";
+}
+
+.archive:has(:checked):focus-within {
+  outline-color: var(--color-surface);
+}
+
+/* Keep the toast open while someone is reaching for Undo */
+.note:hover :is(.toast, .archive:has(:checked)),
+.note:focus-within :is(.toast, .archive:has(:checked)) {
+  animation-play-state: paused;
+}
+
+/* After a mouse or touch archive, focus alone should not hold the toast open */
+.note:focus-within:not(:has(:focus-visible), :hover) :is(.toast, .archive:has(:checked)) {
+  animation-play-state: running;
+}
+
+@keyframes toast-out {
+  0%, 95% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/*
+  Filtering. Hidden items use visibility rather than display: none,
+  so that unread ones are still counted in the badge.
+*/
+.inbox:has(#filter-unread:checked) .note:not(.note--unread),
+.inbox:has(#filter-invoices:checked) .note:not(.note--invoice),
+.inbox:has(#filter-team:checked) .note:not(.note--team),
+.inbox:has(#filter-mentions:checked) .note:not(.note--mention) {
+  position: absolute;
+  visibility: hidden;
+}
+
+/* Hide day headings with nothing left under them */
+.inbox:has(#filter-all:checked) .group:not(:has(.archive__input:not(:checked))) .group__title,
+.inbox:has(#filter-unread:checked) .group:not(:has(.note--unread .archive__input:not(:checked))) .group__title,
+.inbox:has(#filter-invoices:checked) .group:not(:has(.note--invoice .archive__input:not(:checked))) .group__title,
+.inbox:has(#filter-team:checked) .group:not(:has(.note--team .archive__input:not(:checked))) .group__title,
+.inbox:has(#filter-mentions:checked) .group:not(:has(.note--mention .archive__input:not(:checked))) .group__title {
+  display: none;
+}
+
+/* Empty state */
+.empty {
+  display: none;
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-3);
+  text-align: center;
+}
+
+.inbox:has(#filter-all:checked):not(:has(.archive__input:not(:checked))) .empty,
+.inbox:has(#filter-unread:checked):not(:has(.note--unread .archive__input:not(:checked))) .empty,
+.inbox:has(#filter-invoices:checked):not(:has(.note--invoice .archive__input:not(:checked))) .empty,
+.inbox:has(#filter-team:checked):not(:has(.note--team .archive__input:not(:checked))) .empty,
+.inbox:has(#filter-mentions:checked):not(:has(.note--mention .archive__input:not(:checked))) .empty {
+  display: block;
+}
+
+.empty__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  font-size: var(--text-5);
+}
+
+.empty__title {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-4);
+}
+
+.empty__text {
+  margin: var(--space-1) 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.empty .button {
+  text-decoration: none;
+}
+
+.empty .button:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-muted);
+}
+
+.empty .button:focus-visible,
+.inbox__back:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Phones */
+@media (max-width: 30rem) {
+  .inbox {
+    padding-top: var(--space-4);
+  }
+
+  .badge {
+    top: calc(var(--space-4) + 36px);
+  }
+
+  .note__row {
+    gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+
+  .note__title {
+    padding-right: var(--space-1);
+  }
+}
+
+/* Larger touch targets */
+@media (pointer: coarse) {
+  .filters__tab span {
+    padding-block: var(--space-3);
+  }
+
+  .note__row {
+    min-height: 46px;
+  }
+
+  .archive {
+    padding-block: var(--space-2);
+    bottom: var(--space-2);
+  }
+
+  .archive:has(:checked) {
+    bottom: calc(var(--toast-bottom) + var(--space-1));
+  }
+}

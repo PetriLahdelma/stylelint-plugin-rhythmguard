@@ -1,0 +1,160 @@
+diff --git a/app/assets/stylesheets/admin/admin_config_area.scss b/app/assets/stylesheets/admin/admin_config_area.scss
+index adbade0..49e2334 100644
+--- a/app/assets/stylesheets/admin/admin_config_area.scss
++++ b/app/assets/stylesheets/admin/admin_config_area.scss
+@@ -355,3 +355,155 @@
+     }
+   }
+ }
++
++.admin-config-history {
++  display: flex;
++  flex-direction: column;
++  min-width: 0;
++  border: 1px solid var(--content-border-color);
++  border-radius: var(--d-border-radius);
++  background-color: var(--secondary);
++  overflow: hidden;
++
++  &__header {
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++    padding: var(--space-3) var(--space-4);
++    border-bottom: 1px solid var(--content-border-color);
++
++    @media (max-width: $mobile-breakpoint) {
++      padding: var(--space-2) var(--space-3);
++    }
++  }
++
++  &__title {
++    margin: 0;
++    font-size: var(--font-0);
++    font-weight: bold;
++  }
++
++  &__filter {
++    flex-shrink: 0;
++  }
++
++  &__list {
++    list-style: none;
++    margin: 0;
++    padding: 0;
++  }
++
++  &__item {
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    gap: var(--space-2) var(--space-3);
++    padding: var(--space-2) var(--space-4);
++    border-bottom: 1px solid var(--content-border-color);
++
++    &:last-child {
++      border-bottom: 0;
++    }
++
++    @media (max-width: $mobile-breakpoint) {
++      padding: var(--space-2) var(--space-3);
++    }
++  }
++
++  &__avatar {
++    flex-shrink: 0;
++    width: 24px;
++    height: 24px;
++    border-radius: 50%;
++  }
++
++  &__details {
++    display: flex;
++    flex: 1 1 200px;
++    flex-wrap: wrap;
++    align-items: center;
++    gap: var(--space-1) var(--space-2);
++    min-width: 0;
++
++    @media (max-width: $mobile-breakpoint) {
++      flex-basis: 100%;
++    }
++  }
++
++  &__setting {
++    min-width: 0;
++    overflow: hidden;
++    text-overflow: ellipsis;
++    white-space: nowrap;
++    font-size: var(--font-down-1);
++    font-weight: 600;
++    color: var(--primary-high);
++  }
++
++  &__value {
++    display: inline-block;
++    max-width: 100%;
++    padding: 2px var(--space-1);
++    border-radius: var(--d-border-radius);
++    font-size: var(--font-down-2);
++    overflow: hidden;
++    text-overflow: ellipsis;
++    white-space: nowrap;
++
++    &.--old {
++      color: var(--primary-medium);
++      background-color: var(--danger-low);
++      text-decoration: line-through;
++    }
++
++    &.--new {
++      color: var(--primary-high);
++      background-color: var(--success-low);
++    }
++  }
++
++  &__timestamp {
++    flex-shrink: 0;
++    font-size: var(--font-down-1);
++    color: var(--primary-medium);
++    white-space: nowrap;
++
++    @media (max-width: $mobile-breakpoint) {
++      margin-left: auto;
++    }
++  }
++
++  &__revert {
++    flex-shrink: 0;
++    margin-left: auto;
++
++    @media (max-width: $mobile-breakpoint) {
++      margin-left: 0;
++    }
++  }
++
++  &__footer {
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++    padding: var(--space-2) var(--space-4);
++    border-top: 1px solid var(--content-border-color);
++    font-size: var(--font-down-1);
++    color: var(--primary-medium);
++
++    @media (max-width: $mobile-breakpoint) {
++      padding: var(--space-2) var(--space-3);
++    }
++  }
++
++  &__pagination {
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    gap: var(--space-1);
++  }
++}

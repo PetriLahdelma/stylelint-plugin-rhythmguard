@@ -1,0 +1,148 @@
+diff --git a/app/assets/stylesheets/common/base/search.scss b/app/assets/stylesheets/common/base/search.scss
+index 0f95f1d..f613b23 100644
+--- a/app/assets/stylesheets/common/base/search.scss
++++ b/app/assets/stylesheets/common/base/search.scss
+@@ -331,6 +331,143 @@
+   }
+ }
+ 
++.saved-searches {
++  margin-top: var(--space-3);
++  border: 1px solid var(--content-border-color);
++  border-radius: var(--d-border-radius);
++  padding: var(--space-4);
++
++  @include viewport.until(sm) {
++    padding: var(--space-3);
++  }
++
++  &__header {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++    margin-bottom: var(--space-3);
++  }
++
++  &__title {
++    min-width: 0;
++    margin: 0;
++    font-size: var(--font-0);
++    font-weight: var(--token-font-weight-semibold);
++
++    @include ellipsis;
++  }
++
++  &__clear {
++    flex-shrink: 0;
++    font-size: var(--font-down-1);
++  }
++
++  &__chips {
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-2);
++    margin: 0 0 var(--space-3);
++    padding: 0;
++    list-style: none;
++  }
++
++  &__chip {
++    display: inline-flex;
++    align-items: center;
++    gap: var(--space-1);
++    max-width: 100%;
++    padding: var(--space-half) var(--space-1) var(--space-half) var(--space-3);
++    border-radius: var(--d-border-radius-pill);
++    background: var(--primary-low);
++    font-size: var(--font-down-1);
++  }
++
++  &__chip-label {
++    min-width: 0;
++    color: var(--primary);
++
++    @include ellipsis;
++  }
++
++  &__chip-remove,
++  &__delete {
++    display: inline-flex;
++    flex-shrink: 0;
++    align-items: center;
++    justify-content: center;
++    min-width: var(--space-6);
++    min-height: var(--space-6);
++    padding: 0;
++    border: 0;
++    border-radius: var(--d-border-radius);
++    background: transparent;
++    color: var(--primary-medium);
++
++    .discourse-no-touch & {
++      &:hover {
++        background: var(--primary-low);
++        color: var(--primary);
++
++        .d-icon {
++          color: inherit;
++        }
++      }
++    }
++
++    &:focus-visible {
++      @include default-focus;
++    }
++
++    .discourse-touch & {
++      min-width: var(--space-9);
++      min-height: var(--space-9);
++    }
++  }
++
++  &__chip-remove {
++    border-radius: var(--d-border-radius-pill);
++  }
++
++  &__list {
++    margin: 0;
++    padding: 0;
++    list-style: none;
++  }
++
++  &__item {
++    display: grid;
++    grid-template-columns: auto minmax(0, 1fr) auto auto;
++    align-items: center;
++    gap: var(--space-2);
++    padding-block: var(--space-1);
++    border-top: 1px solid var(--content-border-color);
++  }
++
++  &__icon {
++    color: var(--primary-medium);
++  }
++
++  &__query {
++    color: var(--primary);
++
++    @include ellipsis;
++  }
++
++  &__count {
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++    font-variant-numeric: tabular-nums;
++    text-align: end;
++  }
++
++  &__empty {
++    padding: var(--space-6) var(--space-4);
++    color: var(--primary-medium);
++    text-align: center;
++  }
++}
++
+ .fps-invalid {
+   margin-top: 1em;
+ }

@@ -1,0 +1,187 @@
+diff --git a/app/assets/stylesheets/admin/api.scss b/app/assets/stylesheets/admin/api.scss
+index 128b1be..8ea79f8 100644
+--- a/app/assets/stylesheets/admin/api.scss
++++ b/app/assets/stylesheets/admin/api.scss
+@@ -199,6 +199,182 @@
+       display: inline;
+     }
+   }
++
++  .api-key-usage {
++    display: flex;
++    flex-direction: column;
++    gap: var(--space-4);
++    margin-bottom: var(--space-6);
++
++    &__header {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2) var(--space-4);
++    }
++
++    &__title {
++      margin: 0;
++      font-size: var(--font-up-1);
++      font-weight: bold;
++    }
++
++    &__period {
++      display: inline-flex;
++      max-width: 100%;
++      border: 1px solid var(--primary-low);
++      border-radius: var(--d-border-radius);
++      overflow: hidden;
++    }
++
++    &__period-option {
++      padding: var(--space-1) var(--space-3);
++      font-size: var(--font-down-1);
++      color: var(--primary-medium);
++      background: transparent;
++      border: 0;
++      cursor: pointer;
++
++      & + & {
++        border-left: 1px solid var(--primary-low);
++      }
++
++      &.is-active {
++        color: var(--secondary);
++        background: var(--tertiary);
++      }
++
++      @include viewport.until(sm) {
++        min-height: var(--space-11);
++        padding: var(--space-2) var(--space-3);
++      }
++    }
++
++    &__stats {
++      display: grid;
++      grid-template-columns: repeat(3, minmax(0, 1fr));
++      gap: var(--space-3);
++    }
++
++    &__stat {
++      display: flex;
++      flex-direction: column;
++      gap: var(--space-half);
++      min-width: 0;
++      padding: var(--space-3);
++      background: var(--primary-very-low);
++      border: 1px solid var(--primary-low);
++      border-radius: var(--d-border-radius);
++    }
++
++    &__stat-label {
++      font-size: var(--font-down-1);
++      color: var(--primary-medium);
++      overflow-wrap: anywhere;
++    }
++
++    &__stat-value {
++      font-size: var(--font-up-2);
++      font-weight: bold;
++      font-variant-numeric: tabular-nums;
++    }
++
++    &__table-wrapper {
++      overflow-x: auto;
++      -webkit-overflow-scrolling: touch;
++    }
++
++    &__table {
++      width: 100%;
++      border-collapse: collapse;
++      font-size: var(--font-down-1);
++
++      th,
++      td {
++        padding: var(--space-2);
++        text-align: left;
++        white-space: nowrap;
++        border-bottom: 1px solid var(--primary-low);
++      }
++
++      th {
++        font-weight: normal;
++        color: var(--primary-medium);
++      }
++
++      td {
++        font-variant-numeric: tabular-nums;
++      }
++    }
++
++    &__status {
++      display: inline-block;
++      padding: 0 var(--space-2);
++      font-size: var(--font-down-2);
++      font-weight: bold;
++      color: var(--primary);
++      background: var(--primary-low);
++      border-radius: var(--d-border-radius-pill);
++
++      &.--success {
++        background: var(--success-low);
++      }
++
++      &.--warning {
++        background: var(--highlight-bg);
++      }
++
++      &.--error {
++        background: var(--danger-low);
++      }
++    }
++
++    &__banner {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      gap: var(--space-3);
++      padding: var(--space-3) var(--space-4);
++      color: var(--primary);
++      background: var(--danger-low);
++      border: 1px solid var(--danger-medium);
++      border-radius: var(--d-border-radius);
++    }
++
++    &__banner-icon {
++      flex-shrink: 0;
++      color: var(--danger);
++    }
++
++    &__banner-text {
++      flex: 1 1 auto;
++      min-width: 0;
++      margin: 0;
++    }
++
++    &__banner-action {
++      flex-shrink: 0;
++
++      @include viewport.until(sm) {
++        width: 100%;
++      }
++    }
++
++    @include viewport.until(sm) {
++      &__stats {
++        gap: var(--space-2);
++      }
++
++      &__stat {
++        padding: var(--space-2);
++      }
++
++      &__stat-value {
++        font-size: var(--font-up-1);
++      }
++    }
++  }
+ }
+ 
+ // Webhook

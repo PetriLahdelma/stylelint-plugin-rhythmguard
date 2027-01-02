@@ -1,0 +1,32 @@
+{
+  "brief": "inbox",
+  "guidance": "files-only",
+  "id": "claude-code__sonnet__conventional__files-only__inbox__1",
+  "model": "sonnet",
+  "repeat": 1,
+  "system": "conventional",
+  "tool": "claude-code",
+  "modelId": "claude-sonnet-5-6",
+  "prompt": "Add a notifications page to this project: src/notifications.html, with its own styles in src/notifications.css. It needs a header with an unread count badge, a row of filter tabs, a list grouped by day where each item has an avatar with a small status dot, a title, a line of secondary text and a small timestamp, an unread marker, an empty state, and a toast that confirms archiving. Keep the list items compact, make unread items stand out, include hover and focus states, and make it work on a phone. Make it look polished and finished. Do not ask questions; write the files.",
+  "reply": "I added the notifications page in `src/notifications.html` and `src/notifications.css`, and listed it in the README. I haven't opened it in a browser, so layout, phone behaviour and the script are untested.\n\n**What's on the page**\n- **Header:** the title, an unread count badge and a \"Mark all as read\" button.\n- **Filters:** All, Unread, Invoices, Payments and Account. On narrow screens the row scrolls sideways.\n- **List:** compact rows grouped by day, each with an initials avatar, status dot, title, secondary line, time and archive button.\n- **Unread items:** a blue bar on the left, a tinted background, a bold title and a blue timestamp.\n- **Empty state and toast:** archiving shows a toast with Undo, which closes after about 6 seconds.\n- **Interaction and phone layout:** there are hover and keyboard focus states, and on phones the secondary text can wrap to two lines.\n\nIt uses your existing tokens and the card and button styles; I didn't change any shared files.\n\n**Things to know**\n- **JavaScript:** your project is plain HTML and CSS, but filtering and archiving need a script, so I put a small one inline. There's still no build step, and without JavaScript the list still shows.\n- **Sample data:** the names, amounts and dates are made up. Item links point to `#`, and read or archived state resets on reload.\n- **Status dots:** green means paid, amber due soon, red overdue and grey general. The colour isn't labelled, so the title of each item carries the same meaning in words.\n\nTo check it, open `src/notifications.html`, archive every item to see the empty state, and try it at about 375px wide.",
+  "startedAt": "2026-12-25T19:44:33.354Z",
+  "tokens": {
+    "claude-sonnet-5-6": {
+      "inputTokens": 8,
+      "outputTokens": 9455,
+      "cacheReadInputTokens": 26982,
+      "cacheCreationInputTokens": 11699,
+      "webSearchRequests": 0,
+      "costUSD": 0.1440602,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1040,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 11699,
+      "canonicalModel": "claude-sonnet-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "toolVersion": "2.1.358 (Claude Code)"
+}

@@ -1,0 +1,393 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-3);
+  line-height: 1.5;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+.billing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-4);
+}
+
+.billing h1 {
+  font-size: var(--text-6);
+  line-height: 1.2;
+}
+
+.billing .card {
+  padding: var(--space-6);
+}
+
+.billing__back {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-2);
+}
+
+.billing__intro,
+.muted {
+  color: var(--color-text-muted);
+}
+
+.muted {
+  font-size: var(--text-2);
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-accent-strong);
+}
+
+a:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+
+.billing .button {
+  justify-content: center;
+  min-height: 36px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The shared .button:hover would put a dark blue fill behind dark text. */
+.billing .button--quiet:hover {
+  border-color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+}
+
+.billing .button--danger {
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
+}
+
+.billing .button--danger:hover {
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+}
+
+.billing .button--danger:focus-visible {
+  outline-color: var(--color-danger);
+}
+
+/* Plan */
+
+.plan__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.plan__label {
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.billing .plan__name {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-5);
+}
+
+.plan__price strong {
+  font-size: var(--text-6);
+  font-variant-numeric: tabular-nums;
+}
+
+.usage {
+  margin: var(--space-6) 0 var(--space-5);
+}
+
+.usage__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--text-2);
+}
+
+.usage__track {
+  height: var(--space-2);
+  margin: var(--space-2) 0;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+
+.usage__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+.usage__note {
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+}
+
+/* Payment method */
+
+.payment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+}
+
+.payment:hover,
+.payment:focus-within {
+  border-color: var(--color-text-muted);
+}
+
+.payment__brand {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  background: var(--color-surface-muted);
+  font-size: var(--text-1);
+  font-weight: 700;
+}
+
+.payment__details {
+  flex: 1;
+  min-width: 0;
+}
+
+.payment__number {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-weight: 600;
+}
+
+/* Badge and status pills */
+
+.badge,
+.pill {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-1);
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge {
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent-strong);
+}
+
+.pill--paid {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.pill--due {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.pill--failed {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* Invoices */
+
+.invoices {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.invoices th,
+.invoices td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.invoices th {
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-weight: 600;
+  text-align: left;
+}
+
+.invoices tbody tr:hover,
+.invoices tbody tr:focus-within {
+  background: var(--color-surface-muted);
+}
+
+.invoices tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.invoices .invoices__amount,
+.invoices__action {
+  text-align: right;
+}
+
+.invoices__id {
+  font-weight: 600;
+}
+
+.invoices__action a {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-1);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Danger zone */
+
+.danger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+/* Two classes, to win over the .card border shorthand. */
+.card.danger {
+  border-color: var(--color-danger);
+}
+
+.danger__title {
+  color: var(--color-danger);
+}
+
+.danger .button {
+  flex: none;
+}
+
+/* Phone */
+
+@media (max-width: 36rem) {
+  .billing {
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-3);
+  }
+
+  .billing .card {
+    padding: var(--space-4);
+  }
+
+  .billing .button {
+    min-height: 44px;
+  }
+
+  .billing > .card > .button {
+    width: 100%;
+  }
+
+  .payment {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .payment .button {
+    width: 100%;
+  }
+
+  /* Each invoice becomes a two-line block. */
+  .invoices,
+  .invoices tbody {
+    display: block;
+  }
+
+  .invoices thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .invoices tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "id     status amount"
+      "date   date   action";
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .invoices tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .invoices tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .invoices__id { grid-area: id; }
+  .invoices__date { grid-area: date; color: var(--color-text-muted); }
+  .invoices__status { grid-area: status; }
+  .invoices__amount { grid-area: amount; }
+  .invoices__action { grid-area: action; }
+
+  .invoices__action a {
+    padding: var(--space-2) 0 var(--space-2) var(--space-4);
+  }
+
+  .danger {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+}

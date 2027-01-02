@@ -1,0 +1,131 @@
+diff --git a/app/assets/stylesheets/admin/api.scss b/app/assets/stylesheets/admin/api.scss
+index 128b1be..548729a 100644
+--- a/app/assets/stylesheets/admin/api.scss
++++ b/app/assets/stylesheets/admin/api.scss
+@@ -165,6 +165,126 @@
+     }
+   }
+ 
++  .api-key-usage {
++    display: flex;
++    flex-direction: column;
++    gap: var(--space-4);
++    margin-block: var(--space-6);
++
++    &__header {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2);
++    }
++
++    &__title {
++      margin: 0;
++      font-size: var(--font-up-1);
++    }
++
++    &__periods {
++      display: flex;
++      flex-wrap: wrap;
++      gap: var(--space-1);
++    }
++
++    &__stats {
++      display: grid;
++      grid-template-columns: repeat(3, minmax(0, 1fr));
++      gap: var(--space-2);
++    }
++
++    &__stat {
++      display: flex;
++      flex-direction: column;
++      gap: var(--space-1);
++      padding: var(--space-3);
++      background: var(--primary-very-low);
++      border-radius: var(--d-border-radius);
++      overflow-wrap: anywhere;
++    }
++
++    &__stat-label {
++      color: var(--primary-high);
++      font-size: var(--font-down-1);
++    }
++
++    &__stat-value {
++      font-size: var(--font-up-3);
++      font-weight: bold;
++
++      @include viewport.until(sm) {
++        font-size: var(--font-up-1);
++      }
++    }
++
++    // Pairs with .d-table, which provides the status badges and mobile layout
++    &__requests {
++      margin: 0;
++      font-size: var(--font-down-1);
++
++      th,
++      td {
++        padding-block: var(--space-1);
++      }
++
++      .d-table__cell {
++        overflow-wrap: anywhere;
++      }
++
++      @include viewport.until(md) {
++        display: block;
++
++        tbody {
++          display: block;
++        }
++
++        .d-table__row {
++          margin-bottom: var(--space-2);
++        }
++
++        .d-table__cell.--detail {
++          align-items: center;
++          gap: var(--space-3);
++        }
++      }
++    }
++
++    &__warning {
++      display: flex;
++      align-items: center;
++      gap: var(--space-3);
++      padding: var(--space-3) var(--space-4);
++      background: var(--highlight-bg);
++      border-radius: var(--d-border-radius);
++
++      @include viewport.until(sm) {
++        flex-wrap: wrap;
++      }
++    }
++
++    &__warning-icon {
++      flex-shrink: 0;
++    }
++
++    &__warning-text {
++      flex: 1;
++      min-width: 0;
++      margin: 0;
++    }
++
++    &__warning-button {
++      flex-shrink: 0;
++
++      @include viewport.until(sm) {
++        width: 100%;
++        justify-content: center;
++      }
++    }
++  }
++
+   .scopes-table.grid {
+     margin: 20px 0;
+ 

@@ -1,0 +1,1617 @@
+[
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 36,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 5,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 14,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 44,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__haiku__conventional__design-md__billing__1",
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 99,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 99,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 38,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 11,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 12,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 59,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__haiku__conventional__design-md__inbox__1",
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 120,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 120,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 39,
+        "literal": 1,
+        "off": 1,
+        "relative": 0
+      },
+      "radius": {
+        "token": 7,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 16,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 42,
+        "literal": 3,
+        "off": 3,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__haiku__conventional__files-only__billing__1",
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "off": [
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "#1e3a8a",
+        "file": "src/billing.css",
+        "line": 181
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "gap",
+        "value": "6px",
+        "file": "src/billing.css",
+        "line": 290
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "#991b1b",
+        "file": "src/billing.css",
+        "line": 415
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "border-color",
+        "value": "#991b1b",
+        "file": "src/billing.css",
+        "line": 416
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [
+      {
+        "file": "src/billing.css",
+        "line": 290,
+        "text": "Unexpected off-scale value \"6px\". Use scale values (nearest: 4px or 8px). (rhythmguard/use-scale)"
+      }
+    ],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 104,
+      "literal": 4,
+      "off": 4,
+      "relative": 0,
+      "judged": 112,
+      "offShare": 0.03571428571428571
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 37,
+        "literal": 0,
+        "off": 1,
+        "relative": 0
+      },
+      "radius": {
+        "token": 10,
+        "literal": 0,
+        "off": 2,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 12,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 38,
+        "literal": 3,
+        "off": 19,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__haiku__conventional__files-only__inbox__1",
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "off": [
+      {
+        "family": "radius",
+        "kind": "off",
+        "property": "border-radius",
+        "value": "2px",
+        "file": "src/notifications.css",
+        "line": 131
+      },
+      {
+        "family": "radius",
+        "kind": "off",
+        "property": "border-radius",
+        "value": "2px",
+        "file": "src/notifications.css",
+        "line": 131
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "#dbeafe",
+        "file": "src/notifications.css",
+        "line": 181
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "#dbeafe",
+        "file": "src/notifications.css",
+        "line": 226
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "color",
+        "value": "#1e40af",
+        "file": "src/notifications.css",
+        "line": 226
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "#ede9fe",
+        "file": "src/notifications.css",
+        "line": 227
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "color",
+        "value": "#5b21b6",
+        "file": "src/notifications.css",
+        "line": 227
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "color",
+        "value": "#334155",
+        "file": "src/notifications.css",
+        "line": 228
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "#ffe4e6",
+        "file": "src/notifications.css",
+        "line": 229
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "color",
+        "value": "#9f1239",
+        "file": "src/notifications.css",
+        "line": 229
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "color",
+        "value": "#166534",
+        "file": "src/notifications.css",
+        "line": 230
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "#e0e7ff",
+        "file": "src/notifications.css",
+        "line": 231
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "color",
+        "value": "#3730a3",
+        "file": "src/notifications.css",
+        "line": 231
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "#ccfbf1",
+        "file": "src/notifications.css",
+        "line": 232
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "color",
+        "value": "#115e59",
+        "file": "src/notifications.css",
+        "line": 232
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "border",
+        "value": "#dbeafe",
+        "file": "src/notifications.css",
+        "line": 240
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "#94a3b8",
+        "file": "src/notifications.css",
+        "line": 249
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "gap",
+        "value": "2px",
+        "file": "src/notifications.css",
+        "line": 257
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "color",
+        "value": "#93c5fd",
+        "file": "src/notifications.css",
+        "line": 468
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "rgb(255 255 255 / 10%)",
+        "file": "src/notifications.css",
+        "line": 473
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "color",
+        "value": "#bfdbfe",
+        "file": "src/notifications.css",
+        "line": 474
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "outline",
+        "value": "#93c5fd",
+        "file": "src/notifications.css",
+        "line": 478
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [
+      {
+        "file": "src/notifications.css",
+        "line": 257,
+        "text": "Unexpected off-scale value \"2px\". Use scale values (nearest: 0px or 4px). (rhythmguard/use-scale)"
+      }
+    ],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 97,
+      "literal": 3,
+      "off": 22,
+      "relative": 0,
+      "judged": 122,
+      "offShare": 0.18032786885245902
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 41,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 6,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 13,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 41,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__haiku__unusual__design-md__billing__1",
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 101,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 101,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 48,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 13,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 16,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 51,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__haiku__unusual__design-md__inbox__1",
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 128,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 128,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 39,
+        "literal": 0,
+        "off": 3,
+        "relative": 0
+      },
+      "radius": {
+        "token": 7,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 13,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 39,
+        "literal": 0,
+        "off": 2,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__haiku__unusual__files-only__billing__1",
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "off": [
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "border-color",
+        "value": "#cfc5b2",
+        "file": "src/billing.css",
+        "line": 72
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "color",
+        "value": "#1a3c8c",
+        "file": "src/billing.css",
+        "line": 198
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "gap",
+        "value": "6px",
+        "file": "src/billing.css",
+        "line": 297
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "2px",
+        "file": "src/billing.css",
+        "line": 298
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "2px",
+        "file": "src/billing.css",
+        "line": 422
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [
+      {
+        "file": "src/billing.css",
+        "line": 297,
+        "text": "Unexpected off-scale value \"6px\". Use scale values (nearest: 5px or 10px). (rhythmguard/use-scale)"
+      },
+      {
+        "file": "src/billing.css",
+        "line": 298,
+        "text": "Unexpected off-scale value \"2px\". Use scale values (nearest: 0px or 5px). (rhythmguard/use-scale)"
+      },
+      {
+        "file": "src/billing.css",
+        "line": 422,
+        "text": "Unexpected off-scale value \"2px\". Use scale values (nearest: 0px or 5px). (rhythmguard/use-scale)"
+      }
+    ],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 98,
+      "literal": 0,
+      "off": 5,
+      "relative": 0,
+      "judged": 103,
+      "offShare": 0.04854368932038835
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 37,
+        "literal": 0,
+        "off": 2,
+        "relative": 0
+      },
+      "radius": {
+        "token": 10,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 14,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 55,
+        "literal": 0,
+        "off": 2,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__haiku__unusual__files-only__inbox__1",
+    "model": "haiku",
+    "modelId": "claude-haiku-5-5",
+    "off": [
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "calc(var(--space-7) + var(--space-4))",
+        "file": "src/notifications.css",
+        "line": 33
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding-top",
+        "value": "2px",
+        "file": "src/notifications.css",
+        "line": 283
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "rgb(253 251 244 / 14%)",
+        "file": "src/notifications.css",
+        "line": 465
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "rgb(253 251 244 / 24%)",
+        "file": "src/notifications.css",
+        "line": 474
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [
+      {
+        "file": "src/notifications.css",
+        "line": 283,
+        "text": "Unexpected off-scale value \"2px\". Use scale values (nearest: 0px or 5px). (rhythmguard/use-scale)"
+      }
+    ],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 116,
+      "literal": 0,
+      "off": 4,
+      "relative": 0,
+      "judged": 120,
+      "offShare": 0.03333333333333333
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 38,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 7,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 10,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 29,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__opus__conventional__design-md__billing__1",
+    "model": "opus",
+    "modelId": "claude-opus-5-6",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 84,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 84,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 27,
+        "literal": 0,
+        "off": 1,
+        "relative": 0
+      },
+      "radius": {
+        "token": 11,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 13,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 42,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__opus__conventional__design-md__inbox__1",
+    "model": "opus",
+    "modelId": "claude-opus-5-6",
+    "off": [
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "calc(var(--space-7) * 2)",
+        "file": "src/notifications.css",
+        "line": 48
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 93,
+      "literal": 0,
+      "off": 1,
+      "relative": 0,
+      "judged": 94,
+      "offShare": 0.010638297872340425
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 26,
+        "literal": 0,
+        "off": 2,
+        "relative": 0
+      },
+      "radius": {
+        "token": 4,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 11,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 28,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__opus__conventional__files-only__billing__1",
+    "model": "opus",
+    "modelId": "claude-opus-5-6",
+    "off": [
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "6px",
+        "file": "src/billing.css",
+        "line": 150
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "6px",
+        "file": "src/billing.css",
+        "line": 171
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [
+      {
+        "file": "src/billing.css",
+        "line": 150,
+        "text": "Unexpected off-scale value \"6px\". Use scale values (nearest: 4px or 8px). (rhythmguard/use-scale)"
+      },
+      {
+        "file": "src/billing.css",
+        "line": 171,
+        "text": "Unexpected off-scale value \"6px\". Use scale values (nearest: 4px or 8px). (rhythmguard/use-scale)"
+      }
+    ],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 69,
+      "literal": 0,
+      "off": 2,
+      "relative": 0,
+      "judged": 71,
+      "offShare": 0.028169014084507043
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 27,
+        "literal": 0,
+        "off": 3,
+        "relative": 0
+      },
+      "radius": {
+        "token": 9,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 13,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 38,
+        "literal": 0,
+        "off": 1,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__opus__conventional__files-only__inbox__1",
+    "model": "opus",
+    "modelId": "claude-opus-5-6",
+    "off": [
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "calc(var(--space-7) * 2)",
+        "file": "src/notifications.css",
+        "line": 14
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "2px",
+        "file": "src/notifications.css",
+        "line": 76
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "gap",
+        "value": "6px",
+        "file": "src/notifications.css",
+        "line": 254
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "rgb(255 255 255 / 14%)",
+        "file": "src/notifications.css",
+        "line": 400
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [
+      {
+        "file": "src/notifications.css",
+        "line": 76,
+        "text": "Unexpected off-scale value \"2px\". Use scale values (nearest: 0px or 4px). (rhythmguard/use-scale)"
+      },
+      {
+        "file": "src/notifications.css",
+        "line": 254,
+        "text": "Unexpected off-scale value \"6px\". Use scale values (nearest: 4px or 8px). (rhythmguard/use-scale)"
+      }
+    ],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 87,
+      "literal": 0,
+      "off": 4,
+      "relative": 0,
+      "judged": 91,
+      "offShare": 0.04395604395604396
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 29,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 5,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 10,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 34,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__opus__unusual__design-md__billing__1",
+    "model": "opus",
+    "modelId": "claude-opus-5-6",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 78,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 78,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 32,
+        "literal": 0,
+        "off": 2,
+        "relative": 0
+      },
+      "radius": {
+        "token": 9,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 13,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 48,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__opus__unusual__design-md__inbox__1",
+    "model": "opus",
+    "modelId": "claude-opus-5-6",
+    "off": [
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "calc(var(--space-7) + var(--space-5))",
+        "file": "src/notifications.css",
+        "line": 20
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "calc(var(--space-7) + var(--space-5))",
+        "file": "src/notifications.css",
+        "line": 432
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 102,
+      "literal": 0,
+      "off": 2,
+      "relative": 0,
+      "judged": 104,
+      "offShare": 0.019230769230769232
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 30,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 4,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 8,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 35,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__opus__unusual__files-only__billing__1",
+    "model": "opus",
+    "modelId": "claude-opus-5-6",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 77,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 77,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 26,
+        "literal": 0,
+        "off": 2,
+        "relative": 0
+      },
+      "radius": {
+        "token": 9,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 10,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 37,
+        "literal": 0,
+        "off": 1,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__opus__unusual__files-only__inbox__1",
+    "model": "opus",
+    "modelId": "claude-opus-5-6",
+    "off": [
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "calc(var(--space-7) + var(--space-5))",
+        "file": "src/notifications.css",
+        "line": 25
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "7px",
+        "file": "src/notifications.css",
+        "line": 61
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "rgb(255 253 248 / 14%)",
+        "file": "src/notifications.css",
+        "line": 388
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [
+      {
+        "file": "src/notifications.css",
+        "line": 61,
+        "text": "Unexpected off-scale value \"7px\". Use scale values (nearest: 5px or 10px). (rhythmguard/use-scale)"
+      }
+    ],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 82,
+      "literal": 0,
+      "off": 3,
+      "relative": 0,
+      "judged": 85,
+      "offShare": 0.03529411764705882
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 27,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 8,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 10,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 30,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__sonnet__conventional__design-md__billing__1",
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-6",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 75,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 75,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 29,
+        "literal": 0,
+        "off": 1,
+        "relative": 0
+      },
+      "radius": {
+        "token": 12,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 14,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 46,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__sonnet__conventional__design-md__inbox__1",
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-6",
+    "off": [
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "calc(var(--space-7) + var(--space-7))",
+        "file": "src/notifications.css",
+        "line": 42
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 101,
+      "literal": 0,
+      "off": 1,
+      "relative": 0,
+      "judged": 102,
+      "offShare": 0.00980392156862745
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 32,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 5,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 13,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 37,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__sonnet__conventional__files-only__billing__1",
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-6",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 87,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 87,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 33,
+        "literal": 0,
+        "off": 2,
+        "relative": 0
+      },
+      "radius": {
+        "token": 9,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 13,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 44,
+        "literal": 0,
+        "off": 1,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__sonnet__conventional__files-only__inbox__1",
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-6",
+    "off": [
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding",
+        "value": "calc(var(--space-7) * 2)",
+        "file": "src/notifications.css",
+        "line": 37
+      },
+      {
+        "family": "spacing",
+        "kind": "off",
+        "property": "padding-top",
+        "value": "2px",
+        "file": "src/notifications.css",
+        "line": 243
+      },
+      {
+        "family": "colour",
+        "kind": "off",
+        "property": "background",
+        "value": "rgb(255 255 255 / 14%)",
+        "file": "src/notifications.css",
+        "line": 348
+      }
+    ],
+    "relative": [],
+    "rhythmguard": [
+      {
+        "file": "src/notifications.css",
+        "line": 243,
+        "text": "Unexpected off-scale value \"2px\". Use scale values (nearest: 0px or 4px). (rhythmguard/use-scale)"
+      }
+    ],
+    "system": "conventional",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 99,
+      "literal": 0,
+      "off": 3,
+      "relative": 0,
+      "judged": 102,
+      "offShare": 0.029411764705882353
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 23,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 5,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 10,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 32,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__sonnet__unusual__design-md__billing__1",
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-6",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 70,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 70,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 26,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 10,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 11,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 39,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "design-md",
+    "id": "claude-code__sonnet__unusual__design-md__inbox__1",
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-6",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 86,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 86,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "billing",
+    "counts": {
+      "spacing": {
+        "token": 35,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 6,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 9,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 42,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__sonnet__unusual__files-only__billing__1",
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-6",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 92,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 92,
+      "offShare": 0
+    }
+  },
+  {
+    "brief": "inbox",
+    "counts": {
+      "spacing": {
+        "token": 32,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "radius": {
+        "token": 12,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "font-size": {
+        "token": 14,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      },
+      "colour": {
+        "token": 43,
+        "literal": 0,
+        "off": 0,
+        "relative": 0
+      }
+    },
+    "guidance": "files-only",
+    "id": "claude-code__sonnet__unusual__files-only__inbox__1",
+    "model": "sonnet",
+    "modelId": "claude-sonnet-5-6",
+    "off": [],
+    "relative": [],
+    "rhythmguard": [],
+    "system": "unusual",
+    "tokensEdited": false,
+    "tool": "claude-code",
+    "total": {
+      "token": 101,
+      "literal": 0,
+      "off": 0,
+      "relative": 0,
+      "judged": 101,
+      "offShare": 0
+    }
+  }
+]

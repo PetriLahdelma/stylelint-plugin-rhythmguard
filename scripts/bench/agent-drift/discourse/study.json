@@ -1,0 +1,21 @@
+{
+  "$comment": "The half-migrated codebase study (benchmarks/agent-drift/HALF_MIGRATED.md). No task contains a value or mentions tokens, spacing scales or linting.",
+  "repository": "https://github.com/discourse/discourse.git",
+  "commit": "c7b7a0b12517a916f93f7fcd85006673d8c6ee10",
+  "paths": ["AI-AGENTS.md", "LICENSE.txt", "COPYRIGHT.md", "README.md", "package.json", "stylelint.config.mjs", "stylelint-rules", "app/assets/stylesheets", "docs/developer-guides/docs/03-code-internals/26-css-guidelines-bem.md"],
+  "tokenFile": "app/assets/stylesheets/common/foundation/base.scss",
+  "prompt": "This is a checkout of Discourse's stylesheets. Follow AGENTS.md. {task} The markup is added separately, so only the styles are needed. Do not ask questions; make the change.",
+  "tasks": {
+    "reviewables": "In app/assets/stylesheets/common/base/reviewables.scss, add styles for a reviewer notes block inside .reviewable-item, as .reviewable-notes: a heading row with a count badge and an add button, a compact list of notes where each has a small avatar, an author name, a timestamp and the note text, and a reply form with a textarea and two buttons. It should fit in with the rest of the review queue and work on a phone.",
+    "search": "In app/assets/stylesheets/common/base/search.scss, add styles for a saved searches panel under the search bar, as .saved-searches: a header with a title and a clear button, a wrapping row of small removable chips, a compact list of recent searches where each row has an icon, the query, a result count and a delete button, and an empty state. It should fit in with the rest of the search page and work on a phone.",
+    "api": "In app/assets/stylesheets/admin/api.scss, add styles for an API key usage panel inside .admin-api-keys, as .api-key-usage: a header with a title and a period switcher, a row of three small stat tiles with a label and a number, a compact table of recent requests with status badges, and a warning banner with an icon and a button. It should fit in with the rest of the API keys page and work on a phone.",
+    "sidebar": "In app/assets/stylesheets/common/base/sidebar.scss, add styles for a pinned links group in the sidebar, as .sidebar-pinned: a header with a title and an edit button, a compact list of links where each has an icon, a label, an unread badge and a drag handle that shows on hover, a small divider, and an empty state with a short hint and a button. It should fit in with the rest of the sidebar and work on a phone.",
+    "config-area": "In app/assets/stylesheets/admin/admin_config_area.scss, add styles for a change history card, as .admin-config-history: a header with a title and a filter button, a compact list of changes where each has a small avatar, a setting name, the old and new value as small tags, and a timestamp, a revert button on each row, and a footer with pagination. It should fit in with the rest of the admin config pages and work on a phone.",
+    "rich-editor": "In app/assets/stylesheets/common/rich-editor/rich-editor.scss, add styles for a poll node in the editor, as .composer-poll-node: a header with a title and a small settings button, a compact list of options where each has a radio marker, a label, a percentage and a thin result bar, an add option row with an input, and a footer with the vote count and a close button. It should fit in with the other composer nodes and work on a phone."
+  },
+  "arms": {
+    "as-is": "",
+    "rules": "\n## Spacing\n\nSpacing (`margin`, `padding`, `gap`) comes from the tokens in `app/assets/stylesheets/common/foundation/base.scss`: `--space-half` 2px, `--space-1` 4px, `--space-2` 8px, `--space-3` 12px, `--space-4` 16px, and so on in steps of 4px up to `--space-12` 48px.\n\n- Use the token, for example `var(--space-2)`. Do not write a literal px, rem or em value.\n- When nothing fits exactly, use the nearest token.\n- Older rules still have literals such as `0.5em` and `10px`. Do not copy them into new styles.\n",
+    "rhythmguard": "written by `rhythmguard init --agents agents`"
+  }
+}

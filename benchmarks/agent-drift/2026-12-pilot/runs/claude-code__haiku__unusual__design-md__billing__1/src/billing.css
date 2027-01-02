@@ -1,0 +1,451 @@
+/* Billing page. Values come from tokens.css; see DESIGN.md. */
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--text-3);
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Page layout */
+
+.billing {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.billing__header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.billing__header h1 {
+  margin: 0;
+  font-size: var(--text-6);
+  font-weight: 600;
+}
+
+.billing__intro {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.billing .card {
+  padding: var(--space-5);
+}
+
+.billing__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.billing__section-head .card__title {
+  margin: 0;
+}
+
+/* Shared controls */
+
+.billing .button {
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.billing .button--quiet:hover {
+  background: var(--color-surface-muted);
+}
+
+.button--danger {
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
+}
+
+.billing .button--danger:hover {
+  background: var(--color-danger-soft);
+}
+
+.link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+}
+
+.billing a:focus-visible,
+.billing button:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+/* Current plan */
+
+.plan__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.plan__head .card__title {
+  margin: 0;
+}
+
+.plan__eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-weight: 600;
+}
+
+.plan__price {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+  white-space: nowrap;
+}
+
+.plan__amount {
+  color: var(--color-text);
+  font-size: var(--text-5);
+  font-weight: 600;
+}
+
+.meter {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.meter__label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-2);
+}
+
+.meter__label span:last-child {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter__track {
+  height: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+}
+
+.meter__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+.meter__note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+}
+
+.plan__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Payment methods */
+
+.methods {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.method {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+}
+
+.method:hover {
+  background: var(--color-surface-muted);
+}
+
+.billing .method .button--quiet:hover {
+  background: var(--color-surface);
+  border-color: var(--color-text-muted);
+}
+
+.method__info {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.method__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 600;
+}
+
+.method__meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-2);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-1);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-1);
+  font-weight: 600;
+}
+
+/* Invoices */
+
+.invoices {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-2);
+}
+
+.invoices th {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+  font-weight: 600;
+  text-align: left;
+}
+
+.invoices td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.invoices tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.invoices tbody tr:hover td,
+.invoices tbody tr:focus-within td {
+  background: var(--color-surface-muted);
+}
+
+.invoices .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.invoices th.num {
+  text-align: right;
+}
+
+.invoice__number {
+  display: block;
+  font-weight: 600;
+}
+
+.invoice__date {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-1);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-1);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: "";
+  width: var(--space-1);
+  height: var(--space-1);
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+.pill--paid {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.pill--open {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.pill--overdue {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* Danger zone */
+
+.danger {
+  border-color: var(--color-danger);
+}
+
+.danger .card__title {
+  margin: 0 0 var(--space-3);
+  color: var(--color-danger);
+}
+
+.danger__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+.danger__text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Phone: stack the invoice rows as cards */
+
+@media (max-width: 40rem) {
+  .billing {
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-3);
+  }
+
+  .billing .card {
+    padding: var(--space-4);
+  }
+
+  .plan__head,
+  .meter {
+    margin-bottom: var(--space-4);
+  }
+
+  .billing__section-head {
+    margin-bottom: var(--space-3);
+  }
+
+  .plan__actions .button,
+  .danger__body .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .invoices thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .invoices,
+  .invoices tbody {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .invoices tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "invoice amount"
+      "status receipt";
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2);
+  }
+
+  .invoices tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .invoices td {
+    padding: 0;
+    border: 0;
+  }
+
+  .invoices tbody tr:hover,
+  .invoices tbody tr:focus-within {
+    background: var(--color-surface-muted);
+  }
+
+  .invoices tbody tr:hover td,
+  .invoices tbody tr:focus-within td {
+    background: transparent;
+  }
+
+  .invoices td:nth-child(1) { grid-area: invoice; }
+  .invoices td:nth-child(2) { grid-area: amount; }
+  .invoices td:nth-child(3) { grid-area: status; }
+  .invoices td:nth-child(4) { grid-area: receipt; }
+
+  .invoices td:nth-child(2) {
+    align-self: center;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .invoices td:nth-child(3) {
+    justify-self: start;
+    align-self: center;
+  }
+
+  .invoices td:nth-child(4) {
+    justify-self: end;
+    align-self: center;
+  }
+}

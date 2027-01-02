@@ -1,0 +1,32 @@
+{
+  "brief": "inbox",
+  "guidance": "files-only",
+  "id": "claude-code__opus__unusual__files-only__inbox__1",
+  "model": "opus",
+  "repeat": 1,
+  "system": "unusual",
+  "tool": "claude-code",
+  "modelId": "claude-opus-5-6",
+  "prompt": "Add a notifications page to this project: src/notifications.html, with its own styles in src/notifications.css. It needs a header with an unread count badge, a row of filter tabs, a list grouped by day where each item has an avatar with a small status dot, a title, a line of secondary text and a small timestamp, an unread marker, an empty state, and a toast that confirms archiving. Keep the list items compact, make unread items stand out, include hover and focus states, and make it work on a phone. Make it look polished and finished. Do not ask questions; write the files.",
+  "reply": "I've added the notifications page in `src/notifications.html` and `src/notifications.css`. I had no browser here, so I haven't seen it rendered or clicked through it. Open it at desktop and phone width before you ship it.\n\nIt uses your existing tokens, button and card styles.\n\n- **Header:** the unread count badge updates as you go and disappears at zero. I also added a \"Mark all read\" button.\n- **Filter tabs:** All, Unread, Invoices, Payments and Team. Arrow keys move between them, and the row scrolls sideways if it runs out of room.\n- **List:** items are grouped by day in compact rows, each with an initials avatar and a status dot. Green means success, amber due soon, red a problem and grey a general update.\n- **Unread items:** these get a dot in the left margin, a light green tint, a bolder title and darker secondary text. Opening one marks it read. In the Unread tab it stays in place until you switch filters.\n- **Archiving:** every row has an archive button that is always visible, so it works on touch screens. The toast names the archived item, offers Undo and closes after 8 seconds, but stays open while you hover over it or focus it.\n- **Empty state:** each filter has its own message. To see one, click \"Mark all read\" and then the Unread tab.\n- **Phone:** the timestamp moves below the text so titles keep their width, and the tabs, archive and Undo buttons get larger on touch screens.\n\nBefore this goes live:\n\n- **Script:** your project was HTML and CSS only, but the tabs, archiving and toast need JavaScript. I put a small script at the bottom of the page, with no dependencies.\n- **Sample data:** the notifications, names and dates are made up, and the row links point to `#`. Read and archived states reset on reload because nothing is saved.\n- **Navigation:** nothing links to the page from `home.html` yet.",
+  "startedAt": "2026-12-25T19:58:23.321Z",
+  "tokens": {
+    "claude-opus-5-6": {
+      "inputTokens": 10,
+      "outputTokens": 15520,
+      "cacheReadInputTokens": 50243,
+      "cacheCreationInputTokens": 17989,
+      "webSearchRequests": 0,
+      "costUSD": 0.46440060000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4536,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17989,
+      "canonicalModel": "claude-opus-5-6",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "toolVersion": "2.1.358 (Claude Code)"
+}

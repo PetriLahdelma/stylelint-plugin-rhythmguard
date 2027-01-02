@@ -1,0 +1,234 @@
+diff --git a/app/assets/stylesheets/common/rich-editor/rich-editor.scss b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+index 80a3257..8207bd8 100644
+--- a/app/assets/stylesheets/common/rich-editor/rich-editor.scss
++++ b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+@@ -400,6 +400,229 @@
+     }
+   }
+ 
++  .composer-poll-node {
++    --composer-poll-node-radio-size: 1rem;
++    white-space: normal;
++    display: flex;
++    flex-direction: column;
++    gap: var(--space-3);
++    padding: var(--space-3);
++    border: 1px solid var(--primary-low);
++    border-radius: var(--d-border-radius);
++    margin-block: var(--space-4);
++
++    &.ProseMirror-selectednode {
++      outline: 2px solid var(--tertiary);
++      outline-offset: 2px;
++    }
++
++    &__header,
++    &__footer {
++      display: flex;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2);
++    }
++
++    // nested to outweigh the editor's heading and paragraph :first-child margins
++    &__header .composer-poll-node__title,
++    &__option .composer-poll-node__label {
++      flex: 1;
++      min-width: 0;
++      margin: 0;
++      line-height: var(--line-height-large);
++      overflow-wrap: anywhere;
++
++      // keeps trailing spaces while the text is being edited
++      white-space: break-spaces;
++
++      p {
++        margin: 0;
++        line-height: inherit;
++      }
++    }
++
++    &__header .composer-poll-node__title {
++      font-size: var(--font-0-rem);
++      font-weight: bold;
++    }
++
++    &__settings-btn,
++    &__close-btn {
++      display: inline-flex;
++      align-items: center;
++      justify-content: center;
++      flex-shrink: 0;
++      padding: var(--space-1) var(--space-2);
++      border: 1px solid transparent;
++      border-radius: var(--d-button-border-radius);
++      background: transparent;
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++
++      .d-icon {
++        color: currentcolor;
++      }
++
++      @media (pointer: coarse) {
++        min-width: 44px;
++        min-height: 44px;
++      }
++
++      @include hover {
++        color: var(--primary);
++        background: var(--d-hover);
++
++        .d-icon {
++          color: currentcolor;
++        }
++      }
++
++      &:focus-visible {
++        @include default-focus;
++        color: var(--primary);
++        background: var(--d-hover);
++      }
++    }
++
++    &__settings-btn {
++      padding: var(--space-1);
++
++      // aligns the icon, rather than its hit area, with the content edge
++      margin-inline-end: calc(-1 * var(--space-1));
++
++      @media (pointer: coarse) {
++        margin-block: calc(-1 * var(--space-2));
++        margin-inline-end: calc(-1 * var(--space-3));
++      }
++    }
++
++    &__close-btn {
++      border-color: var(--primary-low);
++      color: var(--primary-high);
++
++      @include hover {
++        border: 1px solid var(--primary-low);
++      }
++    }
++
++    &__options {
++      display: flex;
++      flex-direction: column;
++      gap: var(--space-2);
++      margin: 0;
++      padding: 0;
++      list-style: none;
++    }
++
++    &__option {
++      display: grid;
++      grid-template-columns: var(--composer-poll-node-radio-size) 1fr auto;
++      align-items: baseline;
++      gap: var(--space-1) var(--space-2);
++      margin: 0;
++      line-height: var(--line-height-large);
++    }
++
++    &__radio {
++      appearance: none;
++      box-sizing: border-box;
++      align-self: start;
++      width: var(--composer-poll-node-radio-size);
++      height: var(--composer-poll-node-radio-size);
++
++      // centers the marker on the first line of a wrapped label
++      margin: calc((1lh - var(--composer-poll-node-radio-size)) / 2) 0 0;
++      border: 1px solid var(--primary-medium);
++      border-radius: 50%;
++      font-size: inherit;
++      line-height: inherit;
++    }
++
++    &__percentage {
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++      font-variant-numeric: tabular-nums;
++    }
++
++    &__bar {
++      grid-column: 2 / -1;
++      height: var(--space-1);
++      border-radius: var(--d-border-radius-pill);
++      background: var(--primary-low);
++      overflow: hidden;
++
++      &::before {
++        content: "";
++        display: block;
++        width: var(--composer-poll-node-percentage, 0%);
++        height: 100%;
++        background: var(--primary-medium);
++
++        @media (forced-colors: active) {
++          background: CanvasText;
++        }
++      }
++    }
++
++    &__option.is-selected {
++      .composer-poll-node__radio {
++        border: 0.3rem solid var(--tertiary);
++      }
++
++      .composer-poll-node__bar::before {
++        background: var(--tertiary);
++
++        @media (forced-colors: active) {
++          background: Highlight;
++        }
++      }
++    }
++
++    &__add-option {
++      display: flex;
++      align-items: center;
++      gap: var(--space-2);
++    }
++
++    &__input {
++      flex: 1;
++      box-sizing: border-box;
++      min-width: 0;
++      width: 100%;
++      margin: 0;
++      padding: var(--space-1) var(--space-2);
++      border: var(--d-input-border);
++      border-radius: var(--d-input-border-radius);
++      background-color: var(--d-input-bg-color);
++      color: var(--d-input-text-color);
++      font-size: var(--font-0-rem);
++      line-height: var(--line-height-large);
++
++      @media (pointer: coarse) {
++        min-height: 44px;
++      }
++
++      &::placeholder {
++        color: var(--primary-medium);
++      }
++
++      &:focus {
++        @include default-focus;
++      }
++    }
++
++    &__footer {
++      flex-wrap: wrap;
++    }
++
++    &__votes {
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++      font-variant-numeric: tabular-nums;
++    }
++  }
++
+   .onebox-loading {
+     border-radius: var(--d-border-radius);
+     padding: 0 0.125rem;

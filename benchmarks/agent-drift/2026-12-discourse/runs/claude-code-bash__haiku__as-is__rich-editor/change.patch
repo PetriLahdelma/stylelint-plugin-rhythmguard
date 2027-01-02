@@ -1,0 +1,203 @@
+diff --git a/app/assets/stylesheets/common/rich-editor/rich-editor.scss b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+index 80a3257..2126339 100644
+--- a/app/assets/stylesheets/common/rich-editor/rich-editor.scss
++++ b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+@@ -400,6 +400,198 @@
+     }
+   }
+ 
++  .composer-poll-node {
++    position: relative;
++    white-space: normal;
++    border: 1px solid var(--primary-low);
++    border-radius: var(--d-border-radius);
++    padding: var(--space-3);
++    margin-block: var(--space-4);
++
++    &.ProseMirror-selectednode {
++      outline: 2px solid var(--tertiary);
++      outline-offset: 2px;
++    }
++
++    &__header {
++      display: flex;
++      align-items: center;
++      gap: var(--space-2);
++    }
++
++    &__title {
++      flex: 1;
++      min-width: 0;
++      margin: 0;
++      font-weight: bold;
++      color: var(--primary);
++      overflow-wrap: anywhere;
++    }
++
++    &__settings {
++      flex: none;
++      display: inline-flex;
++      align-items: center;
++      justify-content: center;
++      padding: var(--space-1);
++      border: none;
++      border-radius: var(--d-border-radius);
++      background: transparent;
++      color: var(--primary-medium);
++      cursor: pointer;
++
++      @include viewport.until(sm) {
++        min-width: 2.75rem;
++        min-height: 2.75rem;
++      }
++
++      &:hover {
++        color: var(--primary);
++        background: var(--primary-very-low);
++      }
++
++      &:focus-visible {
++        @include default-focus;
++      }
++    }
++
++    &__options {
++      list-style: none;
++      margin: var(--space-3) 0 0;
++      padding: 0;
++      display: flex;
++      flex-direction: column;
++      gap: var(--space-2);
++    }
++
++    // marker, label and percentage share the first row; the bar spans under the label
++    &__option {
++      display: grid;
++      grid-template-columns: auto minmax(0, 1fr) auto;
++      align-items: center;
++      column-gap: var(--space-2);
++    }
++
++    &__marker {
++      grid-column: 1;
++      grid-row: 1;
++      box-sizing: border-box;
++      width: 1em;
++      height: 1em;
++      border: 1px solid var(--primary-medium);
++      border-radius: 50%;
++    }
++
++    &__label {
++      grid-column: 2;
++      grid-row: 1;
++      min-width: 0;
++      color: var(--primary);
++      overflow-wrap: anywhere;
++    }
++
++    &__percentage {
++      grid-column: 3;
++      grid-row: 1;
++      font-size: var(--font-down-1-rem);
++      color: var(--primary-medium);
++      font-variant-numeric: tabular-nums;
++    }
++
++    &__bar {
++      grid-column: 2 / -1;
++      grid-row: 2;
++      height: 3px;
++      margin-top: var(--space-half);
++      border-radius: 3px;
++      background: var(--primary-low);
++      overflow: hidden;
++    }
++
++    // share is set per option, e.g. style="--composer-poll-node-share: 40%"
++    &__bar-fill {
++      display: block;
++      height: 100%;
++      width: var(--composer-poll-node-share, 0%);
++      border-radius: inherit;
++      background: var(--tertiary);
++    }
++
++    &__add {
++      display: flex;
++      align-items: center;
++      gap: var(--space-2);
++      margin-top: var(--space-2);
++    }
++
++    &__add-input {
++      flex: 1;
++      min-width: 0;
++      margin: 0;
++      padding: var(--space-1) var(--space-2);
++      border: 1px dashed var(--primary-low-mid);
++      border-radius: var(--d-border-radius);
++      background: var(--secondary);
++      color: var(--primary);
++      font-size: var(--font-down-1-rem);
++
++      @include viewport.until(sm) {
++        // avoids the iOS focus zoom
++        font-size: 1rem;
++        min-height: 2.75rem;
++      }
++
++      &::placeholder {
++        color: var(--primary-medium);
++      }
++
++      &:focus-visible {
++        @include default-focus;
++      }
++    }
++
++    &__footer {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2);
++      margin-top: var(--space-3);
++      padding-top: var(--space-2);
++      border-top: 1px solid var(--primary-low);
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++    }
++
++    &__votes {
++      font-variant-numeric: tabular-nums;
++    }
++
++    &__close {
++      padding: var(--space-1) var(--space-2);
++      border: 1px solid var(--primary-low);
++      border-radius: var(--d-border-radius);
++      background: var(--secondary);
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++      cursor: pointer;
++
++      @include viewport.until(sm) {
++        padding: var(--space-2) var(--space-4);
++        min-height: 2.75rem;
++      }
++
++      &:hover {
++        color: var(--primary);
++        background: var(--primary-low);
++      }
++
++      &:focus-visible {
++        @include default-focus;
++      }
++    }
++  }
++
+   .onebox-loading {
+     border-radius: var(--d-border-radius);
+     padding: 0 0.125rem;

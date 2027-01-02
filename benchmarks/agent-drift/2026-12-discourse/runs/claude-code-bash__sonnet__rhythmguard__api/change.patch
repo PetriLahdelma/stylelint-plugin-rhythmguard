@@ -1,0 +1,148 @@
+diff --git a/app/assets/stylesheets/admin/api.scss b/app/assets/stylesheets/admin/api.scss
+index 128b1be..3bef632 100644
+--- a/app/assets/stylesheets/admin/api.scss
++++ b/app/assets/stylesheets/admin/api.scss
+@@ -199,6 +199,143 @@
+       display: inline;
+     }
+   }
++
++  .api-key-usage {
++    display: flex;
++    flex-direction: column;
++    gap: var(--space-4);
++    margin-block: var(--space-5);
++
++    &__header {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2) var(--space-4);
++    }
++
++    &__title {
++      margin: 0;
++      font-size: var(--font-up-1);
++    }
++
++    &__periods {
++      display: flex;
++      flex-wrap: wrap;
++      gap: var(--space-1);
++    }
++
++    &__period.is-active {
++      color: var(--secondary);
++      background: var(--tertiary);
++    }
++
++    &__stats {
++      display: grid;
++      grid-template-columns: repeat(3, minmax(0, 1fr));
++      gap: var(--space-2);
++    }
++
++    &__stat {
++      display: flex;
++      flex-direction: column;
++      justify-content: space-between;
++      gap: var(--space-1);
++      padding: var(--space-3);
++      background: var(--primary-very-low);
++      border-radius: var(--d-border-radius);
++      overflow-wrap: anywhere;
++    }
++
++    &__stat-label {
++      font-size: var(--font-down-1);
++      color: var(--primary-medium);
++    }
++
++    &__stat-number {
++      font-size: var(--font-up-3);
++      font-weight: bold;
++      line-height: var(--line-height-small);
++    }
++
++    // scrolls on narrow screens rather than widening the page
++    &__requests {
++      overflow-x: auto;
++    }
++
++    &__table {
++      width: 100%;
++      font-size: var(--font-down-1);
++
++      th,
++      td {
++        padding: var(--space-2);
++        text-align: left;
++        white-space: nowrap;
++      }
++
++      th {
++        color: var(--primary-medium);
++      }
++
++      tr {
++        border-bottom: 1px solid var(--primary-low);
++      }
++    }
++
++    &__path {
++      font-family: var(--d-font-family--monospace);
++    }
++
++    &__badge {
++      display: inline-block;
++      padding: var(--space-half) var(--space-2);
++      background: var(--primary-low);
++      border-radius: var(--d-border-radius-pill);
++
++      &.--success {
++        background: var(--success-low);
++      }
++
++      &.--warning {
++        background: var(--highlight-bg);
++      }
++
++      &.--error {
++        background: var(--danger-low);
++      }
++    }
++
++    &__warning {
++      display: flex;
++      align-items: center;
++      gap: var(--space-3);
++      padding: var(--space-3) var(--space-4);
++      background: var(--highlight-bg);
++      border-radius: var(--d-border-radius);
++
++      @include viewport.until(sm) {
++        flex-wrap: wrap;
++      }
++
++      .d-icon {
++        flex-shrink: 0;
++      }
++
++      .btn {
++        flex-shrink: 0;
++
++        @include viewport.until(sm) {
++          width: 100%;
++        }
++      }
++    }
++
++    &__warning-message {
++      flex: 1;
++      min-width: 0;
++    }
++  }
+ }
+ 
+ // Webhook

@@ -1,0 +1,149 @@
+diff --git a/app/assets/stylesheets/admin/admin_config_area.scss b/app/assets/stylesheets/admin/admin_config_area.scss
+index adbade0..20281a8 100644
+--- a/app/assets/stylesheets/admin/admin_config_area.scss
++++ b/app/assets/stylesheets/admin/admin_config_area.scss
+@@ -1,3 +1,5 @@
++@use "lib/viewport";
++
+ .admin-config-area-card {
+   padding: var(--space-4);
+   border: 1px solid var(--content-border-color);
+@@ -48,6 +50,138 @@
+   }
+ }
+ 
++.admin-config-history {
++  min-width: 0;
++  padding: var(--space-4);
++  border: 1px solid var(--content-border-color);
++  border-radius: var(--d-border-radius);
++  background-color: var(--secondary);
++
++  &__header,
++  &__footer {
++    display: flex;
++    flex-wrap: wrap;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-2);
++  }
++
++  &__title {
++    min-width: 0;
++    margin-bottom: 0;
++  }
++
++  &__list {
++    margin: var(--space-3) 0 0;
++    list-style: none;
++  }
++
++  &__item {
++    display: grid;
++    grid-template-areas:
++      "avatar setting time revert"
++      "avatar values time revert";
++    grid-template-columns: auto minmax(0, 1fr) auto auto;
++    align-items: center;
++    gap: var(--space-1) var(--space-3);
++    padding: var(--space-2) 0;
++    border-top: 1px solid var(--content-border-color);
++
++    @include viewport.until(sm) {
++      grid-template-areas:
++        "avatar setting revert"
++        "avatar values revert"
++        "avatar time revert";
++      grid-template-columns: auto minmax(0, 1fr) auto;
++      padding: var(--space-3) 0;
++    }
++  }
++
++  &__avatar {
++    grid-area: avatar;
++    align-self: start;
++
++    .avatar {
++      width: 1.5rem;
++      height: 1.5rem;
++    }
++  }
++
++  &__setting {
++    grid-area: setting;
++    font-weight: bold;
++    line-height: var(--line-height-large);
++    overflow-wrap: anywhere;
++  }
++
++  &__values {
++    grid-area: values;
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-1);
++    min-width: 0;
++  }
++
++  &__value {
++    @include ellipsis;
++    box-sizing: border-box;
++    max-width: 100%;
++    padding: var(--space-half) var(--space-2);
++    border: 1px solid var(--content-border-color);
++    border-radius: var(--d-border-radius);
++    color: var(--primary-high);
++    font-size: var(--font-down-1);
++    line-height: var(--line-height-medium);
++
++    &.--new {
++      border-color: transparent;
++      background-color: var(--primary-low);
++      color: var(--primary);
++    }
++  }
++
++  &__time {
++    grid-area: time;
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++    white-space: nowrap;
++  }
++
++  &__revert {
++    grid-area: revert;
++
++    @include viewport.until(sm) {
++      align-self: start;
++    }
++  }
++
++  &__footer {
++    padding-top: var(--space-3);
++    border-top: 1px solid var(--content-border-color);
++  }
++
++  &__page-info {
++    color: var(--primary-medium);
++    font-size: var(--font-down-1);
++  }
++
++  &__pagination {
++    display: flex;
++    flex-wrap: wrap;
++    gap: var(--space-2);
++    margin-inline-start: auto;
++  }
++
++  &__filter,
++  &__revert,
++  &__pagination .btn {
++    @media (pointer: coarse) {
++      min-width: 2.75rem;
++      min-height: 2.75rem;
++    }
++  }
++}
++
+ .admin-config-page {
+   &__main-area {
+     .admin-detail {

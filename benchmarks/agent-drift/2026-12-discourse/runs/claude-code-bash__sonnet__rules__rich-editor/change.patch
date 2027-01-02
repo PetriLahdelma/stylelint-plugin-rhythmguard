@@ -1,0 +1,176 @@
+diff --git a/app/assets/stylesheets/common/rich-editor/rich-editor.scss b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+index 80a3257..082729e 100644
+--- a/app/assets/stylesheets/common/rich-editor/rich-editor.scss
++++ b/app/assets/stylesheets/common/rich-editor/rich-editor.scss
+@@ -400,6 +400,171 @@
+     }
+   }
+ 
++  .composer-poll-node {
++    white-space: normal;
++    border: 1px solid var(--primary-low);
++    border-radius: var(--d-border-radius);
++    padding: var(--space-2) var(--space-3);
++    margin-block: var(--space-4);
++
++    &.ProseMirror-selectednode {
++      outline: 2px solid var(--tertiary);
++      outline-offset: 2px;
++    }
++
++    p {
++      margin: 0;
++    }
++
++    &__header,
++    &__footer,
++    &__add {
++      display: flex;
++      align-items: center;
++      gap: var(--space-2);
++    }
++
++    &__header,
++    &__footer {
++      justify-content: space-between;
++    }
++
++    &__title {
++      min-width: 0;
++      margin: 0;
++      font-weight: bold;
++      overflow-wrap: anywhere;
++    }
++
++    &__settings,
++    &__close {
++      display: inline-flex;
++      flex-shrink: 0;
++      align-items: center;
++      justify-content: center;
++      gap: var(--space-1);
++      cursor: pointer;
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++      border-radius: var(--d-border-radius);
++
++      .d-icon {
++        color: currentcolor;
++        margin: 0;
++      }
++
++      &:hover {
++        color: var(--primary);
++        background: var(--primary-low);
++      }
++
++      &:focus-visible {
++        @include default-focus;
++      }
++
++      @include viewport.until(sm) {
++        min-height: var(--space-10);
++        min-width: var(--space-10);
++      }
++    }
++
++    &__settings {
++      padding: var(--space-1);
++      background: transparent;
++      border: none;
++    }
++
++    &__close {
++      padding: var(--space-1) var(--space-2);
++      background: var(--secondary);
++      border: 1px solid var(--primary-low);
++    }
++
++    &__options {
++      list-style: none;
++      margin: var(--space-2) 0;
++      padding: 0;
++    }
++
++    &__option {
++      display: grid;
++      grid-template-columns: auto minmax(0, 1fr) auto;
++      align-items: center;
++      column-gap: var(--space-2);
++      row-gap: var(--space-1);
++      margin: 0;
++      padding-block: var(--space-1);
++    }
++
++    &__marker {
++      box-sizing: border-box;
++      width: 0.875rem;
++      height: 0.875rem;
++      border: 1px solid var(--primary-medium);
++      border-radius: 50%;
++    }
++
++    &__label {
++      overflow-wrap: anywhere;
++      line-height: var(--line-height-medium);
++    }
++
++    &__percentage {
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++      font-variant-numeric: tabular-nums;
++      text-align: end;
++    }
++
++    &__bar {
++      grid-column: 2 / -1;
++      height: var(--space-1);
++      overflow: hidden;
++      background: var(--primary-low);
++      border-radius: var(--d-border-radius-pill);
++    }
++
++    // the markup sets --poll-option-percentage on the option or the fill
++    &__bar-fill {
++      display: block;
++      width: var(--poll-option-percentage, 0%);
++      height: 100%;
++      background: var(--tertiary);
++    }
++
++    &__add {
++      margin-bottom: var(--space-2);
++    }
++
++    // global input rules add a bottom margin and a fixed height
++    &__input {
++      box-sizing: border-box;
++      flex: 1;
++      min-width: 0;
++      width: 100%;
++      height: auto;
++      margin: 0;
++      padding: var(--space-1) var(--space-2);
++      // below 16px, iOS zooms the page on focus
++      font-size: var(--font-0);
++
++      @include viewport.until(sm) {
++        min-height: var(--space-10);
++      }
++    }
++
++    &__footer {
++      flex-wrap: wrap;
++      padding-top: var(--space-2);
++      border-top: 1px solid var(--primary-low);
++    }
++
++    &__votes {
++      color: var(--primary-medium);
++      font-size: var(--font-down-1-rem);
++    }
++  }
++
+   .onebox-loading {
+     border-radius: var(--d-border-radius);
+     padding: 0 0.125rem;

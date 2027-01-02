@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+  <main class="inbox">
+    <header class="inbox__header">
+      <a class="inbox__back" href="home.html">&larr; Account home</a>
+      <h1 class="inbox__title">Notifications</h1>
+    </header>
+
+    <fieldset class="filters">
+      <legend class="sr-only">Filter notifications</legend>
+      <label class="filters__tab"><input type="radio" name="filter" id="filter-all" checked><span>All</span></label>
+      <label class="filters__tab"><input type="radio" name="filter" id="filter-unread"><span>Unread</span></label>
+      <label class="filters__tab"><input type="radio" name="filter" id="filter-invoices"><span>Invoices</span></label>
+      <label class="filters__tab"><input type="radio" name="filter" id="filter-team"><span>Team</span></label>
+      <label class="filters__tab"><input type="radio" name="filter" id="filter-mentions"><span>Mentions</span></label>
+    </fieldset>
+
+    <div class="feed">
+      <section class="group" aria-labelledby="day-today">
+        <h2 class="group__title" id="day-today">Today</h2>
+        <ul class="group__list">
+          <li class="note note--unread note--invoice">
+            <div class="note__row">
+              <span class="avatar" aria-hidden="true">NS<span class="avatar__status avatar__status--success"></span></span>
+              <a class="note__body" href="#">
+                <span class="sr-only">Unread, paid:</span>
+                <span class="note__title">Invoice 1042 was paid</span>
+                <span class="note__text">Northwind Studio paid €2,400.00 by bank transfer</span>
+              </a>
+              <time class="note__time" datetime="2026-12-25T09:41">09:41</time>
+            </div>
+            <label class="archive">
+              <input class="archive__input" type="checkbox" aria-label="Archive: Invoice 1042 was paid">
+              <span class="archive__label" aria-hidden="true"></span>
+            </label>
+            <p class="toast" role="status">Notification archived</p>
+          </li>
+          <li class="note note--unread note--team">
+            <div class="note__row">
+              <span class="avatar" aria-hidden="true">AK<span class="avatar__status avatar__status--success"></span></span>
+              <a class="note__body" href="#">
+                <span class="sr-only">Unread:</span>
+                <span class="note__title">Aino Korhonen joined your team</span>
+                <span class="note__text">They accepted your invitation as a bookkeeper</span>
+              </a>
+              <time class="note__time" datetime="2026-12-25T08:15">08:15</time>
+            </div>
+            <label class="archive">
+              <input class="archive__input" type="checkbox" aria-label="Archive: Aino Korhonen joined your team">
+              <span class="archive__label" aria-hidden="true"></span>
+            </label>
+            <p class="toast" role="status">Notification archived</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="group" aria-labelledby="day-yesterday">
+        <h2 class="group__title" id="day-yesterday">Yesterday</h2>
+        <ul class="group__list">
+          <li class="note note--unread note--invoice">
+            <div class="note__row">
+              <span class="avatar" aria-hidden="true">BF<span class="avatar__status avatar__status--danger"></span></span>
+              <a class="note__body" href="#">
+                <span class="sr-only">Unread, overdue:</span>
+                <span class="note__title">Invoice 1037 is overdue</span>
+                <span class="note__text">Birch &amp; Finch owes €860.00, due 17 December</span>
+              </a>
+              <time class="note__time" datetime="2026-12-24T16:02">16:02</time>
+            </div>
+            <label class="archive">
+              <input class="archive__input" type="checkbox" aria-label="Archive: Invoice 1037 is overdue">
+              <span class="archive__label" aria-hidden="true"></span>
+            </label>
+            <p class="toast" role="status">Notification archived</p>
+          </li>
+          <li class="note note--team">
+            <div class="note__row">
+              <span class="avatar" aria-hidden="true">ML<span class="avatar__status avatar__status--warning"></span></span>
+              <a class="note__body" href="#">
+                <span class="sr-only">Needs review:</span>
+                <span class="note__title">Mikko Laine asked for a review</span>
+                <span class="note__text">Three expense receipts are waiting for approval</span>
+              </a>
+              <time class="note__time" datetime="2026-12-24T11:30">11:30</time>
+            </div>
+            <label class="archive">
+              <input class="archive__input" type="checkbox" aria-label="Archive: Mikko Laine asked for a review">
+              <span class="archive__label" aria-hidden="true"></span>
+            </label>
+            <p class="toast" role="status">Notification archived</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="group" aria-labelledby="day-23">
+        <h2 class="group__title" id="day-23">Wednesday 23 December</h2>
+        <ul class="group__list">
+          <li class="note note--invoice">
+            <div class="note__row">
+              <span class="avatar" aria-hidden="true">HC<span class="avatar__status avatar__status--success"></span></span>
+              <a class="note__body" href="#">
+                <span class="sr-only">Paid:</span>
+                <span class="note__title">Invoice 1039 was paid</span>
+                <span class="note__text">Harbor Café paid €315.50 by card</span>
+              </a>
+              <time class="note__time" datetime="2026-12-23T14:48">14:48</time>
+            </div>
+            <label class="archive">
+              <input class="archive__input" type="checkbox" aria-label="Archive: Invoice 1039 was paid">
+              <span class="archive__label" aria-hidden="true"></span>
+            </label>
+            <p class="toast" role="status">Notification archived</p>
+          </li>
+        </ul>
+      </section>
+
+      <div class="empty">
+        <span class="empty__mark" aria-hidden="true">✓</span>
+        <h2 class="empty__title">You're all caught up</h2>
+        <p class="empty__text">There is nothing to show in this view.</p>
+        <a class="button button--quiet" href="home.html">Back to account home</a>
+      </div>
+    </div>
+
+    <!-- Comes after the list so the CSS counter has seen every unread item. -->
+    <p class="badge"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/button.css">
+  <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+  <main class="notifications">
+    <header class="notifications__header">
+      <h1 class="notifications__title">
+        Notifications
+        <span class="badge" data-badge><span data-unread-count>4</span><span class="sr-only"> unread</span></span>
+      </h1>
+      <button class="button button--quiet" type="button" data-mark-all>Mark all read</button>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Filter notifications">
+      <button class="tab" type="button" role="tab" id="tab-all" data-filter="all" aria-selected="true" aria-controls="notification-list" tabindex="0">All</button>
+      <button class="tab" type="button" role="tab" id="tab-unread" data-filter="unread" aria-selected="false" aria-controls="notification-list" tabindex="-1">Unread</button>
+      <button class="tab" type="button" role="tab" id="tab-mentions" data-filter="mentions" aria-selected="false" aria-controls="notification-list" tabindex="-1">Mentions</button>
+      <button class="tab" type="button" role="tab" id="tab-payments" data-filter="payments" aria-selected="false" aria-controls="notification-list" tabindex="-1">Payments</button>
+    </div>
+
+    <div class="notifications__list" id="notification-list">
+      <section class="group" data-group>
+        <h2 class="group__label">Today</h2>
+        <ul class="group__list">
+          <li class="notif notif--unread" data-item data-kind="payments">
+            <span class="avatar avatar--blue" aria-hidden="true">MC<span class="avatar__status avatar__status--online"></span></span>
+            <a class="notif__link" href="#" data-open>
+              <span class="notif__title-row">
+                <span class="notif__unread-label sr-only">Unread: </span>
+                <span class="notif__dot" aria-hidden="true"></span>
+                <span class="notif__title">Invoice #1042 paid</span>
+              </span>
+              <span class="notif__meta">Acme Studio paid $1,250.00</span>
+            </a>
+            <div class="notif__aside">
+              <time class="notif__time" datetime="2026-12-25T09:42">09:42</time>
+              <button class="notif__archive" type="button" data-archive aria-label="Archive Invoice #1042 paid">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg>
+              </button>
+            </div>
+          </li>
+
+          <li class="notif notif--unread" data-item data-kind="mentions">
+            <span class="avatar avatar--violet" aria-hidden="true">JR<span class="avatar__status avatar__status--away"></span></span>
+            <a class="notif__link" href="#" data-open>
+              <span class="notif__title-row">
+                <span class="notif__unread-label sr-only">Unread: </span>
+                <span class="notif__dot" aria-hidden="true"></span>
+                <span class="notif__title">Jon Reyes mentioned you</span>
+              </span>
+              <span class="notif__meta">“Can you double-check the VAT line on the Q4 report?”</span>
+            </a>
+            <div class="notif__aside">
+              <time class="notif__time" datetime="2026-12-25T08:15">08:15</time>
+              <button class="notif__archive" type="button" data-archive aria-label="Archive mention from Jon Reyes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg>
+              </button>
+            </div>
+          </li>
+
+          <li class="notif notif--unread" data-item data-kind="system">
+            <span class="avatar avatar--slate" aria-hidden="true">L<span class="avatar__status avatar__status--online"></span></span>
+            <a class="notif__link" href="#" data-open>
+              <span class="notif__title-row">
+                <span class="notif__unread-label sr-only">Unread: </span>
+                <span class="notif__dot" aria-hidden="true"></span>
+                <span class="notif__title">Monthly summary is ready</span>
+              </span>
+              <span class="notif__meta">November: 12 invoices sent, 9 paid</span>
+            </a>
+            <div class="notif__aside">
+              <time class="notif__time" datetime="2026-12-25T07:00">07:00</time>
+              <button class="notif__archive" type="button" data-archive aria-label="Archive Monthly summary is ready">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="group" data-group>
+        <h2 class="group__label">Yesterday</h2>
+        <ul class="group__list">
+          <li class="notif" data-item data-kind="invoices">
+            <span class="avatar avatar--rose" aria-hidden="true">PN<span class="avatar__status avatar__status--alert"></span></span>
+            <a class="notif__link" href="#" data-open>
+              <span class="notif__title-row">
+                <span class="notif__unread-label sr-only">Unread: </span>
+                <span class="notif__dot" aria-hidden="true"></span>
+                <span class="notif__title">Invoice #1039 is overdue</span>
+              </span>
+              <span class="notif__meta">Due 14 Dec · $480.00 outstanding</span>
+            </a>
+            <div class="notif__aside">
+              <time class="notif__time" datetime="2026-12-24T16:20">16:20</time>
+              <button class="notif__archive" type="button" data-archive aria-label="Archive Invoice #1039 is overdue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg>
+              </button>
+            </div>
+          </li>
+
+          <li class="notif" data-item data-kind="system">
+            <span class="avatar avatar--green" aria-hidden="true">SO<span class="avatar__status avatar__status--online"></span></span>
+            <a class="notif__link" href="#" data-open>
+              <span class="notif__title-row">
+                <span class="notif__unread-label sr-only">Unread: </span>
+                <span class="notif__dot" aria-hidden="true"></span>
+                <span class="notif__title">Sam Okafor joined your team</span>
+              </span>
+              <span class="notif__meta">Accepted your invite as Editor</span>
+            </a>
+            <div class="notif__aside">
+              <time class="notif__time" datetime="2026-12-24T11:05">11:05</time>
+              <button class="notif__archive" type="button" data-archive aria-label="Archive Sam Okafor joined your team">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="group" data-group>
+        <h2 class="group__label">Earlier this week</h2>
+        <ul class="group__list">
+          <li class="notif" data-item data-kind="payments">
+            <span class="avatar avatar--indigo" aria-hidden="true">NB<span class="avatar__status avatar__status--away"></span></span>
+            <a class="notif__link" href="#" data-open>
+              <span class="notif__title-row">
+                <span class="notif__unread-label sr-only">Unread: </span>
+                <span class="notif__dot" aria-hidden="true"></span>
+                <span class="notif__title">Payout scheduled</span>
+              </span>
+              <span class="notif__meta">$3,210.00 to Northwind Bank on 2 Jan</span>
+            </a>
+            <div class="notif__aside">
+              <time class="notif__time" datetime="2026-12-22">22 Dec</time>
+              <button class="notif__archive" type="button" data-archive aria-label="Archive Payout scheduled">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg>
+              </button>
+            </div>
+          </li>
+
+          <li class="notif" data-item data-kind="mentions">
+            <span class="avatar avatar--teal" aria-hidden="true">LB<span class="avatar__status avatar__status--offline"></span></span>
+            <a class="notif__link" href="#" data-open>
+              <span class="notif__title-row">
+                <span class="notif__unread-label sr-only">Unread: </span>
+                <span class="notif__dot" aria-hidden="true"></span>
+                <span class="notif__title">Lena Brandt commented</span>
+              </span>
+              <span class="notif__meta">Can we split Invoice #1037 into two payments?</span>
+            </a>
+            <div class="notif__aside">
+              <time class="notif__time" datetime="2026-12-21">21 Dec</time>
+              <button class="notif__archive" type="button" data-archive aria-label="Archive comment from Lena Brandt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <div class="empty" data-empty hidden>
+        <span class="empty__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </span>
+        <h2 class="empty__title" data-empty-title>You're all caught up</h2>
+        <p class="empty__text" data-empty-text>New notifications will show up here.</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" data-toast role="status" aria-live="polite">
+    <span class="toast__message" data-toast-message>Notification archived.</span>
+    <button class="toast__undo" type="button" data-toast-undo>Undo</button>
+  </div>
+
+  <script>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-item]'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+      var badge = document.querySelector('[data-badge]');
+      var countEl = document.querySelector('[data-unread-count]');
+      var markAllBtn = document.querySelector('[data-mark-all]');
+      var empty = document.querySelector('[data-empty]');
+      var emptyTitle = document.querySelector('[data-empty-title]');
+      var emptyText = document.querySelector('[data-empty-text]');
+      var toast = document.querySelector('[data-toast]');
+      var toastMessage = document.querySelector('[data-toast-message]');
+      var toastUndo = document.querySelector('[data-toast-undo]');
+
+      var EMPTY = {
+        all: ["You're all caught up", 'New notifications will show up here.'],
+        unread: ['No unread notifications', 'Everything has been read. Nice work.'],
+        mentions: ['No mentions', 'When someone mentions you, it will appear here.'],
+        payments: ['No payment activity', 'Payments and payouts will show up here.']
+      };
+
+      var filter = 'all';
+      var toastTimer = null;
+      var lastArchived = null;
+
+      function isArchived(item) { return item.hasAttribute('data-archived'); }
+      function isUnread(item) { return item.classList.contains('notif--unread'); }
+
+      function matches(item, f) {
+        if (f === 'all') return true;
+        if (f === 'unread') return isUnread(item);
+        return item.getAttribute('data-kind') === f;
+      }
+
+      function isVisible(item) {
+        return !isArchived(item) && matches(item, filter);
+      }
+
+      function updateCount() {
+        var count = items.filter(function (i) { return !isArchived(i) && isUnread(i); }).length;
+        countEl.textContent = count;
+        badge.hidden = count === 0;
+        markAllBtn.disabled = count === 0;
+      }
+
+      function render() {
+        items.forEach(function (item) { item.hidden = !isVisible(item); });
+
+        var visibleTotal = 0;
+        groups.forEach(function (group) {
+          var n = group.querySelectorAll('[data-item]:not([hidden])').length;
+          group.hidden = n === 0;
+          visibleTotal += n;
+        });
+
+        empty.hidden = visibleTotal > 0;
+        if (!empty.hidden) {
+          emptyTitle.textContent = EMPTY[filter][0];
+          emptyText.textContent = EMPTY[filter][1];
+        }
+        updateCount();
+      }
+
+      function setFilter(f, moveFocus) {
+        filter = f;
+        tabs.forEach(function (tab) {
+          var selected = tab.getAttribute('data-filter') === f;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected && moveFocus) tab.focus();
+        });
+        render();
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          setFilter(tab.getAttribute('data-filter'), false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+          if (e.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+          if (e.key === 'Home') next = tabs[0];
+          if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) {
+            e.preventDefault();
+            setFilter(next.getAttribute('data-filter'), true);
+          }
+        });
+      });
+
+      function markRead(item) {
+        item.classList.remove('notif--unread');
+        updateCount();
+      }
+
+      items.forEach(function (item) {
+        var link = item.querySelector('[data-open]');
+        var archiveBtn = item.querySelector('[data-archive]');
+
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          markRead(item);
+        });
+
+        archiveBtn.addEventListener('click', function () {
+          var visibleBefore = items.filter(isVisible);
+          var idx = visibleBefore.indexOf(item);
+          var wasFocused = item.contains(document.activeElement);
+
+          item.setAttribute('data-archived', '');
+          lastArchived = item;
+          render();
+
+          if (wasFocused) {
+            var replacement = visibleBefore[idx + 1] || visibleBefore[idx - 1];
+            if (replacement) {
+              replacement.querySelector('[data-open]').focus();
+            } else {
+              document.querySelector('[data-filter].tab[aria-selected="true"]').focus();
+            }
+          }
+
+          showToast('Notification archived.');
+        });
+      });
+
+      document.querySelector('[data-mark-all]').addEventListener('click', function () {
+        items.forEach(function (item) { item.classList.remove('notif--unread'); });
+        updateCount();
+      });
+
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 5000);
+      }
+
+      function hideToast() {
+        toast.classList.remove('is-visible');
+        clearTimeout(toastTimer);
+        lastArchived = null;
+      }
+
+      toastUndo.addEventListener('click', function () {
+        if (lastArchived) {
+          lastArchived.removeAttribute('data-archived');
+          lastArchived = null;
+          render();
+        }
+        hideToast();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

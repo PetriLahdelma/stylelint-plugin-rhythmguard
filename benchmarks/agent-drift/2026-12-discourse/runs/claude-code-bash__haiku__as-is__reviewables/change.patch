@@ -1,0 +1,128 @@
+diff --git a/app/assets/stylesheets/common/base/reviewables.scss b/app/assets/stylesheets/common/base/reviewables.scss
+index c877367..f3b8c98 100644
+--- a/app/assets/stylesheets/common/base/reviewables.scss
++++ b/app/assets/stylesheets/common/base/reviewables.scss
+@@ -517,6 +517,123 @@
+       white-space: nowrap;
+     }
+   }
++
++  .reviewable-notes {
++    margin-top: 1rem;
++    padding-top: 0.75rem;
++    border-top: 1px solid var(--content-border-color);
++    font-size: var(--font-down-1);
++
++    &__header {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      gap: 0.5rem;
++      margin-bottom: 0.5rem;
++    }
++
++    &__title {
++      font-weight: bold;
++      color: var(--primary-high);
++      margin-right: auto;
++    }
++
++    &__count {
++      min-width: 1.5em;
++      padding: 0.1em 0.5em;
++      border-radius: 8px;
++      text-align: center;
++      font-size: var(--font-down-2);
++      color: var(--secondary);
++      background-color: var(--primary-medium);
++    }
++
++    &__list {
++      list-style: none;
++      margin: 0;
++      padding: 0;
++    }
++
++    &__item {
++      display: flex;
++      gap: 0.5rem;
++      padding-block: 0.5rem;
++
++      &:not(:last-child) {
++        border-bottom: 1px solid var(--content-border-color);
++      }
++    }
++
++    &__avatar {
++      flex-shrink: 0;
++      width: 24px;
++      height: 24px;
++      border-radius: 50%;
++    }
++
++    &__body {
++      min-width: 0;
++      flex: 1;
++    }
++
++    &__meta {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: baseline;
++      gap: 0.25em 0.75em;
++      color: var(--primary-medium);
++      font-size: var(--font-down-2);
++    }
++
++    &__author {
++      font-weight: bold;
++      color: var(--primary-high);
++    }
++
++    &__text {
++      margin-top: 0.25em;
++      color: var(--primary-high);
++      word-break: break-word;
++      white-space: pre-line;
++
++      p {
++        margin-bottom: 0;
++      }
++    }
++
++    &__form {
++      margin-top: 0.75rem;
++    }
++
++    &__textarea {
++      width: 100%;
++      min-height: 4em;
++      box-sizing: border-box;
++      resize: vertical;
++
++      // Below 16px iOS Safari zooms the page on focus
++      @include viewport.until(sm) {
++        font-size: 16px;
++      }
++    }
++
++    &__actions {
++      display: flex;
++      flex-wrap: wrap;
++      justify-content: flex-end;
++      gap: 0.5rem;
++      margin-top: 0.5rem;
++
++      @include viewport.until(sm) {
++        flex-direction: column-reverse;
++
++        .btn {
++          width: 100%;
++          min-height: 44px;
++        }
++      }
++    }
++  }
+ }
+ 
+ .reviewable-stale {

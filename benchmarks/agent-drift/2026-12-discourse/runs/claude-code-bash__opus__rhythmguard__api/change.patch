@@ -1,0 +1,139 @@
+diff --git a/app/assets/stylesheets/admin/api.scss b/app/assets/stylesheets/admin/api.scss
+index 128b1be..93caf07 100644
+--- a/app/assets/stylesheets/admin/api.scss
++++ b/app/assets/stylesheets/admin/api.scss
+@@ -131,6 +131,134 @@
+     }
+   }
+ 
++  // Layers on the shared primitives: DSegmentedControl, .d-stat-tiles,
++  // .d-table with .status-label, and .alert.alert-warning
++  .api-key-usage {
++    display: flex;
++    flex-direction: column;
++    gap: var(--space-4);
++    min-width: 0;
++    padding: var(--space-4);
++    background: var(--secondary);
++    border: 1px solid var(--content-border-color);
++    border-radius: var(--d-border-radius);
++
++    &__header {
++      display: flex;
++      flex-wrap: wrap;
++      align-items: center;
++      justify-content: space-between;
++      gap: var(--space-2) var(--space-4);
++    }
++
++    &__title {
++      margin: 0;
++    }
++
++    &__period {
++      max-width: 100%;
++
++      .d-segmented-control__label {
++        @include viewport.until(sm) {
++          padding-inline: var(--space-2);
++        }
++      }
++    }
++
++    &__stats {
++      grid-template-columns: repeat(3, minmax(0, 1fr));
++      gap: var(--space-2);
++      margin-bottom: 0;
++
++      .d-stat-tile {
++        padding: var(--space-2) var(--space-3);
++        border-radius: var(--d-border-radius);
++
++        @include viewport.until(sm) {
++          padding: var(--space-2);
++        }
++      }
++
++      .d-stat-tile__label {
++        margin-bottom: var(--space-1);
++        font-size: var(--font-down-1);
++      }
++
++      // Keeps numbers aligned across the row when a translated label wraps
++      .d-stat-tile__value {
++        margin-top: auto;
++        font-size: var(--font-up-2);
++        font-variant-numeric: tabular-nums;
++        overflow-wrap: anywhere;
++
++        @include viewport.until(sm) {
++          font-size: var(--font-up-1);
++        }
++      }
++    }
++
++    &__table {
++      margin-bottom: 0;
++      font-size: var(--font-down-1);
++
++      th,
++      td {
++        padding: var(--space-1) var(--space-2);
++      }
++
++      .d-table__cell.--detail {
++        @include viewport.until(md) {
++          align-items: center;
++          gap: var(--space-4);
++        }
++      }
++
++      // The table is already scaled down, so don't shrink badge text twice
++      .status-label .status-label-text {
++        font-size: var(--font-0);
++        white-space: nowrap;
++      }
++    }
++
++    &__endpoint {
++      font-family: var(--d-font-family--monospace);
++      overflow-wrap: anywhere;
++    }
++
++    &__warning {
++      display: flex;
++      align-items: center;
++      gap: var(--space-3);
++      margin-bottom: 0;
++      padding: var(--space-3) var(--space-4);
++      border-radius: var(--d-border-radius);
++
++      @include viewport.until(sm) {
++        flex-wrap: wrap;
++        padding: var(--space-3);
++      }
++
++      > .d-icon {
++        flex-shrink: 0;
++      }
++    }
++
++    &__warning-text {
++      flex: 1;
++      min-width: 0;
++      margin: 0;
++      overflow-wrap: anywhere;
++    }
++
++    &__warning-button {
++      flex-shrink: 0;
++
++      @include viewport.until(sm) {
++        flex-basis: 100%;
++      }
++    }
++  }
++
+   .api-key {
+     padding: 10px;
+     margin-bottom: 10px;
