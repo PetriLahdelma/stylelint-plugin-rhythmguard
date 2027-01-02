@@ -1,7 +1,7 @@
 'use strict';
 
 const { getAllFindings, isTokenDebtFinding } = require('./baseline');
-const { newFindingsPhrase } = require('./render-utils');
+const { cleanlinessNotMeasured, newFindingsPhrase, unreadStylesPhrase } = require('./render-utils');
 
 /**
  * GitHub shows at most 10 error and 10 warning annotations per step and drops
@@ -28,7 +28,8 @@ function renderGithub(report) {
   const lines = [
     `::notice title=Rhythmguard audit::${escapeGithubData([
       ...(baseline ? [`Since baseline: ${baseline.resolvedFindingsCount} resolved, ${newFindingsPhrase(baseline)}.`] : []),
-      `${findings.length} ${findingWord} across ${report.filesWithIssues} ${fileWord}, ${report.scaleCleanliness}% scale cleanliness`,
+      `${findings.length} ${findingWord} across ${report.filesWithIssues} ${fileWord}, ${cleanlinessNotMeasured(report) ? 'scale cleanliness not measured' : `${report.scaleCleanliness}% scale cleanliness`}`,
+      ...(unreadStylesPhrase(report) ? [`(files with styles the audit does not read: ${unreadStylesPhrase(report)})`] : []),
       ...(hidden > 0 ? [`(${hidden} more hidden by stylelint-disable comments; --ignore-disables counts them)`] : []),
     ].join(' '))}`,
   ];

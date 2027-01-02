@@ -6,10 +6,12 @@ const {
 } = require('./contract');
 const { auditCommand, shellQuote } = require('./next-steps');
 const {
+  cleanlinessNotMeasured,
   histBar,
   newFindingsPhrase,
   scoreBar,
   truncate,
+  unreadStylesPhrase,
 } = require('./render-utils');
 
 /**
@@ -31,10 +33,13 @@ function renderText(report, options = {}) {
     ...(report.scanned && report.scanned.stylelintIgnored > 0 ? [`  Ignored by .stylelintignore ${String(report.scanned.stylelintIgnored).padStart(4)}  (not audited)`] : []),
     ...(report.scanned && report.scanned.nonAuthoredSkipped > 0 ? [`  Non-authored skipped     ${String(report.scanned.nonAuthoredSkipped).padStart(4)}  (vendored, minified or built CSS; --include-non-authored audits them)`] : []),
     ...(report.scanned && report.scanned.linksOutsideRoot > 0 ? [`  Links not followed       ${String(report.scanned.linksOutsideRoot).padStart(4)}  (they point outside the scanned directory)`] : []),
+    ...(unreadStylesPhrase(report) ? [`  Styles not read          ${String(report.scanned.unreadStyles.files).padStart(4)}  (files with ${Object.keys(report.scanned.unreadStyles.sources).join(', ')}; only their class strings were checked)`] : []),
     ...(parseErrors(report).length > 0 ? [`  Parse errors             ${String(parseErrors(report).length).padStart(4)}  (not audited)`] : []),
     ...(report.summary && report.summary.disabledFindings > 0 ? [`  Hidden by disables       ${String(report.summary.disabledFindings).padStart(4)}  (stylelint-disable comments; --ignore-disables counts them)`] : []),
     `  Files with issues        ${String(report.filesWithIssues).padStart(4)}`,
-    `  Scale cleanliness        ${scoreBar(report.scaleCleanliness)}  ${report.scaleCleanliness}%`,
+    cleanlinessNotMeasured(report)
+      ? '  Scale cleanliness        not measured'
+      : `  Scale cleanliness        ${scoreBar(report.scaleCleanliness)}  ${report.scaleCleanliness}%`,
   ];
 
   if (report.scale) {
@@ -104,6 +109,10 @@ function renderText(report, options = {}) {
     lines.push(`  ! Nothing was audited: ${nothingAuditedReasons(report).join('; ')}. The cleanliness above counts no files.`);
   } else if (report.totalWarnings === 0 && parseErrors(report).length > 0) {
     lines.push(`  ! No findings in the stylesheets that parsed; ${parseErrors(report).length} could not be parsed and were not audited.`);
+  } else if (cleanlinessNotMeasured(report)) {
+    lines.push('  ! No stylesheet was read: this project keeps its styles where the audit does not look, so they were not checked.');
+  } else if (report.totalWarnings === 0 && unreadStylesPhrase(report)) {
+    lines.push(`  ✓ No issues in the files the audit reads. Styles in ${report.scanned.unreadStyles.files} more were not checked.`);
   } else if (report.totalWarnings === 0) {
     lines.push('  ✓ No issues found. Your design-system rhythm is clean.');
   } else {

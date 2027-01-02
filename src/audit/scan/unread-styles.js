@@ -1,0 +1,85 @@
+'use strict';
+
+/**
+ * Template files that hold styles the audit does not read: CSS-in-JS and
+ * component `<style>` blocks. They are counted, so a project whose styles all
+ * live there is not reported as clean. Nothing in them is checked.
+ */
+const path = require('node:path');
+
+const CSS_IN_JS = new Map([
+  ['styled-components', 'styled-components'],
+  ['styled-components/macro', 'styled-components'],
+  ['@emotion/styled', 'Emotion'],
+  ['@emotion/react', 'Emotion'],
+  ['@emotion/css', 'Emotion'],
+  ['@emotion/core', 'Emotion'],
+  ['emotion', 'Emotion'],
+  ['@linaria/core', 'Linaria'],
+  ['@linaria/react', 'Linaria'],
+  ['@vanilla-extract/css', 'vanilla-extract'],
+  ['@vanilla-extract/recipes', 'vanilla-extract'],
+  ['@stylexjs/stylex', 'StyleX'],
+  ['@stitches/react', 'Stitches'],
+  ['@griffel/react', 'Griffel'],
+  ['@pigment-css/react', 'Pigment CSS'],
+  ['@mui/material/styles', 'MUI styled'],
+  ['@mui/system', 'MUI styled'],
+  ['goober', 'goober'],
+  ['react-jss', 'JSS'],
+]);
+
+// What a file imports to write styles, as opposed to `useTheme` or `ThemeProvider`.
+const STYLE_EXPORT = /\b(?:styled|css|cx|createGlobalStyle|globalStyle|injectGlobal|Global|keyframes|style|styleVariants|recipe|create|makeStyles|createUseStyles)\b/;
+const IMPORT = /\bimport\s+(?!type\b)([^'";]+?)\s*\bfrom\s*['"]([^'"\n]+)['"]/g;
+const REQUIRE = /\b(?:const|let|var)\s+([^=;]+?)\s*=\s*require\(\s*['"]([^'"\n]+)['"]\s*\)/g;
+const EMOTION_PRAGMA = /@jsxImportSource\s+@emotion\/react\b/;
+const STYLE_BLOCK = /<style(?:\s[^>]*)?>/;
+const STYLED_JSX = /<style\s+(?:global\s+)?jsx\b/;
+const COMPONENT_EXTENSIONS = new Set(['.vue', '.svelte', '.astro']);
+
+/** A default or namespace import is the styling API itself; named imports count when one of them writes styles. */
+function writesStyles(clause) {
+  return !clause.startsWith('{') || STYLE_EXPORT.test(clause);
+}
+
+/** Where a template file keeps styles the audit does not read, or null. */
+function unreadStyleSource(filePath, source) {
+  if (COMPONENT_EXTENSIONS.has(path.extname(filePath))) {
+    return STYLE_BLOCK.test(source) ? '<style> blocks' : null;
+  }
+  for (const pattern of [IMPORT, REQUIRE]) {
+    for (const [, clause, specifier] of source.matchAll(pattern)) {
+      if (CSS_IN_JS.has(specifier) && writesStyles(clause)) {
+        return CSS_IN_JS.get(specifier);
+      }
+    }
+  }
+  if (EMOTION_PRAGMA.test(source)) {
+    return 'Emotion';
+  }
+  return STYLED_JSX.test(source) ? 'styled-jsx' : null;
+}
+
+/** `{ files, sources: { 'styled-components': 312 } }` over the template files. */
+function collectUnreadStyles(templateFiles, readSource) {
+  const counts = new Map();
+  let files = 0;
+  for (const filePath of templateFiles) {
+    let source;
+    try {
+      source = readSource(filePath);
+    } catch {
+      // Unreadable since the scan (deleted, permissions): this pass reads only what it can.
+      continue;
+    }
+    const kind = unreadStyleSource(filePath, source);
+    if (kind) {
+      files += 1;
+      counts.set(kind, (counts.get(kind) || 0) + 1);
+    }
+  }
+  return { files, sources: Object.fromEntries([...counts].sort((a, b) => b[1] - a[1])) };
+}
+
+module.exports = { collectUnreadStyles, unreadStyleSource };

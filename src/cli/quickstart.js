@@ -14,6 +14,8 @@ const path = require('node:path');
 const { auditCommand, eslintInstallLine, lintGlob, stylelintInstallLine } = require('../audit/next-steps');
 const { detect } = require('./init');
 const { discoverTokenPackages } = require('../core/scale-inference');
+const { tailwindMajor } = require('../core/tailwind-project');
+const { cleanlinessNotMeasured, unreadStylesPhrase } = require('../audit/render-utils');
 const {
   RC_FILE,
   findTokenFiles,
@@ -21,7 +23,6 @@ const {
   rcFor,
   scaleSourcesFor,
   stylelintConfigFor,
-  tailwindMajor,
   toPosix,
 } = require('./first-run');
 
@@ -148,6 +149,40 @@ function describeScale(scale) {
   return `${scale.source}${files}`;
 }
 
+/** The first three names, then how many more. */
+function listed(names) {
+  return `${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''}`;
+}
+
+/** "v4", "v4 in apps/web, packages/ui", "v3 and v4 in ...", or "no". */
+function describeTailwind({ majors, packages, tailwind }) {
+  if (!tailwind) {
+    return 'no';
+  }
+  const version = majors.length > 0 ? majors.map((major) => `v${major}`).join(' and ') : 'v?';
+  return packages.length > 0 ? `${version} in ${listed(packages)}` : version;
+}
+
+/**
+ * For a project whose styles are all where Rhythmguard does not read them
+ * (CSS-in-JS, `<style>` blocks): says so, instead of a clean result and a
+ * Stylelint config with no stylesheet to lint.
+ */
+function notReadLines(report) {
+  const { sources } = report.scanned.unreadStyles;
+  return [
+    "  Not checked: this project's styles are where Rhythmguard does not read them.",
+    ...Object.entries(sources).map(([name, count]) => `    ${name.padEnd(20)}${count} ${count === 1 ? 'file' : 'files'}`),
+    '',
+    '  It reads .css and .scss files and Tailwind class strings, and found no stylesheet here.',
+    ...(sources['<style> blocks'] ? [
+      '  Stylelint can lint <style> blocks through postcss-html:',
+      '    https://github.com/PetriLahdelma/stylelint-plugin-rhythmguard/blob/main/docs/FRAMEWORKS.md',
+    ] : []),
+    '',
+  ];
+}
+
 async function run() {
   // `rhythmguard` alone has no arguments; `rhythmguard quickstart` may have --help (#286).
   for (const arg of process.argv[2] === 'quickstart' ? process.argv.slice(3) : []) {
@@ -165,23 +200,26 @@ async function run() {
   const out = [];
   let inferred;
   try {
-    inferred = await inferFirstRun({ cwd, stack });
+    inferred = await inferFirstRun({ cwd });
   } catch (error) {
     process.stderr.write(`Quickstart could not audit ${cwd}: ${error.message}\n`);
     process.exitCode = 1;
     return;
   }
-  const { auditTokenSources, rcPresent, report, tailwindConfig, tokenFiles, twMajor } = inferred;
+  const { auditTokenSources, rcPresent, report, tailwind, tailwindConfig, tokenFiles, twMajor } = inferred;
 
   out.push('', '  Rhythmguard quickstart', `  ${cwd}`, '');
   out.push('  Detected');
-  out.push(`    Tailwind        ${stack.tailwind ? `v${twMajor || '?'}` : 'no'}`);
+  out.push(`    Tailwind        ${describeTailwind(tailwind)}`);
   out.push(`    Next.js         ${stack.nextjs ? 'yes' : 'no'}`);
   out.push(`    Stylelint config ${stack.hasExistingConfig ? 'present' : 'none'}`);
   out.push(`    Token files     ${tokenFiles.length > 0 ? tokenFiles.join(', ') : 'none found'}`);
   const tokenPackages = [...new Set(discoverTokenPackages(cwd).map((source) => source.package))];
   out.push(`    Token packages  ${tokenPackages.length > 0 ? tokenPackages.join(', ') : 'none installed'}`);
   out.push(`    .rhythmguardrc  ${rcPresent ? 'present (its token sources are used)' : 'none'}`);
+  if (tailwind.configs.length > 1) {
+    out.push(`    Tailwind config ${listed(tailwind.configs)} (not loaded; name one with tailwindConfigPath to use its spacing)`);
+  }
   if (tailwindConfig) {
     out.push(`    Tailwind config ${tailwindConfig} (not loaded here: loading it runs it; the config below reads it)`);
   }
@@ -194,6 +232,12 @@ async function run() {
   if (report.cssFilesScanned === 0 && report.templateFilesScanned === 0 && skippedStylesheets === 0) {
     out.push('  No CSS files found here. Run from your project root, or audit a directory directly:');
     out.push('    npx rhythmguard audit <directory>', '');
+    process.stdout.write(`${out.join('\n')}\n`);
+    return;
+  }
+
+  if (cleanlinessNotMeasured(report) && skippedStylesheets === 0 && !stack.tailwind) {
+    out.push(...notReadLines(report));
     process.stdout.write(`${out.join('\n')}\n`);
     return;
   }
@@ -234,13 +278,16 @@ async function run() {
     ];
     out.push(`    Skipped         ${skippedStylesheets} not audited (${reasons.join(', ')})`);
   }
+  if (unreadStylesPhrase(report)) {
+    out.push(`    Styles not read ${unreadStylesPhrase(report)}; only class strings were checked in those files`);
+  }
   const parseErrors = (report.findings.parseErrors || []).length;
   if (parseErrors > 0) {
     out.push(`    Parse errors    ${parseErrors} not audited (the stylesheet could not be parsed)`);
   }
   out.push(`    Off-scale       ${offScale.length} in CSS, ${report.findings.tailwind.length} in class strings`);
   out.push(`    Token opps      ${report.findings.css.length - offScale.length} raw values that match or deserve a token`);
-  out.push(`    Cleanliness     ${report.scaleCleanliness}%`);
+  out.push(`    Cleanliness     ${cleanlinessNotMeasured(report) ? 'not measured: no stylesheet was read' : `${report.scaleCleanliness}%`}`);
   const topValues = topEntries(report.offScaleValues);
   if (topValues.length > 0) {
     out.push(`    Top values      ${topValues.map(([value, count]) => `${value} ×${count}`).join(', ')}`);

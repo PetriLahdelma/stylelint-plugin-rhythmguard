@@ -21,26 +21,6 @@ const { buildReport, collectTokenDefinitions } = require('./contract');
 const { DEFAULT_SCALE, formatPath } = require('./shared');
 const { TAILWIND_SCALE_NAME, TAILWIND_SPACING_UNIT_REM, tailwindSpacingLadder } = require('../presets/default-scale');
 const { customPropertiesInText, detectUnitLadder, formatMultiplier } = require('../core/unit-ladder');
-
-const TAILWIND_CONFIG_FILES = ['tailwind.config.js', 'tailwind.config.cjs', 'tailwind.config.mjs', 'tailwind.config.ts'];
-
-/**
- * Whether the project in `cwd` uses Tailwind: a `tailwindcss` or
- * `@tailwindcss/*` dependency, or a Tailwind config file (found, not loaded).
- * Its `--scale auto` fallback is then Tailwind's ladder, as in configs/tailwind.
- */
-function isTailwindProject(cwd) {
-  try {
-    const pkg = JSON.parse(fs.readFileSync(path.join(cwd, 'package.json'), 'utf8'));
-    const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies, ...pkg.peerDependencies });
-    if (deps.some((name) => name === 'tailwindcss' || name.startsWith('@tailwindcss/'))) {
-      return true;
-    }
-  } catch {
-    // No readable package.json: decide by the config file alone.
-  }
-  return TAILWIND_CONFIG_FILES.some((file) => fs.existsSync(path.join(cwd, file)));
-}
 const {
   assessScale,
   discoverTokenPackages,
@@ -49,6 +29,7 @@ const {
   scaleFromTailwindConfig,
 } = require('../core/scale-inference');
 const { buildGroupScales } = require('../core/options');
+const { detectTailwind } = require('../core/tailwind-project');
 const { applyDecisions, buildDecisionPlan } = require('./decisions');
 const { collectDeclarations, resolveTokenChains, toChainsContract } = require('./token-chains');
 const { resolveTokenLadders, toLaddersContract } = require('./token-ladders');
@@ -56,6 +37,7 @@ const { assertDirectory, getScanFiles, readSourceFromDisk, toPosixRelativePath }
 const { nonAuthoredReason } = require('./non-authored');
 const { collectCssFindings, runStylelintAudit } = require('./scan/stylesheets');
 const { collectTailwindFindings, collectTailwindMotionFindings } = require('./scan/templates');
+const { collectUnreadStyles } = require('./scan/unread-styles');
 
 /**
  * What an audit run reads before it lints anything: the files, the token
@@ -295,6 +277,7 @@ async function createAuditReport(options) {
     tokenKind: parsed.tokenKind,
     tokenSourceReports: tokenSourceResult.sources,
     tokenSourceWarnings: tokenSourceResult.warnings,
+    unreadStyles: collectUnreadStyles(templateFiles, readSource),
     unauditedFiles: new Set([
       ...(cssResults.unauditedFiles || []),
       ...parseErrorFindings.map((finding) => path.resolve(process.cwd(), finding.file)),
@@ -560,7 +543,7 @@ function resolveAuditScale({ baseFontSize, cssFiles, isNonAuthored = () => false
   const unitLadder = detectUnitLadder(ladderDeclarations);
 
   // The fallback the rules use: configs/tailwind falls back to Tailwind's ladder, the rest to DEFAULT_SCALE.
-  const tailwind = isTailwindProject(process.cwd());
+  const { tailwind } = detectTailwind(process.cwd());
   return {
     files: [],
     preset: tailwind ? 'tailwind' : 'rhythmic-4',

@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { lintGlob, stylelintInstallLine } = require('../audit/next-steps');
+const { detectTailwind } = require('../core/tailwind-project');
 const readline = require('node:readline');
 
 const { BLOCK_END, BLOCK_FILES, BLOCK_START, agentsBlock, mergeBlock, projectContext } = require('./agent-context');
@@ -57,32 +58,6 @@ function createPrompter() {
 
 function detect() {
   const cwd = process.cwd();
-  const pkgPath = path.join(cwd, 'package.json');
-
-  let pkg = {};
-  if (fs.existsSync(pkgPath)) {
-    try {
-      pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-    } catch {
-      // ignore
-    }
-  }
-
-  const allDeps = {
-    ...pkg.dependencies,
-    ...pkg.devDependencies,
-  };
-
-  const hasTailwindConfig =
-    fs.existsSync(path.join(cwd, 'tailwind.config.js')) ||
-    fs.existsSync(path.join(cwd, 'tailwind.config.cjs')) ||
-    fs.existsSync(path.join(cwd, 'tailwind.config.mjs')) ||
-    fs.existsSync(path.join(cwd, 'tailwind.config.ts'));
-
-  const hasTailwindDep = Boolean(
-    allDeps.tailwindcss || allDeps['@tailwindcss/postcss'],
-  );
-
   const hasNextConfig =
     fs.existsSync(path.join(cwd, 'next.config.js')) ||
     fs.existsSync(path.join(cwd, 'next.config.mjs')) ||
@@ -91,7 +66,7 @@ function detect() {
   const activeConfig = findActiveStylelintConfig(cwd);
   const hasExistingConfig = activeConfig !== null;
 
-  const tailwind = hasTailwindConfig || hasTailwindDep;
+  const { tailwind } = detectTailwind(cwd);
   const nextjs = hasNextConfig;
 
   return { activeConfig, tailwind, nextjs, hasExistingConfig };
@@ -433,7 +408,7 @@ async function run() {
     const profile = selectProfile(stack);
     // The quickstart's inference: init writes exactly the config the quickstart
     // pastes, scale or scaleSources included, so the two never disagree (dx-06).
-    const inferred = await inferFirstRun({ cwd: process.cwd(), stack });
+    const inferred = await inferFirstRun({ cwd: process.cwd() });
     const scale = inferred.report.scale;
     // The stylesheets here decide the glob, and whether SCSS needs its syntax (dx-05, dx-10).
     const stylesheets = (inferred.report.files || { cssFiles: [] }).cssFiles;

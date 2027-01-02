@@ -70,7 +70,27 @@ function newFindingsPhrase(baseline) {
   return `${total} new (${total - debt} drift, ${debt} token debt)`;
 }
 
+/** "312 (styled-components 300, Emotion 12)", or null when every style was where the audit reads. */
+function unreadStylesPhrase(report) {
+  const unread = report.scanned && report.scanned.unreadStyles;
+  if (!unread || unread.files === 0) {
+    return null;
+  }
+  const sources = Object.entries(unread.sources);
+  return `${unread.files} (${sources.map(([name, count]) => (sources.length > 1 ? `${name} ${count}` : name)).join(', ')})`;
+}
+
+/**
+ * True when the run read no stylesheet, found nothing in class strings, and
+ * the project keeps its styles where the audit does not look. The 100% the
+ * score then computes says nothing about those styles, so no output shows it.
+ */
+function cleanlinessNotMeasured(report) {
+  return unreadStylesPhrase(report) !== null && (report.cssFilesScanned || 0) === 0 && (report.totalWarnings || 0) === 0;
+}
+
 module.exports = {
+  cleanlinessNotMeasured,
   escapeHtml,
   escapeMarkdown,
   histBar,
@@ -79,4 +99,5 @@ module.exports = {
   tableCode,
   scoreBar,
   truncate,
+  unreadStylesPhrase,
 };

@@ -51,6 +51,8 @@ The graph has no cycles. `src/index.js` is the only module that imports from eve
 | `core/fs-cache.js` | results cached per key and revalidated by the mtime of every file consulted | |
 | `core/json.js` | reading the JSON files people edit (token files, `.rhythmguardrc.json`, baselines) with a leading byte order mark tolerated | parsed JSON |
 | `core/scale-inference.js` | `scale: "auto"`: the source order, the plausibility check, package discovery, caches | an inference `{ scale, source, files, rejected? }` |
+| `core/workspaces.js` | the packages of a monorepo from its root: `workspaces` in package.json and pnpm-workspace.yaml, with its version catalogs | root-relative directories |
+| `core/tailwind-project.js` | whether a project or one of its workspace packages uses Tailwind, which major, and the one config file to name | `{ tailwind, major, majors, packages, config, configs }` |
 | `core/tailwind-class-analysis.js`, `core/tailwind-motion-analysis.js` | reading spacing and motion out of Tailwind class strings | analyses per class segment |
 
 Conversions between representations happen at explicit points: `getNormalizedValueKeys` in token sources, `normalizeScale` in length, `toAuditContractReport` in the audit. Nothing else re-derives them.

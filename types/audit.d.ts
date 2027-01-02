@@ -140,6 +140,8 @@ export interface AuditScanned {
   /** The stylesheets counted in `nonAuthoredSkipped`, with why each was skipped. */
   nonAuthoredFiles?: AuditNonAuthoredFile[];
   templateFiles: number;
+  /** Template files whose CSS-in-JS or `<style>` blocks the audit does not read, by source. Absent when there are none. They do not lower cleanliness. */
+  unreadStyles?: { files: number; sources: Record<string, number> };
   /** Audited stylesheets plus template files. Stylesheets that failed to parse are taken out of this for cleanliness. */
   totalFiles?: number;
   [key: string]: unknown;

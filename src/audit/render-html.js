@@ -1,7 +1,7 @@
 'use strict';
 
 const { toAuditContractReport } = require('./contract');
-const { escapeHtml } = require('./render-utils');
+const { cleanlinessNotMeasured, escapeHtml, unreadStylesPhrase } = require('./render-utils');
 
 function renderHtml(report) {
   const contractReport = toAuditContractReport(report);
@@ -30,10 +30,11 @@ function renderHtml(report) {
     `<p>Directory: <code>${escapeHtml(contractReport.command.directory)}</code></p>`,
     '<section class="grid">',
     metricHtml('Total findings', report.totalWarnings),
-    metricHtml('Scale cleanliness', `${report.scaleCleanliness}%`),
+    metricHtml('Scale cleanliness', cleanlinessNotMeasured(report) ? 'not measured' : `${report.scaleCleanliness}%`),
     metricHtml('CSS files', report.cssFilesScanned),
     metricHtml('Template files', report.templateFilesScanned),
     ...(report.summary && report.summary.disabledFindings > 0 ? [metricHtml('Hidden by stylelint-disable (not counted)', report.summary.disabledFindings)] : []),
+    ...(unreadStylesPhrase(report) ? [metricHtml(`Files with styles not read: ${Object.keys(report.scanned.unreadStyles.sources).join(', ')}`, report.scanned.unreadStyles.files)] : []),
     ...(parseErrorRows(report).length > 0 ? [metricHtml('Parse errors (not audited)', parseErrorRows(report).length)] : []),
     '</section>',
     renderHtmlTable('Parse Errors (not audited)', ['File', 'Error'], parseErrorRows(report)),
