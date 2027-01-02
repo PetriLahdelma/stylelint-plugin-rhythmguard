@@ -52,6 +52,10 @@ test('unreadStyleSource names where a template file keeps its styles', () => {
     ['a.js', "/*\nimport styled from 'styled-components';\n*/", null],
     ['a.js', "const sample = `\nimport styled from 'styled-components';\n`;\nimport { css } from '@emotion/css';", 'Emotion'],
     ['a.js', "// don't use `\nimport styled from 'styled-components';\nconst A = styled.p`a`;", 'styled-components'],
+    // The code in ${} is code, and a backtick in a regex opens no template literal.
+    ['a.js', "const out = `${(() => {\nconst styled = require('styled-components');\nreturn styled.p`a`;\n})()}`;", 'styled-components'],
+    ['a.js', "const out = `${[1].map((n) => { return `${n}`; })}\nimport styled from 'styled-components';\n`;", null],
+    ['a.js', "const tick = /`/;\nimport styled from 'styled-components';\nconst A = styled.p`a`;", 'styled-components'],
     ['a.vue', '<template><p class="p-2" /></template>', null],
   ];
   for (const [file, source, expected] of cases) {

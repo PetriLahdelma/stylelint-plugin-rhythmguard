@@ -34,8 +34,9 @@ const STYLE_EXPORT = /\b(?:styled|css|cx|createGlobalStyle|globalStyle|injectGlo
 // At the start of a statement, so a commented-out import does not count.
 const IMPORT = /(?:^|[;>])[ \t]*import\s+(?!type\b)([^'";]+?)\s*\bfrom\s*['"]([^'"\n]+)['"]/gm;
 const REQUIRE = /(?:^|[;>])[ \t]*(?:const|let|var)\s+([^=;]+?)\s*=\s*require\(\s*['"]([^'"\n]+)['"]\s*\)/gm;
-// Comments and string literals, whole. A template literal or block comment can hold a line that starts like an import.
-const TEXT = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\[\s\S]|[^`\\])*`/g;
+// What ends or opens text in code: comments, '' and "" strings and regex literals whole, then backticks and braces.
+const CODE_TOKEN = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|(?<=(?:^|[=(,:[!&|?{;]|\breturn)[ \t]*)\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+\/|[`{}]/gm;
+const TEMPLATE_TOKEN = /\\[\s\S]|\$\{|`/g;
 const EMOTION_PRAGMA = /@jsxImportSource\s+@emotion\/react\b/;
 const STYLE_BLOCK = /<style(?:\s[^>]*)?>/;
 const STYLED_JSX = /<style\s+(?:global\s+)?jsx\b/;
@@ -46,17 +47,48 @@ function writesStyles(clause) {
   return !clause.startsWith('{') || STYLE_EXPORT.test(clause.replace(/\btype\s+\w+(?:\s+as\s+\w+)?/g, ''));
 }
 
-/** Whether `offset` is inside a comment or a string literal, such as a code sample in a template literal. */
-function insideText(source, offset) {
-  for (const match of source.matchAll(TEXT)) {
-    if (match.index >= offset) {
-      return false;
+/**
+ * The `[start, end]` ranges that are text, not code: comments, strings, regex
+ * literals and the text of template literals, but not their `${}` expressions.
+ * A template literal can hold a code sample with a line that starts like an
+ * import. One that never closes is no range, so it hides nothing after it.
+ */
+function textRanges(source) {
+  const ranges = [];
+  // Open braces in each `${}` around the current position, innermost last.
+  const depths = [];
+  let index = 0;
+  let textStart = -1;
+  for (;;) {
+    const pattern = textStart === -1 ? CODE_TOKEN : TEMPLATE_TOKEN;
+    pattern.lastIndex = index;
+    const match = pattern.exec(source);
+    if (!match) {
+      return ranges;
     }
-    if (match.index + match[0].length > offset) {
-      return true;
+    const [token] = match;
+    index = pattern.lastIndex;
+    if (textStart !== -1) {
+      if (token === '`' || token === '${') {
+        ranges.push([textStart, match.index]);
+        textStart = -1;
+      }
+      if (token === '${') {
+        depths.push(0);
+      }
+    } else if (token === '`') {
+      textStart = index;
+    } else if (token === '{' || token === '}') {
+      const depth = depths.pop();
+      if (depth === 0 && token === '}') {
+        textStart = index;
+      } else if (depth !== undefined) {
+        depths.push(token === '{' ? depth + 1 : depth - 1);
+      }
+    } else {
+      ranges.push([match.index, index]);
     }
   }
-  return false;
 }
 
 /** Where a template file keeps styles the audit does not read, or null. */
@@ -64,10 +96,16 @@ function unreadStyleSource(filePath, source) {
   if (COMPONENT_EXTENSIONS.has(path.extname(filePath)) && STYLE_BLOCK.test(source)) {
     return '<style> blocks';
   }
+  // Most files import no CSS-in-JS and need no ranges.
+  let ranges = null;
+  const inText = (offset) => {
+    ranges = ranges || textRanges(source);
+    return ranges.some(([start, end]) => start <= offset && offset < end);
+  };
   for (const pattern of [IMPORT, REQUIRE]) {
     for (const match of source.matchAll(pattern)) {
       const [statement, clause, specifier] = match;
-      if (CSS_IN_JS.has(specifier) && writesStyles(clause) && !insideText(source, match.index + statement.search(/\w/))) {
+      if (CSS_IN_JS.has(specifier) && writesStyles(clause) && !inText(match.index + statement.search(/\w/))) {
         return CSS_IN_JS.get(specifier);
       }
     }
