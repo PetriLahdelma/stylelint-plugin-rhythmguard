@@ -21,6 +21,10 @@ function readPackageJson(dir) {
   }
 }
 
+// One entry of `[ "{apps,packages}/*", tools/* ]`: a comma inside quotes or braces does not end it.
+// The space before an entry is skipped first, or a quote after it would not open one.
+const FLOW_ITEM = /(?<=^|,)\s*(?:"[^"]*"|'[^']*'|(?:\{[^{}]*\}|[^,])+)/g;
+
 function unquote(text) {
   const match = /^\s*(?:"([^"]*)"|'([^']*)'|([^#]*?))\s*(?:#.*)?$/.exec(text);
   return match ? match[1] ?? match[2] ?? match[3] : text.trim();
@@ -64,7 +68,7 @@ function readPnpmWorkspace(root) {
       section = key;
       catalog = key === 'catalog' ? 'default' : null;
       if (key === 'packages' && /^\[.*\]$/.test(value)) {
-        result.packages.push(...(value.slice(1, -1).match(/"[^"]*"|'[^']*'|[^,]+/g) || []).map(unquote).filter(Boolean));
+        result.packages.push(...(value.slice(1, -1).match(FLOW_ITEM) || []).map(unquote).filter(Boolean));
       }
     } else if (section === 'catalogs' && value === '') {
       catalog = key;
