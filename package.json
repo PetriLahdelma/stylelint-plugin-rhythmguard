@@ -1,6 +1,6 @@
 {
   "name": "stylelint-plugin-rhythmguard",
-  "version": "3.25.0",
+  "version": "3.25.1",
   "description": "Stylelint plugin that keeps AI coding agents, and people, on your design-token spacing scale (DTCG, Style Dictionary, Tailwind v4 @theme, Sass), with autofix.",
   "bin": {
     "rhythmguard": "src/cli/index.js"

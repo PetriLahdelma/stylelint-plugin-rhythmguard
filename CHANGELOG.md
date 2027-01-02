@@ -6,6 +6,8 @@ The format follows Keep a Changelog principles and semantic versioning.
 
 ## [Unreleased]
 
+## [3.25.1] - 2027-01-02
+
 ### Fixed
 
 - From the root of a monorepo, `npx rhythmguard` and `rhythmguard init` find Next.js apps in the workspace packages. They looked for a Next.js config in the root only, so the quickstart said `Next.js no` and the Stylelint config did not ignore the build output. The quickstart now names the packages, and the config ignores `.next` and `out` in each of them.
