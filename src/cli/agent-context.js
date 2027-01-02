@@ -14,7 +14,8 @@ const path = require('node:path');
 
 const { auditCommand } = require('../audit/next-steps');
 const { formatLength } = require('../core/length');
-const { RC_FILE, findTailwindConfig, findTokenFiles, readPackage, tailwindMajor, toPosix } = require('./first-run');
+const { detectTailwind } = require('../core/tailwind-project');
+const { RC_FILE, findTokenFiles, readPackage, toPosix } = require('./first-run');
 
 const BLOCK_START = '<!-- rhythmguard:agents:start -->';
 const BLOCK_END = '<!-- rhythmguard:agents:end -->';
@@ -71,8 +72,7 @@ function auditPlan(cwd) {
   const rcPresent = fs.existsSync(path.join(cwd, RC_FILE));
   const explicit = rcSetsScale(rc);
   const pkg = readPackage(cwd);
-  const major = tailwindMajor(pkg);
-  const tailwindConfig = major !== null && major < 4 ? findTailwindConfig(cwd) : null;
+  const { config: tailwindConfig } = detectTailwind(cwd);
   const tokenSources = rcPresent ? [] : findTokenFiles(cwd).map(toPosix);
   const options = { dir: '.', ...(explicit ? {} : { scale: 'auto' }), ...(tokenSources.length > 0 ? { tokenSources } : {}) };
   const command = `${auditCommand({ dir: '.', scale: explicit ? null : 'auto', tailwindConfig: tailwindConfig ? toPosix(tailwindConfig) : null, tokenSources })} --format json`;

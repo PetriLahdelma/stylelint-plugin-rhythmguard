@@ -10,6 +10,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { createAuditReport } = require('../audit/report');
+const { detectTailwind } = require('../core/tailwind-project');
 
 // tokens.json, *.tokens.json, *-tokens.json and the same as CSS (tf-12).
 const TOKEN_FILE_PATTERN = /(^|[.-])tokens?\.(json|css)$/i;
@@ -17,7 +18,6 @@ const TOKEN_FILE_PATTERN = /(^|[.-])tokens?\.(json|css)$/i;
 const BUILT_VARIABLES = /^variables\.css$/i;
 const TOKEN_DIRS = ['tokens', 'design-tokens', path.join('src', 'tokens'), path.join('dist', 'tokens'), 'src', 'styles', path.join('src', 'styles')];
 const BUILT_DIRS = [path.join('build', 'css'), path.join('dist', 'css')];
-const TAILWIND_CONFIG_FILES = ['tailwind.config.js', 'tailwind.config.cjs', 'tailwind.config.mjs', 'tailwind.config.ts'];
 const RC_FILE = '.rhythmguardrc.json';
 
 function readPackage(cwd) {
@@ -27,19 +27,6 @@ function readPackage(cwd) {
     // No readable package.json: no dependencies to read.
     return {};
   }
-}
-
-function tailwindMajor(pkg) {
-  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-  if (deps['@tailwindcss/postcss'] || deps['@tailwindcss/vite']) {
-    return 4;
-  }
-  const spec = deps.tailwindcss;
-  if (!spec) {
-    return null;
-  }
-  const match = String(spec).match(/(\d+)/);
-  return match ? Number(match[1]) : null;
 }
 
 function findTokenFiles(cwd) {
@@ -68,11 +55,6 @@ function findTokenFiles(cwd) {
   return Array.from(found).sort();
 }
 
-/** The Tailwind config at the project root, relative to it, or null. Found, never loaded. */
-function findTailwindConfig(cwd) {
-  return TAILWIND_CONFIG_FILES.find((file) => fs.existsSync(path.join(cwd, file))) || null;
-}
-
 function toPosix(relativePath) {
   return relativePath.startsWith('./') ? relativePath : `./${relativePath.split(path.sep).join('/')}`;
 }
@@ -83,12 +65,9 @@ function toPosix(relativePath) {
  * Rhythmguard does only when asked (SECURITY.md). The config this returns
  * names it, so Stylelint reads it once the user pastes or writes that config.
  */
-async function inferFirstRun({ cwd = process.cwd(), stack }) {
-  const pkg = readPackage(cwd);
-  const twMajor = stack.tailwind ? tailwindMajor(pkg) : null;
+async function inferFirstRun({ cwd = process.cwd(), tailwind = detectTailwind(cwd) } = {}) {
   const tokenFiles = findTokenFiles(cwd);
   const rcPresent = fs.existsSync(path.join(cwd, RC_FILE));
-  const tailwindConfig = stack.tailwind && twMajor !== null && twMajor < 4 ? findTailwindConfig(cwd) : null;
   // With an rc file its token sources are used; otherwise the token files found here.
   const auditTokenSources = rcPresent ? [] : tokenFiles;
   const report = await createAuditReport({
@@ -96,7 +75,7 @@ async function inferFirstRun({ cwd = process.cwd(), stack }) {
     scale: 'auto',
     ...(auditTokenSources.length > 0 ? { tokenSources: auditTokenSources.map((file) => path.relative(process.cwd(), path.join(cwd, file))) } : {}),
   });
-  return { auditTokenSources, rcPresent, report, tailwindConfig, tokenFiles, twMajor };
+  return { auditTokenSources, rcPresent, report, tailwind, tailwindConfig: tailwind.config, tokenFiles, twMajor: tailwind.major };
 }
 
 /**
@@ -197,7 +176,6 @@ function lineDiff(before, after) {
 
 module.exports = {
   RC_FILE,
-  findTailwindConfig,
   findTokenFiles,
   inferFirstRun,
   lineDiff,
@@ -205,6 +183,5 @@ module.exports = {
   readPackage,
   scaleSourcesFor,
   stylelintConfigFor,
-  tailwindMajor,
   toPosix,
 };

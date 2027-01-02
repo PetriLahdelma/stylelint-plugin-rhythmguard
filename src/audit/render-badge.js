@@ -1,5 +1,7 @@
 'use strict';
 
+const { cleanlinessNotMeasured } = require('./render-utils');
+
 /**
  * shields.io endpoint badge: https://shields.io/badges/endpoint
  *
@@ -38,11 +40,13 @@ function renderBadge(report, { metric = 'drift' } = {}) {
     throw new Error(`Unknown badge metric "${metric}". Use one of: ${Array.from(BADGE_METRICS).join(', ')}.`);
   }
   const value = badgeValue(report, metric);
+  // Styles the audit does not read, and nothing else: 0% drift would be a claim about them.
+  const unmeasured = cleanlinessNotMeasured(report);
   const badge = {
     schemaVersion: 1,
     label: metric === 'drift' ? 'spacing drift' : 'off-scale values',
-    message: metric === 'drift' ? `${value}%` : String(value),
-    color: badgeColor(metric, value),
+    message: unmeasured ? 'not measured' : metric === 'drift' ? `${value}%` : String(value),
+    color: unmeasured ? 'lightgrey' : badgeColor(metric, value),
   };
   return `${JSON.stringify(badge, null, 2)}\n`;
 }

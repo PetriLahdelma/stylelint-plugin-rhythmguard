@@ -334,6 +334,7 @@ function buildReport({
   tokenSourceReports,
   tokenSourceWarnings,
   unauditedFiles = new Set(),
+  unreadStyles = { files: 0, sources: {} },
 }) {
   const tokenContract = collectTokenContract({
     baseFontSize,
@@ -436,6 +437,8 @@ function buildReport({
       totalFiles,
       // Symbolic links that resolve outside the scanned directory: not followed (#289).
       ...(linksOutsideRoot.length > 0 ? { linksOutsideRoot: linksOutsideRoot.length } : {}),
+      // Template files with CSS-in-JS or <style> blocks: their class strings were audited, those styles were not.
+      ...(unreadStyles.files > 0 ? { unreadStyles } : {}),
     },
     summary: {
       cssWarnings: cssFindings.length,
@@ -608,6 +611,15 @@ const AUDIT_JSON_SCHEMA = Object.freeze({
           description: 'Number of stylesheets in nonAuthoredFiles.',
           minimum: 0,
           type: 'integer',
+        },
+        unreadStyles: {
+          description: 'Template files whose CSS-in-JS or <style> blocks the audit does not read, by source. Absent when there are none. They do not lower cleanliness.',
+          properties: {
+            files: { minimum: 1, type: 'integer' },
+            sources: { additionalProperties: { type: 'integer' }, type: 'object' },
+          },
+          required: ['files', 'sources'],
+          type: 'object',
         },
       },
       type: 'object',

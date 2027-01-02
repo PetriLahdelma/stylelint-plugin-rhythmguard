@@ -151,3 +151,19 @@ test('quickstart --help prints its usage instead of auditing; an unknown flag is
   assert.match(unknown.stderr, /^Unknown option: --scale\n\nUsage: rhythmguard \[quickstart\]/);
   assert.equal(unknown.stdout, '');
 });
+
+test('from a monorepo root, quickstart finds Tailwind in a workspace package and offers the ESLint plugin', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rhythmguard-quickstart-monorepo-'));
+  fs.mkdirSync(path.join(dir, 'apps', 'web'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'root', workspaces: ['apps/*'] }));
+  fs.writeFileSync(path.join(dir, 'apps', 'web', 'package.json'), JSON.stringify({ devDependencies: { tailwindcss: '^4.1.0' } }));
+  fs.writeFileSync(path.join(dir, 'apps', 'web', 'app.css'), '@import "tailwindcss";\n.card { padding: 20px; margin: 13px; }\n');
+  fs.writeFileSync(path.join(dir, 'apps', 'web', 'page.jsx'), 'export const A = () => <p className="p-[13px]" />;\n');
+  const result = run(dir);
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Tailwind\s+v4 in apps\/web\n/);
+  assert.match(result.stdout, /npm install --save-dev eslint eslint-plugin-rhythmguard/);
+  assert.match(result.stdout, /configs\/tailwind/);
+  assert.match(result.stdout, /Off-scale\s+1 in CSS, 1 in class strings/, '20px is a Tailwind step, so the fallback is its ladder');
+});
